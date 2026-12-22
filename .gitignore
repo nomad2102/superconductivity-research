@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.lake/
+*.aux
+*.out
+*.log
+*.xdv
+*.synctex.gz
+paper-*/main.pdf
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3 @@
+# Preserve the bytes used by the archived certificates and inputs.
+* -text
+*.pdf binary

@@ -1,0 +1,1022 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153C56}
+\definecolor{sea}{HTML}{006962}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,unicode]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.18em}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{\bfseries Exponential sampling costs for midpoint pair correlations in the attractive Hubbard model}
+\hypersetup{pdfauthor={Ivan Chukhryaev}}
+\author{Ivan Chukhryaev\\[2pt]{\normalsize\itshape Independent Researcher}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+A positive auxiliary-field weight can yield a poor estimate of a
+pairing correlation even with independent equilibrium draws. We prove
+that the direct midpoint estimator of the uniform pair correlation
+needs exponentially many samples in inverse temperature on every
+fixed finite graph with real spin-independent hopping and attraction
+on the measured sites. The proof covers discrete and Gaussian density
+fields, arbitrary dependence between equilibrium draws, and tunneling
+to noninteracting sites. When all $A$ sites have attraction $g$, a
+necessary sample growth rate is $g/(2A)$ for Gaussian fields. An
+explicit discrete-field bound has the same small-step limit.
+For partial attraction, finite patterns of fields distinguish particle
+sectors. On open chains we obtain the exact exponent of the affinity
+between ordinary and insertion measures and test a bounded joint
+estimator. We give a quantitative example with a noninteracting layer and
+distinguish sampling loss from a discrepancy between tabulated
+integrals and integrated time means in public bilayer data.
+\end{abstract}
+
+\section*{In plain language}
+To test whether electrons move in pairs, a simulation can insert a pair,
+let the electrons move, and look for the pair later. The computer usually
+draws configurations of the system without that extra pair. At low
+temperature the configurations that tell us most about the pair can be
+so rare in this sample that an apparently stable average misses nearly
+the entire answer. We give a lower bound on how many draws that particular
+measurement needs. We also test a way to sample the pair directly. A
+failed measurement alone cannot tell us whether a material superconducts.
+
+\section{What costs a sample?}
+The attractive Hubbard model with equal spin populations on average is
+a natural setting for testing pairing observables without a fluctuating
+determinant sign. One motivation is the use of imaginary-time correlations
+to study a metal coupled to an attractive layer \cite{bilayer,data}. The
+ordinary thermal weight and the weight with a pair present for half the
+imaginary-time interval are different probability measures. When the entire graph is attractive, a single sum of auxiliary fields
+can detect their separation.
+
+Rare configurations affecting correlation functions are familiar in
+many-body simulations \cite{endres}. In particular, Yunus and Detmold
+discuss how a discrete Hubbard--Stratonovich field can give finite
+variance dominated by configurations missing from typical samples
+\cite[Sec.~V.B]{yunus}. Singular estimators with infinite variance pose
+a related problem \cite{shi}. The importance-sampling cost associated
+with relative entropy is well established \cite{cd}. Sampling partition
+and pair-insertion sectors together also has a direct precedent in the
+attractive Hubbard model \cite[Eq.~(3.11)]{worm}.
+
+Our question is quantitative. For the usual single-origin, unmodified
+midpoint ratio, what finite-sample failure bound follows from the
+Hamiltonian and field representation alone? We first give a graph-independent
+rate at fixed volume. Small graphs admit much stronger numerical bounds
+from transfer matrices. An open-chain result connects their low-temperature
+exponents to energies in different particle sectors. Finally,
+Theorem~\ref{th:partial} extends exponential separation to any nonempty
+set of attractive sites by resolving the field measures by particle
+number. This includes finite bilayers with a noninteracting sheet.
+All rates refer to
+a prescribed measurement and count full field configurations, irrespective
+of how many updates were needed to generate each one.
+
+\section{Two measures on the same density fields}
+Let $T$ be a real symmetric one-body hopping operator second-quantized
+identically for both spins on $A$ sites. Allow a real site potential and
+include a common chemical potential $\nu$ in $K=\exp[-d(T-\nu N)]$,
+where $N$ counts both spins. With $\beta=2hd$, $h$ a positive integer,
+use a time step $d>0$ and put
+\begin{align}
+ D&=\prod_i \exp[-(dg/2)(n_{i\uparrow}-n_{i\downarrow})^2],
+ &S&=KD,\quad Z=\Tr S^{2h},\\
+ B&=A^{-1/2}\sum_i c_{i\downarrow}c_{i\uparrow},
+ &P&=\Tr(S^h B S^h B^\dagger)/Z .
+\end{align}
+This is the centered attractive interaction of strength $g>0$, shifted
+by a constant. We work at slice boundaries with the specified transfer
+order. No continuum extrapolation is used.
+
+Write $q=e^{-dg/2}$. Each site and slice has an independent prior field
+$s$ and onsite factor $q\exp[\lambda s(n_\uparrow+n_\downarrow-1)]$.
+Averaging gives $D$ for either of two priors. For fair signs
+$s=\pm1$, take $\cosh\lambda=1/q$ \cite{hirsch}. For a standard normal
+field take $\lambda=\sqrt{dg}$. Factor out $r=\prod q e^{-\lambda s}$
+and write $R_1,R_2$ for the resulting one-spin propagators over the
+first and second halves. Half 1 immediately follows the creation.
+Define the one-spin Fock traces
+\[
+ a=\Tr(R_2R_1),\quad m_{ij}=\Tr(R_2c_iR_1c_j^\dagger),
+ \qquad M=A^{-1}\sum_{ij}m_{ij}^2 .
+\]
+Under the prior, the weights $w_0=ra^2$ and $w_1=rM$ integrate to $Z$
+and $ZP$. Indeed, in an ordering with all up modes first, the down
+operators each carry up-spin parity. In the pair trace the two parities
+cancel by cyclicity and number conservation, leaving identical real
+traces for the two spins. Since $D$ commutes with $B$ (empty and doubly occupied
+sites have equal weight), conjugating $S$ by $D^{1/2}$ replaces it by
+$V=D^{1/2}KD^{1/2}>0$ and leaves the insertions unchanged.
+Thus $Z=\Tr V^{2h}>0$ and
+$ZP=\|V^{h/2}B V^{h/2}\|_{\rm F}^2>0$ in the Frobenius norm.
+
+Let $\pi_j$ be the normalized measures, and write $\E_j$ for expectation.
+The direct measurement is $Q=M/a^2$ on $a\ne0$. Then
+$W=Q/P$ is the density of the absolutely continuous part of $\pi_1$
+relative to $\pi_0$. In particular $\E_0 W\le1$, with equality when no
+insertion mass is lost at ordinary zeros. Below, full support means this
+absolute continuity. The affinity
+$F=\int\sqrt{d\pi_0\,d\pi_1}=\E_0\sqrt W$ is defined in either case.
+
+\section{A lower bound on the necessary sample count}
+Set $X=\sum_{\ell\le h,i}s_{i\ell}-\sum_{\ell>h,i}s_{i\ell}$.
+For each prior use the functions in the following table, with
+$p=\tanh\lambda=\sqrt{1-q^2}$ in the sign row only.
+\[
+\begin{array}{c|ccc}
+ & b(z)& C(z)& m=b'(0)\\ \hline
+ \text{Gaussian}& \sqrt{dg}\,z & e^{z^2/2}&\sqrt{dg}\\[2pt]
+ \text{Signs}&\operatorname{atanh}(p\tanh z)&
+ \dfrac{\sqrt{1+q^2\sinh^2 z}+q\cosh z}{1+q}& p
+\end{array}
+\]
+\begin{theorem}\label{th:rate}
+For any $L$ draws with individual law $\pi_0$, any $f>0$, $0<t<1$,
+and $z\ge0$, the arithmetic mean satisfies
+\begin{align}
+ \Prob(\overline Q\ge fP)
+ &\le f^{-t}L^{1-t}\exp(2h\,G_t(z)),\label{eq:fin}\\
+ G_t(z)&=A[(1-t)\log C(tz)+t\log C((1-t)z)]-t b((1-t)z).
+ \nonumber
+\end{align}
+At fixed $d,A,g$, this probability goes to zero exponentially in $\beta$
+for every fixed $f>0$ if
+\begin{equation}\label{eq:rate}
+ \limsup_{\beta\to\infty}\frac{\log L}{\beta}
+ <\frac{I}{d},\qquad I=\sup_{z\ge0}\{mz-A\log C(z)\}.
+\end{equation}
+The right side is $g/(2A)$ for Gaussian fields. For signs the optimizer
+is $z_*=\operatorname{asinh}[p/(q\sqrt{A^2-p^2})]$, and $I/d\to g/(2A)$
+as $d\to0$.
+\end{theorem}
+
+\begin{proof}
+We first establish
+\begin{equation}\label{eq:mgs}
+ \E_0 e^{zX}\le C(z)^{2hA},\qquad
+ \E_1 e^{-zX}\le C(z)^{2hA} e^{-2hb(z)}.
+\end{equation}
+For Gaussian fields completing the square at each site multiplies the
+onsite factor after averaging by $e^{z^2/2}e^{\sigma b(z)(n-1)}$ for
+tilt $\sigma z$, $\sigma=\pm1$, $n=n_\uparrow+n_\downarrow$.
+The product over sites of the second factor is $e^{\sigma b(z)(N-A)}$.
+It commutes with the entire transfer. Opposite signs in the halves
+cancel on ordinary paths. In the pair trace, half 1 has two more
+particles than half 2. The negative tilt in half 1 therefore leaves
+$e^{-2hb(z)}$. Both bounds are equalities.
+
+For signs, record the four local diagonal weights as a table with
+row $n_\uparrow$ and column $n_\downarrow$, each in $\{0,1\}$.
+Averaging with the tilt $e^{\sigma z s}$ gives the entry of
+\[
+ \cosh z\,e^{\sigma b(z)(n-1)}D_\alpha,\qquad
+ D_\alpha=\begin{pmatrix}\alpha&q\\q&\alpha\end{pmatrix},
+ \quad \alpha=\sqrt{1-p^2\tanh^2z}.
+\]
+Here the prefactor is evaluated entry by entry. The uniform number
+exponential again factors out. In the positive semidefinite order on
+these \emph{tables},
+\[
+ 0\preceq D_\alpha\preceq R D_1,\qquad R=(\alpha+q)/(1+q).
+\]
+Indeed $q\le\alpha\le1$, and comparison on the even and odd eigenvectors
+gives the two inequalities.
+
+To justify using this order inside a fermionic trace, decompose each
+positive semidefinite table as a sum of real outer products $u u^\top$.
+Choose one term independently at each spacetime point. Its spin factors
+are identical diagonal one-spin operators, possibly with negative entries.
+After summing, the ordinary trace is a sum of squares of real one-spin
+traces. The insertion trace is likewise a sum of squares for each $i,j$,
+by the same parity cancellation as above. Both functionals are multilinear
+in the tables and nonnegative on this cone. Replacing one table at a time
+by $R D_1$ can only increase them, since each difference is positive
+semidefinite. This proves \eqref{eq:mgs} with $C=R\cosh z$ without any
+positivity assumption on the kinetic matrix entries.
+
+Now $\E_0 W^t$ is the integral of the densities of $\pi_0,\pi_1$
+raised to powers $1-t,t$, respectively, against the prior. Insert
+opposite exponential factors that cancel in the product. H\"older gives
+\[
+ \E_0 W^t\le(\E_0 e^{tzX})^{1-t}(\E_1 e^{-(1-t)zX})^t
+ \le e^{2hG_t(z)}.
+\]
+Subadditivity of the $t$th power on nonnegative numbers and Markov's
+inequality give \eqref{eq:fin}, without independence. For fixed $z$,
+$G_t(z)/(1-t)\to A\log C(z)-mz$ as $t\uparrow1$. Under
+\eqref{eq:rate} one can therefore fix $z$ and then $t<1$ making the
+asymptotic log bound per unit $\beta$ strictly negative.
+
+For signs, $(\log C)'=q\sinh z/\sqrt{1+q^2\sinh^2 z}$ increases
+from zero to one. Solving $A(\log C)'=p$ gives the stated optimizer.
+As $d\to0$, $p\sim\sqrt{dg}$, $z_*\sim p/A$ and
+$\log C(z_*)\sim z_*^2/2$. The Gaussian optimization is quadratic.
+\end{proof}
+
+Averaging over all $2h$ slice origins does not evade the rate bound.
+Time translation preserves the ordinary law by cyclicity, so one can
+replace $L$ by $2hL$ in \eqref{eq:fin}. The additional factor is
+subexponential at fixed step.
+
+The same statistic gives a relative entropy bound. Equation~\eqref{eq:mgs}
+holds for both signs of $z$ and is tight at zero. Differentiation gives
+$\E_1X=2hm$ and $\E_0X=0$. Thus the variational inequality for relative
+entropy, obtained by tilting $\pi_0$ by $e^{zX}$, gives
+$D_{\rm KL}(\pi_1\Vert\pi_0)\ge2hI$. The explicit fractional moment
+bound also controls the probability of failure. No concentration
+hypothesis on the full log likelihood is needed.
+
+\subsection{An exactly removable Gaussian factor}
+Let $Y=X/\sqrt{2hA}$ and $\Delta=\sqrt{\beta g/A}$. Resolving the
+standard normal prior into this coordinate and its orthogonal complement
+makes the separation explicit. Changing $Y$ at fixed complement adds
+opposite spatially uniform fields to the two halves. As in the trace
+argument, $w_0$ is constant in $Y$ and $w_1$ is proportional to
+$e^{\Delta Y}$. Thus $Y$ is independent of the remaining coordinates
+under either law, with distributions $N(0,1)$ and $N(\Delta,1)$.
+Their projected affinity is $e^{-\Delta^2/8}$, an upper bound on $F$.
+Under the ordinary law one can integrate this coordinate out exactly,
+\[
+ Q_{\rm cond}=\E_0[Q\mid\text{orthogonal complement}]
+ = Q\, e^{-\Delta Y+\Delta^2/2},\qquad
+ \E_0 Q^2=e^{\Delta^2}\E_0 Q_{\rm cond}^2 .
+\]
+Here $a$ is a nonzero polynomial in the independent $e^{\lambda s}$
+(it is positive at zero field). Its zero set has Gaussian measure zero,
+giving full support in the above sense. The second-moment identity is
+valid in $[0,\infty]$ by nonnegativity.
+
+This removes one source of fluctuations without any transfer-matrix
+calculation. The remaining coordinates may still have poor overlap.
+Theorem~\ref{th:rate} concerns the original estimator. It gives no
+lower bound for this conditional average or for an insertion sampler.
+
+\subsection{What happens at zeros of the ordinary trace?}
+For a fixed graph, step, Ising coupling and $h$, only finitely many
+chemical potentials can give an exact zero. For each sign configuration,
+$a$ is a polynomial in $e^{d\nu}$ with constant term one. The set of
+configurations is finite. Still, a support qualification is needed.
+
+For example, consider three sites, $h=2$ and the one-body kinetic
+propagator
+\[
+ K_0=\begin{pmatrix}3&1&-1\\1&3&1\\-1&1&3\end{pmatrix}.
+\]
+Its eigenvalues are $1,4,4$, so a real symmetric generator exists.
+Let $P_j$ project onto site $j$ and take the one-body slices in time
+order to be $x K_0[P_j+\epsilon(I-P_j)]$ for $j=1,2,3,1$. At
+$\epsilon=0$ all exterior powers of degree at least two vanish.
+The one-particle contribution to the trace is $-3x^4$, hence
+$a=1-3x^4$. The vacuum contribution gives $m_{11}=x^2$ and is the
+only surviving term. A simple positive zero with $M>0$ thus persists
+for sufficiently small $\epsilon>0$. One positive sign at site $j$
+per slice, with the other two negative, realizes these matrices for
+$\epsilon=e^{-2\lambda}$ and $x=e^{d\nu+\lambda}$. At the tuned
+potential an ordinary draw can never see that insertion mass.
+Gaussian fields can also realize this regular zero. Varying the common
+field changes $x$ transversely, so locally the integral for $\E_0 Q^2$
+contains a positive multiple of $\int da/a^2$. This singular example
+differs from the finite, nonzero denominators on open chains below.
+
+\subsection{Checks by full enumeration}
+We summed all $2^{2hA}$ sign fields for $(A,h,d,g)$ equal to
+$(1,4,0.25,5)$, $(2,3,0.17,8)$ and $(3,2,0.31,4)$. The one-body
+matrices including potentials have diagonal entries equally spaced
+from $0.11$ to $-0.31$ (the first value alone for one site), and
+off-diagonal entries $-1,0.63,-0.89$ on bonds $12,13,23$ when present.
+Independent full Fock-space traces agree with both field sums to
+relative tolerance $2\times10^{-12}$. The respective $(P,F)$ are
+$(0.48495,0.11502)$, $(0.50086,0.26702)$ and $(0.42768,0.62154)$.
+We also checked field means, positive and negative tilts, fractional
+moments and the dependence on the Gaussian coordinate at fixed
+complement. These short calculations check the conventions in the proof.
+
+\section{How much signal can be missing?}\label{sec:rare}
+The case $t=1/2$ allows sharper bounds on small graphs by estimating
+$H=\E_0\sqrt{Q}$ directly. For any $L$ draws with the required marginals,
+\[
+ \Prob(\overline Q\ge fP)\le \sqrt{L/f}\,F,\qquad
+ L\ge f u^2/F^2\quad\text{if this probability is at least }u .
+\]
+For a threshold $v>0$,
+$\Prob_0(Q>v)\le H/\sqrt v$ and
+$\E_0[Q\,\mathbf1_{\{Q\le v\}}]\le\sqrt v\,H$.
+On full support, H\"older also gives $P^3\le H^2\E_0 Q^2$.
+
+To bound $H$, replace off-diagonal entries of the many-body hopping
+generator $-T$ by their absolute values in the occupation basis, keeping
+the diagonal. Denote this change and entrywise moduli of ladder operators
+by hats. Shifting the diagonal before the exponential series and undoing
+the shift proves entrywise domination of the absolute propagator.
+Consequently $|a|\le\widehat a$ and $|m_{ij}|\le\widehat m_{ij}$.
+Use $\sqrt{\sum m_{ij}^2}\le\sum\widehat m_{ij}$ and average over the
+prior to restore $D$. With $\widehat S=\widehat K D$ and
+$\widehat C=\sum_i|c_{i\uparrow}|$ one obtains
+\[
+ H=\frac{\E_{\rm prior}(r |a|\sqrt M)}{Z}
+ \le H_*=\frac{\Tr(\widehat S^h\widehat C\widehat S^h\widehat C^\dagger)}
+                   {\sqrt A\,Z}.
+\]
+The denominator is the original fermionic partition function.
+
+Take unit bonds, $g=10$, $\beta=10$ and $d=0.05$. On a dimer at
+$\nu=-0.142750$ the density is $0.75000$ to five decimals. The
+discrete-field estimator has no denominator zeros, as shown for
+chains below. Transfer enclosures give $H_*<8.866\times10^{-10}$
+and $P>0.43791$. With $v=10^{16}$, a set of probability less
+than $8.87\times10^{-18}$ contributes over $79.7\%$ of the mean.
+Even $10^8$ draws have probability below $0.001810$ of returning
+a mean of $0.000024$ or larger. On the open $2\times2$ square at
+$\nu=-0.155140$, $P=0.66154$ to five decimals and the probability
+at that threshold for $10^4$ draws is below $0.005974$. The same
+test on a periodic $2\times2$ square with doubled bonds at
+$\nu=-0.338336$ gives no restriction at this threshold and sample count. Taking absolute values can therefore weaken the bound substantially.
+\section{The exact affinity exponent on an open chain}
+
+Consider $A$ sites with bonds $T_{i,i+1}=T_{i+1,i}=-t_i$, $t_i>0$,
+open ends and a common potential $-\nu N$. Keep $d>0$ fixed as
+$\beta=2hd$ grows. Write $S=KD$ for a single slice, including the
+potential in $K$. In each block of $u$ up spins and $v$ down spins put
+\[
+ E_{uv}=-d^{-1}\log\rho(S_{uv}),\qquad E_*=\min_{u,v}E_{uv},\qquad
+ \delta_k=\min_{u,v}\{E_{uv}+E_{u-1,v-k}-2E_*\},\quad k=0,1 .
+\]
+Here $\rho$ denotes the spectral radius and each minimum uses only
+existing blocks. The two minima describe a single-particle insertion
+and a pair insertion, respectively.
+
+\textbf{Proposition.}
+For either of the two real density fields with attraction $g>0$, the affinity
+between the ordinary and pair field laws satisfies
+\[
+ F=\frac{\mathbb E_0\sqrt Q}{\sqrt P}
+   =\Theta(e^{-\beta R}),\qquad
+ R=\frac{2\delta_0-\delta_1}{4}\ge\frac{g}{4A}.
+\]
+The implicit constants can be chosen independently of $\nu$.
+In particular, for fixed $\nu$ a direct mean reaching any fixed
+fraction $f>0$ of $P$ with probability bounded away from zero requires
+$L=\Omega(e^{2\beta R})$ marginally stationary draws. This follows
+from $\Pr(\overline Q\ge fP)\le\sqrt{L/f}\,F$ and gives a necessary
+sample count. The exponent is exact for $F$.
+
+\subsection*{Why the two bounds have the same exponent}
+
+Order sites along the chain within each spin. The occupation generator
+for hopping has nonnegative off-diagonal entries, and every configuration
+in a number sector communicates with every other. Thus each $S_{uv}$ is
+strictly positive. At fixed fields the one-spin half-products $R_1,R_2$
+are entrywise nonnegative. 
+The vacuum contributes one to $a$, so the ordinary law has full
+support and $Q=M/a^2$ is always defined. Use hats on ladder operators for
+entrywise moduli and $\widehat m_{ij}$ for the trace with both
+ladder operators so replaced. Put $b_i=c_{i\downarrow}c_{i\uparrow}$,
+$\widehat B=A^{-1/2}\sum_i |b_i|$, and write
+$\mathcal T(X)=\operatorname{Tr}(S^h X S^h X^\dagger)/Z$.
+
+The leftmost up-spin ladder operator carries no sign string.
+Consequently $m_{11}=\widehat m_{11}\ge0$ and
+$m_{11}\le\sqrt{AM}\le\sum_{ij}\widehat m_{ij}$.
+Multiplying by $ra$ and averaging restores the onsite interaction,
+with one spin carrying the single-particle insertion. Retaining
+$m_{11}^2$ also gives a lower bound on the pair sum. Thus
+\[
+ \frac{\mathcal T(c_{1\uparrow})}{\sqrt A}
+ \le H\le \frac{\mathcal T(\sum_i|c_{i\uparrow}|)}{\sqrt A},
+ \qquad
+ \frac{\mathcal T(|b_1|)}{A}\le P\le
+ \widehat P=\mathcal T(\widehat B).
+\]
+Each lower insertion has a nonzero entry connecting every admissible
+pair of blocks in its minimum. By Perron--Frobenius, every entry of
+$S_{uv}^h$ is between positive constants times
+$e^{-\beta E_{uv}/2}$ for large $h$. Changing $\nu$ only multiplies
+each block by a scalar. There are finitely many blocks, so the
+bounds give $H=\Theta(e^{-\beta\delta_0/2})$ and
+$P=\Theta(e^{-\beta\delta_1/2})$ uniformly in $\nu$.
+
+\subsection*{A quantitative imbalance penalty}
+
+The following calculation applies to any finite real spin-independent
+hopping matrix with symmetric hopping. It is related to
+Lee's spectral convexity argument for attractive fermions \cite{lee}.
+Write $Z_{uv}=\operatorname{Tr}(S_{uv}^{2h})$.
+With $n_i=n_{i\uparrow}+n_{i\downarrow}$, the centered onsite
+factor relative to the vacuum is
+$D=e^{-dgN}\exp[(dg/2)\sum_i n_i^2]$.
+Represent the second exponential by independent standard Gaussian
+fields coupled to $\sqrt{dg}\,n_i$ on each slice. The uniform
+spatial component integrates to $e^{dg(u+v)^2/(2A)}$ per slice.
+The residual fields are common to the two spins, so for their real
+one-spin canonical traces $X_u$, including $e^{-dgN}$ across the spins,
+\[
+ Z_{uv}=e^{\beta g(u+v)^2/(2A)}\mathbb E(X_u X_v)
+ \le e^{-\beta g(u-v)^2/(2A)}\sqrt{Z_{uu} Z_{vv}} .
+\]
+This argument about transfer blocks is independent of the field used for measurement. Taking the large-$\beta$ limit gives
+$E_{uv}\ge(E_{uu}+E_{vv})/2+g(u-v)^2/(2A)$.
+Thus $E_*$ is attained in a balanced block and
+$\delta_1=\min_u(E_{uu}+E_{u-1,u-1}-2E_*)$.
+Applying the inequality to both energies in $\delta_0$ and using
+$(u-v)^2+(u-1-v)^2\ge1$ gives
+$\delta_0\ge\delta_1/2+g/(2A)$, proving the proposition.
+
+For the Gaussian conditional estimator an exact corollary follows.
+Independence of $Y$ gives
+\[
+ F_{\rm cond}=\E_0\sqrt{Q_{\rm cond}/P}
+   =e^{\beta g/(8A)} F,\qquad
+ R_{\rm cond}=R-g/(8A)\ge g/(8A).
+\]
+Even integrating the entire uniform contrast leaves an exponential
+sampling obstruction on an open chain.
+
+\subsection*{Retuning to fixed density}
+
+Write $U=-g$. For unit bonds and $d=0.05$ we enclosed the transfer energies using
+integer matrix intervals and the minimum and maximum component
+ratios of $S_{uv}^h x$ to $x$ for a positive vector $x$.
+For all six rows below there is a potential $\nu_*$ at which
+$(1,1)$ and $(2,2)$ are the only minimizing blocks. The smallest
+gap to a different block exceeds $0.27$. For density $0.75$ put
+$\alpha=(0.75A-2)/2\in(0,1)$. At $\nu_*+x/\beta$ for fixed $x$
+the two dominant traces have limiting ratio $Z_{22}/Z_{11}=e^{2x}$
+because both Perron roots are simple. Monotonicity of the density
+therefore brackets the tuned potential at
+\[
+ \nu_\beta=\nu_*+\frac{1}{2\beta}\log\frac{\alpha}{1-\alpha}
+               +o(\beta^{-1}).
+\]
+The sector energies are affine in $\nu$. Hence the tuned pair
+midpoint stays bounded away from zero and
+$F=\Theta(e^{-\beta R(\nu_*)})$.
+The potential in Table~1 is tuned at $\beta=10$ and rounded to six
+places, giving densities within $2\times10^{-6}$ of the target.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$A$ & $U$ & $\nu_{10}$ & $R(\nu_*)$ & $P$ & Direct mean & Joint & Joint interval\\
+\midrule
+3 & $-10$ & $-0.090415$ & 1.94447 & 0.40273 & $1.31\,10^{-18}$ & 0.41143 & 0.37920--0.44520\\
+3 & $-5$  & $-0.097213$ & 0.81892 & 0.27217 & $1.63\,10^{-5}$  & 0.25618 & 0.23059--0.28287\\
+4 & $-10$ & $-0.128536$ & 1.84361 & 0.55903 & $2.10\,10^{-16}$ & 0.53965 & 0.50137--0.57992\\
+4 & $-5$  & $-0.230823$ & 0.72565 & 0.44389 & $7.87\,10^{-4}$  & 0.44720 & 0.41334--0.48273\\
+5 & $-10$ & $-0.139592$ & 1.79681 & 0.52987 & $2.06\,10^{-15}$ & 0.50263 & 0.46615--0.54097\\
+5 & $-5$  & $-0.294397$ & 0.68614 & 0.31187 & $6.28\,10^{-4}$  & 0.32091 & 0.29264--0.35044\\
+\bottomrule
+\end{tabular}
+\caption{Open chains at $\beta=10$ with 10,000 independent draws
+per target per row. $P$ comes from the transfer trace. The rate
+column describes the low-temperature limit at fixed filling.
+The joint intervals are simultaneous and rounded outwards.}
+\end{table}
+
+For four sites at $U=-10$ the finite-temperature bound gives
+$F<2.329\times10^{-8}$. Using the unrounded enclosure in
+$L\ge1/(8F^2)$, at least $230\,521\,347\,171\,723$ direct draws
+are necessary for a $50\%$ chance of reaching half of $P$.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{chains.pdf}
+\caption{A sizable signal can coexist with a high sampling cost.
+Four sites at $d=0.05$, with each potential fixed at its $\beta=10$
+value in the table. The right panel shows
+$\max(1,P/(8H_*^2))$ for a one-half chance of reaching half the
+signal. A vertical line marks $\beta=10$. Curves join floating-point
+transfer evaluations every 0.5 inverse hopping units. The stated
+integer bound at $\beta=10$ uses a separate interval calculation.}
+\end{figure}
+
+\clearpage
+\subsection*{An independent joint sampler}
+
+As in worm sampling \cite{worm,gunacker},
+we enlarge the ensemble to include the correlation itself.
+In the discrete-field tests we draw independent occupation paths. For the
+direct sample the boundary operators are both identities. For the joint
+proposal we use either the identity
+or $\widehat B,\widehat B^\dagger$ at the two boundaries.
+We sample boundary states from the products of the two $S^h$
+entries and the insertion entries. Given a segment from $j$ to $f$
+of length $l+r'$, the intermediate state $i$ has mass proportional to
+$(S^{r'})_{fi}(S^l)_{ij}$. Recursive bisection uses only
+$O(\log h)$ distinct transfer powers. At each pre-hop occupation
+the conditional sign has plus probability
+$[1+\tanh(\lambda(n_i-1))]/2$, with $\cosh\lambda=e^{dg/2}$.
+For the joint sample, choose the boundary types in proportion to their
+partition sums. These operations propose $r(a^2+\widehat M)$, where
+$\widehat M=A^{-1}\sum_{ij}\widehat m_{ij}^2$. Retain each draw with
+probability $(a^2+M)/(a^2+\widehat M)$.
+
+The acceptance is $(1+P)/(1+\widehat P)$.
+Since $\widehat B$ commutes with $D$, we may compute $\widehat P$
+using $D^{1/2}KD^{1/2}$. In its eigenbasis the arithmetic--geometric
+mean bound on each product of two half-powers gives
+$\widehat P\le\|\widehat B\|^2$. From a sector with $k$ doubly occupied
+sites the column and row sums of $\widehat B$ are at most $k/\sqrt A$
+and $(A-k+1)/\sqrt A$, respectively. The output sectors are disjoint,
+so $\widehat P\le\lfloor(A+1)^2/4\rfloor/A$.
+We observed 240 rejections in 60,240 proposals.
+
+On retained draws $J=M/(a^2+M)$ lies in $[0,1]$ with mean $P/(1+P)$.
+We transform the sample mean and its Hoeffding limits
+$\overline J\pm\sqrt{\log(240)/20000}$ by $u\mapsto u/(1-u)$,
+giving at least $95\%$ simultaneous coverage under ideal independent
+sampling. Intersect the interval with $[0,1]$ before inversion and map
+an upper endpoint of one to infinity. No clipping occurs in the table.
+At the six settings at fixed filling a bounded number of proposals
+in expectation suffices for fixed relative precision and confidence
+as $\beta$ grows.
+
+\textbf{Balancing the two sectors.}
+For a potential away from a crossing, even $P$ itself can decay
+exponentially. The same argument gives a remedy for every finite
+open chain. The two positive boundary masses already give
+$\widehat P$ as their ratio. Multiply both pair terms $M,\widehat M$
+by $b=1/\widehat P$ in the target and proposal, respectively.
+The acceptance becomes $(1+P/\widehat P)/2\ge1/2$. The new bounded
+variable $bM/(a^2+bM)$ has mean $P/(P+\widehat P)$.
+Since $P$ and $\widehat P$ have the same two-sided exponential bounds,
+this mean is bounded away from zero uniformly in $\nu$ and large
+$\beta$, and is at most $1/2$. Inverting by
+$u\mapsto\widehat P u/(1-u)$ therefore requires a bounded expected
+proposal count for fixed relative precision and confidence at fixed
+chain size. The table uses $b=1$ throughout.
+Each path still takes work growing with $\beta$,
+and the transfer storage grows exponentially in $A$.
+This is a controlled test on exactly tractable chains. Once those
+transfer matrices are available, $P$ can itself be computed directly.
+
+
+
+\section{Attraction on only part of a finite graph}\label{sec:partial}
+
+In a bilayer, electrons may tunnel onto sites that carry no auxiliary
+field. The cancellation using $N$ in Eq.~\eqref{eq:mgs} then fails.
+We can still prove exponential separation. The replacement for the total
+field is the frequency of a suitable finite pattern of fields. The
+pattern need not be the same for every pair of particle sectors.
+
+Let $\mathcal I$ be any nonempty set of sites. Use attraction $g>0$
+only on $\mathcal I$, no interaction elsewhere, and
+$B=|\mathcal I|^{-1/2}\sum_{i\in\mathcal I}c_{i\downarrow}c_{i\uparrow}$.
+The sums in $M$ now run over $\mathcal I$ with normalization $1/|\mathcal I|$. Both priors act only on $\mathcal I$.
+
+\begin{theorem}\label{th:partial}
+For fixed finite volume, real symmetric spin-independent hopping,
+fixed site potentials, $d>0$ and either field representation above,
+there are $C,c>0$ such that $F\le C e^{-ch}$. The constants may be
+chosen independently of the common chemical potential $\nu$.
+Consequently $\Pr(\overline Q\ge fP)\le C\sqrt{L/f}\,e^{-ch}$.
+For each fixed $f>0$ this probability decays exponentially if $\limsup \beta^{-1}\log L<c/d$.
+\end{theorem}
+
+The argument combines spin positivity \cite{lieb} with a tilt of
+finite blocks of field outcomes, related to the study of output
+statistics for quantum Markov chains \cite{words} and exponential
+selection of sectors in quantum trajectories \cite{selection}.
+The issue here is to prove distinguishability from the one-particle
+Hamiltonian and control traces with two different boundary insertions.
+For clarity we
+give the details, including the reduction of arbitrary real hopping.
+
+\subsection{Balanced sectors}
+Let $G$ be the one-particle kinetic propagator including the potential.
+In a one-spin sector with $k$ particles, use symmetric slices
+\[
+ X_k(s)=\sqrt{r_s}\,\bigwedge\nolimits^k
+  \left(G^{1/2}e^{\lambda\sum_{i\in\mathcal I}s_i P_i}G^{1/2}\right),
+ \qquad r_s=\prod_{i\in\mathcal I}q e^{-\lambda s_i},
+\]
+where $P_i$ projects onto orbital $i$ and $s$ is one slice of fields.
+Here and below $\lambda>0$. Changing to this symmetric kinetic convention is a similarity transform.
+It conjugates the boundary insertions by fixed invertible matrices,
+which are kept in the traces. The factor $\sqrt{r_s}$ assigns half of
+each scalar weight to each spin. The averaged balanced $(k,k)$ transfer
+is the real symmetric positive definite matrix
+$T_k=\E_{\rm prior}(X_k\otimes X_k)$. Equivalently it acts on matrices
+by $Y\mapsto\E_{\rm prior}X_k Y X_k$.
+The average exists for both priors. Put $\rho_k=\rho(T_k)$.
+
+First suppose the $X_k(s)$ have no nontrivial common invariant subspace
+over the complex numbers in each sector and that no eigenvector of $G$ vanishes on all active
+sites. We remove these two assumptions below. The top eigenvalue of
+$T_k$ is simple and has a positive definite eigenmatrix $Y_k$, normalized
+by $\Tr Y_k^2=1$. Indeed the map preserves adjoints, so a top eigenmatrix
+can be taken Hermitian. Replacing its eigenvalues by their absolute
+values cannot decrease the Rayleigh quotient, as seen by expanding in
+its eigenbasis with coefficients $|(X_k)_{ij}|^2$. A positive semidefinite
+top eigenmatrix thus exists. Its kernel is invariant under every $X_k$
+by the eigenvalue equation and continuity on the prior support. Hence it
+is positive definite. An independent Hermitian top eigenmatrix would
+give a nonzero singular positive semidefinite one by moving to the
+boundary of the positive cone, a contradiction. This proves simplicity
+and also allows $Y_k$ to be chosen real.
+
+For the untilted traces one may instead use $V=D^{1/2}KD^{1/2}$.
+The similarity from the kinetic symmetric form to $V$ maps the
+balanced top vector by $D^{1/2}K^{1/2}$. Its eigenmatrix remains
+positive definite. The kinetic part is an invertible congruence and
+the onsite part is entrywise multiplication by a positive semidefinite
+table with unit diagonal. This last statement follows by taking tensor
+products of the onsite tables with off-diagonal $\sqrt q$ on active
+sites and one elsewhere, then restricting to the number sector. Such a
+Schur product preserves a positive lower bound by a multiple of the
+identity.
+
+Between balanced sectors $k$ and $k-1$ the pair annihilator acts, up to
+a common parity sign and normalization, by
+$Y\mapsto\sum_{i\in\mathcal I}c_iYc_i^\top$. This maps a positive
+definite matrix to a nonzero positive semidefinite matrix for every
+$k\ge1$. Its overlap with the next positive definite eigenmatrix is
+strictly positive. Because $B$ commutes with $D$, the spectral expansion
+in the $V$ convention consists of nonnegative squared matrix elements.
+Thus for any $u$ and $k\ge1$,
+\begin{equation}\label{eq:den}
+ Z\ge\rho_u^{2h},\qquad
+ ZP\ge b_k(\rho_k\rho_{k-1})^h,\qquad b_k>0.
+\end{equation}
+
+\subsection{Distinguishing two particle numbers}
+For a word of $l$ successive field slices write $W_k=X_k(s_l)\cdots
+X_k(s_1)$. The function
+\[
+ p_k(s_1,\ldots,s_l)=
+ \rho_k^{-l}\Tr(Y_k W_k Y_k W_k^\top)
+\]
+is a normalized probability density relative to the word prior.
+For any two distinct particle numbers these densities differ for some
+finite $l$. To see this, set every field in the word equal to $+1$,
+then to $-1$. For a constant word the $l$th root of its density tends to
+$\rho(X_k(\pm\mathbf1))^2/\rho_k$, since $Y_k$ is positive definite.
+The ratio of the two limits is $e^{-2\lambda|\mathcal I|}$ times
+\[
+ \prod_{j=1}^k
+ \left(\frac{\gamma_j(\lambda)}{\gamma_j(-\lambda)}\right)^2,\qquad
+ \gamma_j(t)=\lambda_j^\downarrow
+       \left(G^{1/2}e^{tP_{\mathcal I}}G^{1/2}\right),
+ \qquad P_{\mathcal I}=\sum_{i\in\mathcal I}P_i .
+\]
+Here $\lambda_j^\downarrow$ denotes the $j$th largest eigenvalue.
+Each factor exceeds one. Indeed the difference of the two matrices is
+positive semidefinite. If the $j$th eigenvalue did not increase, a unit
+vector minimizing the larger quadratic form on the top $j$ dimensional
+subspace of the smaller matrix would, by min--max, be a corresponding
+eigenvector of the smaller matrix in the kernel of the difference.
+It would satisfy $P_{\mathcal I}G^{1/2}x=0$ and hence be an eigenvector
+of $G$ vanishing on the active sites. This contradicts the assumption.
+The ratio therefore increases strictly with $k$. In the Gaussian case
+continuity turns a difference at a constant word into a difference on
+an open set of positive probability.
+
+Choose a bounded real function $\psi$ of such a word with different
+expectations in the two sectors. For example use an indicator of a set
+where one density exceeds the other. Define
+\[
+ T_{k,l}(z)=\E_{\rm prior}\big[e^{z\psi}W_k\otimes W_k\big],\qquad
+ \eta_k(z)=l^{-1}\log\rho(T_{k,l}(z)).
+\]
+At zero tilt the matrix is $T_k^l$ with a simple isolated top eigenvalue.
+The same eigenvalue remains positive and strictly dominant for small
+real $z$. Differentiating it gives
+$\eta_k(0)=\log\rho_k$ and $\eta_k'(0)=\E_{p_k}\psi/l$.
+
+\subsection{Using one time interval at a time}
+Decompose $a=\sum_u a_u$ by the one-spin number and
+$m_{ij}=\sum_k m_{ij,k}$ by the number $k$ in half 1. In the latter
+trace half 2 has $k-1$ particles. With
+$M_k=|\mathcal I|^{-1}\sum_{ij}m_{ij,k}^2$, the triangle inequality gives
+\[
+ F\sqrt{Z(ZP)}
+ \le\sum_{u,k}\E_{\rm prior}\left[r\,|a_u|\sqrt{M_k}\right].
+\]
+Fix a summand. Choose a half in which the insertion sector has number
+$v\ne u$, either $k$ or $k-1$. Denote its other number by $v'$.
+Use the distinguishing function for $u,v$ and let $Y$ be its sum on
+disjoint words of length $l$ in the chosen half. By Cauchy--Schwarz
+the summand is at most
+\[
+ \big(\E_{\rm prior}[r a_u^2 e^{zY}]
+       \E_{\rm prior}[r M_k e^{-zY}]\big)^{1/2}.
+\]
+For example, in half 1 write $h=nl+t$, $0\le t<l$, with the
+leftover slices at the end. For $G_j=\bigwedge^j G$ define
+$C_i=G_{k-1}^{-1/2}c_iG_k^{1/2}$ and
+$J_j=G_k^{-1/2}c_j^\dagger G_{k-1}^{1/2}$. The transformed insertions
+need not be adjoints. With $Y$ the sum of $\psi$ over words in half 1,
+\[
+ \E_{\rm prior}[r M_k e^{-zY}]=
+ \frac{1}{|\mathcal I|}\sum_{i,j\in\mathcal I}\Tr
+ \left[T_{k-1}^h C_i^{\otimes2} T_k^t T_{k,l}(-z)^n J_j^{\otimes2}\right].
+\]
+Tilting half 2 places the word transfers in the $k-1$ block instead.
+
+The first factor inside the root is
+$O(\rho_u^h e^{h \eta_u(z)})$, the second
+$O(\rho_{v'}^h e^{h \eta_v(-z)})$. These bounds follow by multiplying
+$\lfloor h/l\rfloor$ identical tilted word transfers. The remaining
+fewer than $l$ slices and the two fixed insertions contribute constants.
+The simple dominant eigenvalue bounds the powers even if the tilted
+matrix is nonsymmetric.
+
+Dividing by \eqref{eq:den} bounds the normalized summand by a constant
+times
+\[
+ \exp\!\left\{\tfrac h2
+ [\eta_u(z)-\eta_u(0)+\eta_v(-z)-\eta_v(0)]\right\}.
+\]
+The bracket vanishes at zero with nonzero derivative. Choosing a small
+$z$ of the appropriate sign gives strict exponential decay. Only
+finitely many summands occur. A common chemical potential multiplies
+each canonical one-spin trace by a scalar depending only on the
+sector and duration. These factors cancel between the numerator bound
+and \eqref{eq:den}, including in the presence of the insertions. This
+proves uniformity in $\nu$.
+
+\subsection{Reduction of the one-particle space}
+Here we justify the two assumptions used above after decomposition. Set $H_0=\log G$ and
+let $U_i$ be the cyclic span of $H_0^j e_i$ for each $i\in\mathcal I$.
+Merge nonorthogonal spans transitively, taking their sums. The resulting
+components and their orthogonal complement are invariant under $H_0$.
+All active site vectors belong to individual components. No eigenvector
+within a component can vanish on all its active sites, since it would
+then be orthogonal to their cyclic spans.
+
+Within a component the Lie algebra generated by $H_0$ and the active
+$P_i$ contains all matrix units. To verify this, orthogonalize the
+successive powers starting from $e_i$. In this basis $H_0$ on $U_i$
+is tridiagonal with nonzero consecutive off-diagonals by cyclicity.
+Commuting $H_0$ with $P_i$, and then commuting again with $P_i$,
+isolates the skew and symmetric parts of the first edge. These give both
+matrix units and their commutator gives the difference of the adjacent
+projections. Continue from the next projection, subtracting the known
+edge each time. This yields all matrix units on $U_i$ supported there.
+To merge two nonorthogonal spans $U,V$, choose unit $x\in U,y\in V$
+with $x^\top y\ne0$. The commutator of their projections and its
+commutator with the first projection, together with that projection,
+give $xy^\top$ and $yx^\top$. If $x,y$ coincide up to sign these are
+already available. Bracketing with matrices supported on $U$ and $V$
+gives all cross matrices. Explicitly, for $u\in U$ and $v\in V$,
+\[
+ [ux^\top,xy^\top]=uy^\top-(y^\top u)xx^\top,\qquad
+ [uy^\top,yv^\top]=uv^\top-(v^\top u)yy^\top .
+\]
+Thus we have all matrices supported on $U+V$.
+
+The unital associative algebra generated by the $X_k(s)$ contains the exterior power
+of $G$ and the number operators $n_i$ on the sector. Indeed linear
+combinations of the field diagonals span all functions of the active
+occupations by the independent two choices at each site. The kinetic
+congruence can be undone using the inverse square root of the exterior
+power of $G$, a polynomial in that matrix. The logarithm
+of $\bigwedge^k G$ is also a polynomial and equals the generator $H_0$ lifted to the
+$k$-particle space. Commutators of such lifts are lifts of commutators.
+Thus the algebra contains all $c_i^\dagger c_j$ in a component basis.
+Products of number projections select individual determinants and
+particle transfers connect them, proving irreducibility, including the
+trivial one-dimensional sectors.
+
+Finally, the field-free complement contributes a common free trace
+that cancels. Choose a real orthonormal component basis retaining every active site vector.
+In this basis the ordinary law is a product. Pair matrix elements between different components vanish by
+separate number conservation. For an insertion within one component
+all spectator traces factor out, with parity signs canceling. The pair
+law is therefore a mixture that changes just one component at a time,
+with weights proportional to $|\mathcal I_j|P_j^{\rm pair}$, where
+$\mathcal I_j$ and $P_j^{\rm pair}$ are its active set and midpoint.
+Subadditivity of the square root bounds the full affinity by the sum
+of component affinities multiplied by square roots of their mixture
+weights. This completes the proof of Theorem~\ref{th:partial}.
+
+\subsection{A computable rate at nonzero tunneling}
+The pattern proof need not provide a practical rate. A direct
+single-slice tilt can sometimes do so. Let $X$ be the difference of
+the sums of the active fields in the two halves. For a sign field
+define $D(z)$ by inserting $e^{zs}$ in each active onsite average.
+Its local entries at occupation $0,1,2$ are respectively
+$\cosh z-p\sinh z$, $q\cosh z$ and $\cosh z+p\sinh z$, where
+$p=\tanh\lambda$. Put $S(z)=KD(z)$ and, for a spin-count vector
+$n=(u,v)$, let $\ell_n(z)=\log\rho(S_n(z))$,
+$\ell_*=\max_n\ell_n(0)$ and $e=(1,1)$. Write
+\begin{align*}
+ \Lambda&=\max_n[\ell_n(0)+\ell_{n-e}(0)],\\
+ J_0(z)&=\max_n[\ell_n(z)+\ell_n(-z)]-2\ell_*,\\
+ J_1(z)&=\max_n[\ell_n(-z)+\ell_{n-e}(z)]-\Lambda.
+\end{align*}
+The maxima use only admissible sectors. Suppose some maximizing pair
+for $\Lambda$ has nonzero insertion overlap between its top eigenspaces
+in the untilted $V$ convention. Then
+\begin{equation}\label{eq:contact}
+ \limsup_{h\to\infty}h^{-1}\log F
+ \le [J_0(z)+J_1(z)]/2.
+\end{equation}
+Indeed, bound $F$ by
+$\sqrt{\E_0e^{zX}\E_1e^{-zX}}$. Each moment has two tilted
+half transfers in its numerator. For fixed $z$ each block is similar
+to a positive definite matrix, so its $h$th power has norm
+$O(e^{h\ell_n(z)})$. The untilted denominators $Z$ and $ZP$ are
+bounded below by positive constants times $e^{2h\ell_*}$ and
+$e^{h\Lambda}$, respectively. This gives Eq.~\eqref{eq:contact}.
+Whenever the sum of the two $J$'s is negative the necessary growth
+rate of the sample count per unit $\beta$ is at least
+$-(J_0+J_1)/(2d)$.
+
+\paragraph{Two rungs.}
+Take two dimers joined by two rungs, with unit hopping on all four bonds.
+Use $d=0.05$ and put $g=10$, sign fields and the normalized pair sum
+$B$ on the first dimer only. Choose the exact crossing $\nu_*$ of the
+leading eigenvalues in $a=(1,1)$ and $b=(2,2)$. We find
+$-0.093654744<\nu_*<-0.093654743$. All other particle sectors lie more
+than $0.3746$ higher in energy. Both leading states are simple, so the
+limiting density is $3/4$. The squared matrix element of $B$ from $b$
+to $a$ lies in $(0.88935442,0.88935443)$. Hence $\Lambda=2\ell_*$
+and $P$ tends to half this square, about $0.44468$.
+At $z=0.056$ the maximizers for $J_0$ and $J_1$ are $a$ and $b$,
+respectively, and
+\[
+  0.01118356<J_0(z)<0.01118357,\qquad
+ -0.05324790<J_1(z)<-0.05324789 .
+\]
+Thus the chance of reaching any fixed positive fraction of $P$ vanishes
+exponentially for sample counts satisfying
+\[
+ \limsup_{\beta\to\infty}\beta^{-1}\log L<0.42064 .
+\]
+
+To certify the numbers, let $H=S_n(z)^{4096}/\Tr S_n(z)^{4096}$.
+Its eigenvalues are positive and sum to one, so
+$\Tr H^2\le\rho(H)\le1$. Integer intervals for the two traces therefore
+enclose each log root. At zero tilt write $H_a,H_b$ for the two
+normalized powers. Each $\Tr H_i^2$ exceeds $1/2$, proving simplicity.
+Since $D$ commutes with $B$, $\Tr(H_a B H_b B^\dagger)$ averages
+squared matrix elements in the symmetrized eigenbases. Each is at most
+$\|B\|^2\le2$, so the difference from the leading square is at most
+$2[1-(\Tr H_a^2)(\Tr H_b^2)]$.
+
+\section{A separate test on bilayer data}
+The distinction between a missing signal and a change of averages matters
+for interpreting simulations. The public data of Zhang et al.\
+\cite{bilayer,data} include both the zero-momentum pair correlation
+of the attractive sheet and the associated susceptibility. Consider
+the isolated sheet at $U=-10$, interlayer hopping $t_\perp=0$ and
+$\beta=10$, with unit intralayer hopping. The midpoint of the 201
+tabulated time samples is $0.00002406$. The Simpson integral is
+$9.87817$, whereas the separate response table gives $15.73808$.
+Sampling alone cannot break a linear identity preserved within and
+across records.
+
+\paragraph{A conditional check.}
+The article cites SmoQyDQMC release 0.3. In the publicly available
+\href{https://github.com/SmoQySuite/SmoQyDQMC.jl/blob/v0.3.0/src/Measurements/write_measurements.jl#L111-L133}{v0.3.0 writer}
+and a compatible
+\href{https://github.com/SmoQySuite/JDQMCMeasurements.jl/blob/v1.4.0/src/susceptibility.jl#L23-L45}{JDQMCMeasurements v1.4.0 quadrature},
+the saved momentum array can be integrated by composite Simpson
+on this even-step grid. The
+\href{https://github.com/SmoQySuite/SmoQyDQMC.jl/blob/v0.3.0/src/Measurements/process_correlation_measurements.jl#L650-L701}{exporter}
+prints eight decimals. These sources specify a testable convention.
+The exact installed versions, input records and pooling procedure
+are unavailable in the plotting archive.
+
+Let $y_j$ be the time means, $w_j$ the nonnegative Simpson weights
+summing to $\beta$, and $\chi$ the mean response. Suppose each input
+obeys that quadrature before rounding, and both channels use common
+normalized weights. With an error allowance
+$\epsilon=5\times10^{-9}+10^{-13}$ per mean for rounding and arithmetic,
+linearity gives
+\[
+ \left|\chi-\sum_j w_j y_j\right|\le(1+\beta)\epsilon .
+\]
+Of 112 sheet-1 settings, the reported integral is above this range
+in 85, below in 26 and within it in one. This test is independent
+of equilibrium and of the noise distribution.
+
+\paragraph{How much could selection remove?}
+More generally, suppose the response keeps the complete pool but each
+time mean retains only a subset, renormalizing the same nonnegative
+weights. If the retained fraction of weight at time $j$ is
+$\alpha_j\in(0,1]$, the retained contribution to the original integral
+is at most $\sum_j w_j\alpha_j(y_j+\epsilon)\le\sum_j w_j(y_j+\epsilon)$
+because every archived mean is positive. The omitted contribution as a
+fraction of the full positive response is therefore at least
+\[
+ \frac{\chi-\sum_j w_j y_j-(1+\beta)\epsilon}{\chi+\epsilon}
+ \quad\text{whenever the numerator is positive.}
+\]
+This bound exceeds $37.23\%$ for the isolated example and exceeds
+$10\%$, $25\%$ and $50\%$ in 20, 13 and 3 settings, respectively.
+It does not require a count of independent runs. Removing only rounded zeros
+cannot explain these positive gaps. Every retained mean exceeds
+$1.7\times10^{-5}$, so adding such zeros back could only reduce it
+apart from rounding. This argument does not exclude that mechanism
+for the 26 negative gaps.
+The calculation describes what such a selection rule would require.
+It cannot show that selection occurred.
+
+\paragraph{Scope of the comparison.}
+For the field representations and unmodified estimator considered
+here, Theorem~\ref{th:partial} covers any fixed finite bilayer, including
+nonzero tunneling. It does not quantify the error in these data. For
+the isolated $8\times32$ sheet even the Gaussian contrast gives only
+$\beta g/A=100/256$ at this temperature. Once particles can tunnel
+into a sheet with $g=0$, conservation of their number on the attractive
+sheet fails and the explicit uniform-contrast formula is unavailable.
+Neither the measurement
+implementation nor the source of the discrepancy can be inferred from
+these means. Run identifiers, integration conventions and weights shared
+between the two channels would distinguish a within-run mismatch from a
+pooling difference. No conclusion about the independent stiffness
+measurements follows.
+
+\section{Discussion}
+For the direct midpoint ratio, a conserved charge supplies an explicit
+field statistic when attraction is uniform. With tunneling into a
+noninteracting metal, finite field patterns still distinguish the
+particle sectors visited on opposite sides of an insertion. On fixed open
+chains, even the part left after integrating out one Gaussian direction
+has exponentially small overlap. On these small systems a bounded
+insertion measurement is practical because the required transfer powers
+fit in memory. Extending it to large lattices requires a different way
+to sample the joint law. The present rates give no thermodynamic-limit
+cost at fixed temperature, no transition-temperature estimate and no
+criterion for superconducting order.
+
+\section*{Data and computational methods}
+The ancillary material includes the complete field enumerations,
+transfer calculations, interval endpoints, independent diagonalizations,
+sampling code, seeds and tables. The transfer enclosures use rational
+or scaled integer arithmetic, bounding the kinetic exponential
+remainder, propagating errors through matrix powers and rounding interval
+endpoints outwards. The sampling runs use floating point. Their intervals
+describe the ideal independent sampling procedure and exclude
+implementation error. The archive test reads the original ZIP from
+Ref.~\cite{data} and checks its digest. It requires no simulation inputs.
+\section*{Use of generative AI}
+AI tools contributed to the literature search, mathematical
+arguments, code, execution and interpretation of calculations, manuscript
+preparation and technical checks. These checks do not constitute independent
+human peer review.
+
+\begin{thebibliography}{99}
+\bibitem{bilayer} Y. Zhang, P. M. Dee, B. Cohen-Stead, T. A. Maier,
+S. Johnston and R. Scalettar,
+\href{https://doi.org/10.1103/lcgr-bqcv}{Optimizing the critical
+temperature and superfluid density of a metal-superconductor bilayer},
+Phys. Rev. B \textbf{112}, 064510 (2025).
+\bibitem{data}
+\href{https://doi.org/10.5281/zenodo.15921003}{Bilayer plotting data},
+Zenodo record 15921003 (2025). Sheet 1, $P_s$ versus $\beta$
+and $\tau$ tables.
+\bibitem{endres} M. G. Endres, D. B. Kaplan, J.-W. Lee and A. N. Nicholson,
+\href{https://arxiv.org/abs/1106.0073}{Noise, sign problems, and
+statistics}, arXiv:1106.0073 (2011).
+\bibitem{yunus} C. Yunus and W. Detmold,
+\href{https://arxiv.org/abs/2205.01001}{Infinite variance in Monte Carlo
+sampling of lattice field theories}, Phys. Rev. D \textbf{106}, 094506 (2022).
+\bibitem{shi} H. Shi and S. Zhang,
+\href{https://arxiv.org/abs/1511.04084}{Infinite variance in fermion
+quantum Monte Carlo calculations}, Phys. Rev. E \textbf{93}, 033303 (2016).
+\bibitem{cd} S. Chatterjee and P. Diaconis,
+\href{https://doi.org/10.1214/17-AAP1326}{The sample size required in
+importance sampling}, Ann. Appl. Probab. \textbf{28}, 1099 (2018).
+\bibitem{worm} E. Burovski, N. Prokof'ev, B. Svistunov and M. Troyer,
+\href{https://arxiv.org/abs/cond-mat/0605350}{The Fermi-Hubbard
+model at unitarity}, New J. Phys. \textbf{8}, 153 (2006).
+\bibitem{hirsch} J. E. Hirsch,
+\href{https://doi.org/10.1103/PhysRevB.28.4059}{Discrete
+Hubbard--Stratonovich transformation for fermion lattice models},
+Phys. Rev. B \textbf{28}, 4059 (1983).
+\href{https://doi.org/10.1103/PhysRevB.29.4159}{Erratum},
+Phys. Rev. B \textbf{29}, 4159 (1984).
+\bibitem{lee} D. Lee,
+\href{https://arxiv.org/abs/nucl-th/0701041}{Spectral convexity for
+attractive SU($2N$) fermions}, arXiv:nucl-th/0701041 (2007).
+\bibitem{gunacker} P. Gunacker, M. Wallerberger, E. Gull, A. Hausoel,
+G. Sangiovanni and K. Held,
+\href{https://arxiv.org/abs/1506.01905}{Continuous-time quantum Monte Carlo
+using worm sampling}, Phys. Rev. B \textbf{92}, 155102 (2015).
+\bibitem{lieb} E. H. Lieb,
+\href{https://doi.org/10.1103/PhysRevLett.62.1201}{Two theorems on
+the Hubbard model}, Phys. Rev. Lett. \textbf{62}, 1201 (1989).
+\bibitem{words} M. van Horssen and M. Gu\c{t}\u{a},
+\href{https://arxiv.org/abs/1407.5082}{Sanov and central limit theorems for
+output statistics of quantum Markov chains}, arXiv:1407.5082.
+\bibitem{selection} T. Benoist, L. Greggio and C. Pellegrini,
+\href{https://arxiv.org/abs/2407.18864}{Exponentially fast selection
+of sectors for quantum trajectories beyond non demolition measurements},
+arXiv:2407.18864.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,20 @@
+&CONTROL
+ calculation='scf', prefix='mgb2', restart_mode='from_scratch',
+ pseudo_dir='./', outdir='./', tprnfor=.true., tstress=.true.
+/
+&SYSTEM
+ ibrav=4, celldm(1)=5.8260252227888, celldm(3)=1.1420694129095, nat=3, ntyp=2,
+ ecutwfc=80, occupations='smearing', smearing='mp', degauss=0.02
+/
+&ELECTRONS
+ diagonalization='david', mixing_mode='plain', mixing_beta=0.7, conv_thr=1.0d-11
+/
+ATOMIC_SPECIES
+Mg 24.305 Mg.upf
+B 10.811 B.upf
+ATOMIC_POSITIONS crystal
+Mg 0 0 0
+B 0.33372972693728 0.66745945487456 0.5
+B 0.66627027306272 0.33254054512544 0.5
+K_POINTS automatic
+16 16 16 0 0 0

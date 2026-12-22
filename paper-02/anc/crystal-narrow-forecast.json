@@ -1,0 +1,206 @@
+{
+  "inputs_sha256": {
+    "files": {
+      "crystal-followup/width/evidence/mgb2-y0-k4w2/scf.in": "4131e697bf9f1bcd9efe1ced410d429754ba418078b08cacd912bce3bf6bb540",
+      "crystal-followup/width/evidence/mgb2-ym-k4w2/scf.in": "7a90a22285338264a7e3b3d1059a0360b31d5eb4251e62c720d630aa6cbf48d7",
+      "crystal-followup/width/evidence/mgb2-ym-k8w2/scf.in": "a82d569417c50e5995ca862faaa4d89e1917eb8d7f6669efb7bf4dead12b9ce0",
+      "crystal-followup/width/evidence/mgb2-yp-k4w2/scf.in": "50c05092da0f7c18029c428af34d86d41aeb59facce64a73b2da651412539ffe",
+      "crystal-followup/width/evidence/mgb2-yp-k8w2/scf.in": "8a6e03d2418407ff308c8117cef292a831179cb0dca585f14ddda342a01e7cda",
+      "crystal-followup/width/schemas.zip": "ac3eb97fb974647ea7c4fb8766460a4cb24526a21d07257c4007720020229bdc",
+      "crystal-narrow/narrow.py": "af094d1027105c70419bd6554691c9df3879f64fc6fda497414f290edc69296b",
+      "crystal-narrow/submit.py": "e06eabd7dcaa1d84531655076c025b4803d2a478617b877750c15afb8164345e",
+      "crystal-refinement/evidence/mgb2-y0-k12w2/scf.in": "ff2840ebd5f47d0814e917f370a2433619fc5ded1cc45d446b858a26319a7621",
+      "crystal-refinement/evidence/mgb2-ym-k12w2/scf.in": "eef1e24ec3a110b301aa774200eb5ae77e079d96e85bc77a90a3fc77cea67000",
+      "crystal-refinement/evidence/mgb2-yp-k12w2/scf.in": "bf94a2b75228a07c1924e9e3f61f477a17ecf13619cd5eb02dabff08e82eed60",
+      "crystal-refinement/schemas.zip": "0860b0fe5d058ac4b1735131f709e0080b6ab4c1e9d7a26e6caea5863556c2e5",
+      "crystal-sampling/sampling.py": "de3af0e6fabb7e0c46cc5469fd88f62330590b478d1aec77a391f46c431aa724",
+      "paper-02/evidence/inputs/inputs.csv": "19109409e2e70fb2590161f8366cd587b05b2971592afd85e2bfec12147d7417",
+      "paper-02/evidence/mgb2-mp-2/scf.in": "e449a2fce221023a7c35d8d9fb7bf4d153fde1e54f5925b70c46a7b614920351",
+      "paper-02/scripts/run.py": "57ff4bc9c7c733ecf3fb9e3e7aa576c001b539819fd98ec005b2c56ac76a8c1d"
+    },
+    "source_xml": {
+      "mgb2-ym-k4w2.xml": "6ac73c6d5a2b07c5c43c7a5f33911b7c153ec622baade7917ad55e845250d6a5",
+      "mgb2-y0-k4w2.xml": "6d0edfd914cbfa0800ff130b147b107fab695976f7bcdb70a8e2b6179401a52c",
+      "mgb2-yp-k4w2.xml": "8a81fba8a6b4d1ae84b661b349a911b5319b41098b1f47205e8a4ed972557acd",
+      "mgb2-ym-k8w2.xml": "e038067ce259320d8795de583f2f42fbb8476178cd2d3303ac70573a97de4fbd",
+      "mgb2-mp-2.xml": "3f7243eb8ab9a9e395c4b675d66106d0d473cc3aa7d6c6273a14f7c02be80e06",
+      "mgb2-yp-k8w2.xml": "fb34e885eabfe5ea8b1a71ed1211809d5b46f7a763bc10644c2d6a2f70441124",
+      "mgb2-ym-k12w2.xml": "f60444c1f7d013b52431bf4d11192cdd726ae1f08703bdd84fc586f590e4b564",
+      "mgb2-y0-k12w2.xml": "2735277a2cd9296eafff241c363464463958068e4bb5285575b2b38d7481d354",
+      "mgb2-yp-k12w2.xml": "cc616a99d70ce1b559addfe28aec4794c48dc0118d3bf66a1164a28b14040cd2"
+    },
+    "target_decks": {
+      "mgb2-ym-k4w1/scf.in": "a9474f432bdbc1299b20caedea2a061e7d2918b46e39f9fcef61dae3a1468c71",
+      "mgb2-y0-k4w1/scf.in": "7367bd7edac3d449838a4635f3ec2f621a69772fa545e2768f21ddd44b0b2350",
+      "mgb2-yp-k4w1/scf.in": "208671ba3d69ddb3e5ae1d843e8e003dcfc2ed65c6aedea4146e21ff6f9b5654",
+      "mgb2-ym-k8w1/scf.in": "976a294e028eeea65eeeb29828fd04ec31c92591fa085c7b1a8559f534abdaff",
+      "mgb2-y0-k8w1/scf.in": "49d3569cf4260c1d5aa8c3fe9442e6c394c08fbd1b5ffef969ea2f5047fbc600",
+      "mgb2-yp-k8w1/scf.in": "d42177893017978ee769e88b068954f066ab47edbc7e62739b318e75f2183dda",
+      "mgb2-ym-k12w1/scf.in": "ac573063e041dbc3e8e3587d2b2914f83c986d5a696e357d72274a87b77d3e11",
+      "mgb2-y0-k12w1/scf.in": "2c906f18c0a063532c5dd7962d477bdc5f58194ad2868b8dfc7ad6f2b30b0df9",
+      "mgb2-yp-k12w1/scf.in": "dffa82ad646d4975d83e519ccabfaa1ff7aa393faf1731db19f6eb824301b9ca"
+    }
+  },
+  "forecast": {
+    "system": "fixed-cell MgB2, Gamma E2g, unshifted, MP1",
+    "source_Ry": 0.02,
+    "target_Ry": 0.01,
+    "displacement_bohr": 0.004,
+    "observable": "SCF variational energy central difference converted to cm^-1",
+    "primary": "fixed_charge",
+    "control": "held_mu",
+    "residual": "prediction minus SCF",
+    "tests": [
+      "signed change has correct direction",
+      "100 * abs(residual) / abs(SCF target) <= 1",
+      "abs(residual) <= 1 cm^-1"
+    ],
+    "contrast": "12 cubed minus 8 cubed, same three tests on signed separation",
+    "predictions": [
+      {
+        "mesh": 4,
+        "source_cm": 380.86433139983507,
+        "source_K_Ha_bohr2": 0.05934688340758498,
+        "fixed_charge": {
+          "delta_K_Ha_bohr2": 0.008232696080412438,
+          "target_cm": 406.42375701228406,
+          "delta_cm": 25.55942561244899
+        },
+        "held_mu": {
+          "delta_K_Ha_bohr2": 0.042730895377651734,
+          "target_cm": 499.5016754110736,
+          "delta_cm": 118.63734401123855
+        },
+        "geometries": [
+          {
+            "sign": "m",
+            "source_F_Ha": -65.2899051442105,
+            "source_mu_Ha": 0.3452994817317752,
+            "held_mu_delta_B_Ha": -3.36061127192977e-05,
+            "fixed_charge_delta_B_Ha": -2.8459565587724e-05,
+            "fixed_charge_delta_mu_Ha": 0.0006858566084845807,
+            "held_mu_delta_N": -0.014622767858645247
+          },
+          {
+            "sign": "0",
+            "source_F_Ha": -65.28990609468086,
+            "source_mu_Ha": 0.345317396923621,
+            "held_mu_delta_B_Ha": -3.429993316572677e-05,
+            "fixed_charge_delta_B_Ha": -2.8619824149700435e-05,
+            "fixed_charge_delta_mu_Ha": 0.0007176599699804664,
+            "held_mu_delta_N": -0.015387924531280461
+          },
+          {
+            "sign": "p",
+            "source_F_Ha": -65.28990514605096,
+            "source_mu_Ha": 0.345299512286078,
+            "held_mu_delta_B_Ha": -3.362636496007099e-05,
+            "fixed_charge_delta_B_Ha": -2.851663643710367e-05,
+            "fixed_charge_delta_mu_Ha": 0.0006835576041299696,
+            "held_mu_delta_N": -0.014569690865881668
+          }
+        ]
+      },
+      {
+        "mesh": 8,
+        "source_cm": 569.4078294933404,
+        "source_K_Ha_bohr2": 0.13264906151277955,
+        "fixed_charge": {
+          "delta_K_Ha_bohr2": 0.00037970265820419513,
+          "target_cm": 570.2222007561791,
+          "delta_cm": 0.8143712628386766
+        },
+        "held_mu": {
+          "delta_K_Ha_bohr2": 0.007791473799478865,
+          "target_cm": 585.8920185082229,
+          "delta_cm": 16.48418901488253
+        },
+        "geometries": [
+          {
+            "sign": "m",
+            "source_F_Ha": -65.29178880604024,
+            "source_mu_Ha": 0.3383019492540247,
+            "held_mu_delta_B_Ha": 7.834651150062655e-06,
+            "fixed_charge_delta_B_Ha": 1.1463197388650315e-05,
+            "fixed_charge_delta_mu_Ha": 0.000595369370135046,
+            "held_mu_delta_N": -0.012008396432248603
+          },
+          {
+            "sign": "0",
+            "source_F_Ha": -65.2917908893778,
+            "source_mu_Ha": 0.3382954698118107,
+            "held_mu_delta_B_Ha": 7.728733987022451e-06,
+            "fixed_charge_delta_B_Ha": 1.1481408952462857e-05,
+            "fixed_charge_delta_mu_Ha": 0.0006056755625668542,
+            "held_mu_delta_N": -0.012200360708888525
+          },
+          {
+            "sign": "p",
+            "source_F_Ha": -65.29178872794537,
+            "source_mu_Ha": 0.3383018989016398,
+            "held_mu_delta_B_Ha": 7.872143985565572e-06,
+            "fixed_charge_delta_B_Ha": 1.1511771001337934e-05,
+            "fixed_charge_delta_mu_Ha": 0.0005960809240062592,
+            "held_mu_delta_N": -0.012030118151223235
+          }
+        ]
+      },
+      {
+        "mesh": 12,
+        "source_cm": 568.5842875951556,
+        "source_K_Ha_bohr2": 0.132265634888995,
+        "fixed_charge": {
+          "delta_K_Ha_bohr2": 0.04053972846307374,
+          "target_cm": 649.9051110652687,
+          "delta_cm": 81.32082347011306
+        },
+        "held_mu": {
+          "delta_K_Ha_bohr2": 0.05148374804253564,
+          "target_cm": 670.1689282353583,
+          "delta_cm": 101.58464064020268
+        },
+        "geometries": [
+          {
+            "sign": "m",
+            "source_F_Ha": -65.29183145201723,
+            "source_mu_Ha": 0.3356107979449479,
+            "held_mu_delta_B_Ha": -6.716681672713776e-05,
+            "fixed_charge_delta_B_Ha": -5.999807889445208e-05,
+            "fixed_charge_delta_mu_Ha": -0.0012478228711034212,
+            "held_mu_delta_N": 0.01069314473741656
+          },
+          {
+            "sign": "0",
+            "source_F_Ha": -65.29183354871044,
+            "source_mu_Ha": 0.3356105007494231,
+            "held_mu_delta_B_Ha": -6.801230171404882e-05,
+            "fixed_charge_delta_B_Ha": -6.0660086276698166e-05,
+            "fixed_charge_delta_mu_Ha": -0.001272392804661182,
+            "held_mu_delta_N": 0.010714484365276888
+          },
+          {
+            "sign": "p",
+            "source_F_Ha": -65.29183141290333,
+            "source_mu_Ha": 0.3356107622383779,
+            "held_mu_delta_B_Ha": -6.721030676359874e-05,
+            "fixed_charge_delta_B_Ha": -6.0024822348125895e-05,
+            "fixed_charge_delta_mu_Ha": -0.0012495574243425733,
+            "held_mu_delta_N": 0.010699514899506823
+          }
+        ]
+      }
+    ],
+    "contrast_12_minus_8": {
+      "source_cm": -0.8235418981847715,
+      "fixed_charge": {
+        "target_cm": 79.6829103090896,
+        "delta_cm": 80.50645220727438
+      },
+      "held_mu": {
+        "target_cm": 84.27690972713538,
+        "delta_cm": 85.10045162532015
+      }
+    }
+  },
+  "frozen_local": "2026-12-21T16:25:21.695-08:00"
+}

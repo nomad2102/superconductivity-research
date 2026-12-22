@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153C56}
+\definecolor{sea}{HTML}{006962}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,unicode]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.18em}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\usepackage[T1]{fontenc}
+\title{\bfseries Predicting the smearing sensitivity of the MgB$_2$ $E_{2g}$ mode from three electronic spectra}
+\hypersetup{pdfauthor={Ivan Chukhryaev}}
+\author{Ivan Chukhryaev\\[2pt]{\normalsize\itshape Independent Researcher}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Can three stored electronic spectra warn that a frozen-phonon
+calculation is sensitive to the integration width? We test a
+fixed-charge band-energy update for the zone-center $E_{2g}$ mode
+of MgB$_2$. With first-order Methfessel--Paxton broadening, the
+estimate changes occupations and chemical potential separately at
+each geometry. On a $16^3$ grid a forecast recorded before recomputation
+gave $551.23$ cm$^{-1}$ at 0.03 Ry from $556.52$ cm$^{-1}$ at 0.02 Ry.
+The self-consistent result was $550.75$ cm$^{-1}$. Despite a relative
+error of only $0.087\%$, the forecast placed the change on the wrong
+side of a $1\%$ convergence threshold. A second, deliberately
+larger test exposed a reversal. Reducing the width to 0.01 Ry changed
+the $12^3$ minus $8^3$ difference from $-0.82$ to $+81.50$ cm$^{-1}$.
+The predicted difference was $+79.68$ cm$^{-1}$. On $12^3$ the force-derived
+wavenumber rose by $14.59\%$ although the energy and stress of the undistorted
+cell passed the chosen tolerances.
+Thinning a fine grid to $4^3$ produced errors up to $218.43$ cm$^{-1}$.
+The results support a sensitivity check within one input family and
+show why it cannot certify a converged physical frequency.
+\end{abstract}
+
+\section*{In plain language}
+Computers estimate how fast atoms vibrate by nudging them and measuring
+the energy cost. In a metal this estimate can change when we adjust how
+the computer counts electronic states near the last occupied level.
+We tested whether the electronic energies already saved during the
+calculation could warn us about such changes. They gave useful warnings,
+including one where two grids had seemed to agree. An estimate can
+come close to the final answer and still tell us to stop refining too
+soon. This matters when vibrations are used to judge which materials
+deserve more expensive superconductivity calculations.
+\section{What is being predicted?}
+Testing the Brillouin-zone integral is expensive precisely when a
+vibrational mode responds strongly to the electronic states near the
+Fermi level. The in-plane boron stretch in MgB$_2$ is a well-studied
+example \cite{boeri,lazzeri,calandra}. We ask a limited question.
+After computing three self-consistent ground states for a finite
+displacement, can we predict the effect of a change of integration
+width on their energy curvature before performing any new electronic
+calculation?
+
+There are close precedents. Calandra, Profeta and Mauri
+\cite[Eqs.~(22)--(25) and Fig.~2]{calandra} reuse a screened
+potential derivative to change grid and smearing in a phonon calculation.
+Their MgB$_2$ tests extend to considerably denser meshes. Fixed
+density-of-states estimates of thermal electronic free energies have
+also been compared to self-consistent results for transition metals
+\cite{zhang}. Our input is the set of eigenvalues at each of three
+geometries, each with its own screened potential. We use numerical
+Methfessel--Paxton (MP) broadening \cite{mp}, keep the valence count
+fixed and examine a second difference. No response matrix, electronic
+wavefunctions or interpolation to unsampled momenta enter the estimate.
+
+\subsection{Fixed geometry and numerical controls}
+We use the hexagonal EPW tutorial cell \cite{tutorial} with
+$a=5.8260252227888$ bohr, $c/a=1.1420694129095$, Mg at the origin and
+B at $(1/3,2/3,1/2)$ and $(2/3,1/3,1/2)$ to input precision. Displace
+the B atoms by $+u$ and $-u$ along Cartesian $y$, then reverse both,
+with $u=0.004$ bohr and Mg fixed. The total displacement belongs to the
+zone-center $E_{2g}$ subspace. Use the variational smeared energy per cell
+$F$, the projected force $Q=(f_{1y}-f_{2y})/2$ on this pair and
+\[
+ \mathcal K[F]=\frac{F(-u)+F(u)-2F(0)}{2u^2},\qquad
+ K_{\rm force}=\frac{Q(-u)-Q(u)}{2u}.
+\]
+The factor of two accounts for both moving atoms. For either spring
+coefficient $K$ report
+$\omega=\operatorname{sgn}(K)\sqrt{|K|/m_{\rm B}}/(2\pi c_0)$
+in cm$^{-1}$, where $m_{\rm B}=10.811$ u and $c_0$ is the speed of
+light. The sign preserves negative curvature. A combination
+$2\mathcal K[F]-K_{\rm force}$ cancels the leading $u^2$ error when
+the energy has a smooth even part. The forecast target throughout is
+the \emph{uncorrected} central energy estimate at the same displacement.
+
+Calculations use Quantum ESPRESSO 7.5 \cite{qe}, scalar-relativistic
+PBE norm-conserving PseudoDojo \texttt{nc-sr-05\_pbe\_standard}
+potentials \cite{dojo}, Mg and B valences 10 and 3, and plane-wave and
+density cutoffs of 80 and 320 Ry. Use twelve bands, an unshifted
+$n^3$ grid, first-order MP width $s$ and an electronic convergence
+threshold of $10^{-9}$ Ry. Energies, forces and stresses come from
+the high-precision XML output. The potential files are \texttt{Mg.upf}
+and \texttt{B.upf}. Their SHA-256 prefixes are
+\texttt{15cdd9380687} and \texttt{0684ccd9b6b3}, respectively.
+Complete digests, inputs and numerical records accompany the paper.
+
+\section{A fixed-charge estimate from the stored spectra}
+For weights $w$ including spin and $z=(\varepsilon-\mu)/s$, put
+\begin{align}
+ f(z)&=\tfrac12\operatorname{erfc}(z)-z e^{-z^2}/(2\sqrt\pi),&
+ g(z)&=(z^2/2-1/4)e^{-z^2}/\sqrt\pi,\\
+ B(\mu,s)&=16\mu+\sum w[(\varepsilon-\mu)f(z)+s g(z)],&
+ M(s)&=\sum w s g(z).
+\end{align}
+The sums run over bands and momenta. All energies within a formula
+use the same units. The MP term $M$ is the code's \texttt{demet}.
+Since $g'=-zf'$, the partial derivatives of $B$ at fixed spectrum
+are $16-\sum wf$ with respect to $\mu$ and $M/s$ with respect to $s$.
+The charge equation $\sum wf=16$ sets the first derivative to zero.
+The second is also the total width derivative along a smooth branch
+of charge roots in this fixed spectrum.
+
+For each displacement $x=0,\pm u$ use the bands of the source
+calculation at $x$ for both terms on the right of the update
+\begin{equation}\label{eq:predict}
+ \widehat F_t(x)=F_s(x)+B_x(\mu_t,t)-B_x(\mu_s,s).
+\end{equation}
+Here $t$ is the target width. The primary estimate solves the charge
+equation anew for $\mu_t$. A control sets $\mu_t=\mu_s$ and permits
+charge drift. A second baseline keeps the entire source energy.
+As an additional retrospective check, linearizing the band term in
+width gives
+$\widehat K_{\rm lin}=\mathcal K[F_s]+(t/s-1)\mathcal K[M_s]$.
+Only the finite update in Eq.~\eqref{eq:predict} is the primary forecast.
+
+Advanced smearing can yield several chemical potentials
+\cite{roots}. At each geometry we bracket the solution within $2t$
+of the source $\mu_s$ and bisect to a charge residual below $10^{-10}$
+electron per cell. We recursively subdivide the bracket to check that
+each subinterval either excludes 16 electrons or has positive charge
+derivative. Bounds use endpoints and stationary points of $f$ at
+$\pm\sqrt{3/2}$, and the minima of $-f'$ at $\pm\sqrt{5/2}$.
+This is a local floating-point check. A global uniqueness claim for MP
+occupations would be unjustified.
+
+\subsection{Why a width change can be easier than a grid change}
+A local stationary-functional argument \cite{foulkes} clarifies the
+approximation. Let $\Phi_x(v,s)$ be a smooth finite-basis stationary
+functional in independent variables $v$ after eliminating the charge
+root. For example, write $v=(\rho,V)$ for a trial density and a trial
+Hartree and exchange-correlation potential, with fixed ionic one-body
+terms included in the eigenvalues. In a consistent basis one may write
+\[
+ \Phi_x=B_x[V,s]+E_{\rm Hxc}[\rho]-\langle V,\rho\rangle+E_{\rm ion}(x).
+\]
+The band derivative with respect to each eigenvalue is $wf$ at fixed
+charge. Thus the potential derivative equates the occupied density to
+$\rho$ and the density derivative equates $V$ to the functional
+derivative of $E_{\rm Hxc}$. Remove the constant potential gauge and
+restrict to charge-conserving density variations. Suppose that changing the width at fixed $v$ changes only its
+band term as in Eq.~\eqref{eq:predict}, and that $\Phi_v=0$ along a
+smooth branch $v_s$ with invertible Hessian $H_x=\Phi_{vv}$ in the
+chosen coordinates. Write $a_x=\Phi_{vs}$ at the source. For
+$\Delta=t-s$, differentiating stationarity gives
+$v_s'=-H_x^{-1}a_x$. Taylor expansion around the target stationary
+point then gives
+\begin{equation}\label{eq:stationary}
+ \widehat F_t(x)-F_t(x)
+ =\tfrac12\Delta^2 a_x^\top H_x^{-1}a_x + O(\Delta^3).
+\end{equation}
+This conditional argument assumes a consistent stationary functional
+and the same local solution branch. It explains the cancellation
+of the first-order relaxation term. It does not bound a finite step
+or establish these hypotheses for a numerical run.
+
+The held-$\mu$ control also agrees through first order on a regular
+branch. At width $t$, let $\delta N$ be the excess electron count at
+$\mu_s$ and $\chi$ the charge derivative there. If $\chi$ stays
+positive away from zero and the local correction is small, expanding
+$B$ at $\mu_s$ gives
+\[
+ B(\mu_t,t)-B(\mu_s,t)=(\delta N)^2/(2\chi)+O((\delta N)^3).
+\]
+This follows from $B_\mu=-\delta N$, $B_{\mu\mu}=-\chi$ and
+$\mu_t-\mu_s=-\delta N/\chi+O((\delta N)^2)$.
+
+The operator $\mathcal K$ acts on the residual at three geometries.
+Writing $r_x=\widehat F_t(x)-F_t(x)$ gives the exact relation
+\[
+ \widehat K-K=
+ \big[(r_{-u}+r_u)/2-r_0\big]/u^2 .
+\]
+Even a definite sign of all three energy errors would not determine
+the sign of the curvature error. If the expansion in
+Eq.~\eqref{eq:stationary} holds in $C^2([-u,u])$ with a uniform
+remainder, write $C(x)=a_x^\top H_x^{-1}a_x$. Integrating the second
+derivative against the triangular kernel $u-|x|$ gives
+\[
+ |\widehat K-K|\le \tfrac14\Delta^2\sup_{|x|\le u}|C''(x)|
+                 +O(|\Delta|^3).
+\]
+A smooth residual can therefore have a finite curvature error as
+$u\to0$. Independent energy perturbations bounded by $\epsilon$ can
+instead move $\mathcal K$ by $2\epsilon/u^2$. Changing the integration
+grid by a large discrete step supplies no small $\Delta$ for Eq.~\eqref{eq:stationary}.
+
+For a nested mesh $n^3\to m^3$, $m$ dividing $n$, we also tested
+Eq.~\eqref{eq:predict} using only points whose three integer reciprocal
+indices are multiples of $n/m$ in the target term. A crystal point
+operation acts by a unimodular matrix in this basis and preserves
+membership in the subset. We multiply each retained weight by $(n/m)^3$
+and verify that star multiplicities sum to $m^3$ before spin.
+This test can thin a grid. Neither $8^3\to12^3$ nor $12^3\to16^3$
+can be inferred this way.
+
+\section{Forecasts recorded before new electronic calculations}
+The retrospective study used the grid and width combinations reported
+in the next section. We then fixed a primary prediction, a held-$\mu$
+control and three checks before each new set of target calculations.
+The checks are direction of change, absolute error relative to the
+recomputed value at most $1\%$, and absolute error at most 1 cm$^{-1}$.
+These are separate diagnostics. In particular, the relative error test
+differs from asking whether the \emph{change from the source} lies
+within a $1\%$ convergence tolerance.
+
+\subsection{A close forecast that misses the threshold}
+The $16^3$ source at 0.02 Ry gave $556.5205$ cm$^{-1}$. At 0.03 Ry
+the fixed-charge forecast was $551.2285$ and the held-$\mu$ forecast
+was $551.0516$ cm$^{-1}$. Recomputing gave $550.7471$ cm$^{-1}$.
+The errors of $+0.4814$ and $+0.3045$ cm$^{-1}$ both pass all three
+checks. Keeping the source value would have missed by $+5.7734$
+cm$^{-1}$, or $1.0483\%$ of the target. The held-$\mu$ control is
+closer here. The quadratic charge correction predicts a separation of
+$0.1768$ cm$^{-1}$ between the two estimates, compared with the
+actual separation of $0.1769$ cm$^{-1}$.
+
+The actual change relative to the source is $-1.0374\%$, compared
+with forecasts of $-0.9509\%$ and $-0.9827\%$. In the fixed-charge
+calculation the difference between the mean displaced energy residual
+and the central residual is just $0.0945$ microelectronvolt per cell.
+Recomputed force wavenumbers of $556.474$ and $550.663$ cm$^{-1}$
+also put the change beyond $1\%$. The central stress changes by
+$1.304$ kbar in the axial direction despite a variational energy
+change of only $-0.217$ meV per atom. These are differences within
+a given implementation, with no claim of sub-wavenumber physical
+accuracy.
+
+A sensitivity test quantifies how close this example is to the
+boundary. Set $A_s=[F_s(-u)+F_s(u)]/2-F_s(0)$. For a $1\%$ decrease,
+the boundary is $A_t=0.99^2 A_s$. At $16^3$ we find
+$A_t-0.99^2A_s=-3.003\times10^{-9}$ Ry. Perturbing each of the six
+energies by at most $\epsilon$ changes this difference by at most
+$2(1+0.99^2)\epsilon$. The break-even value is
+$7.58\times10^{-10}$ Ry. The $10^{-9}$ Ry electronic stopping threshold
+is larger and is not itself a rigorous energy error bound.
+
+After examining this margin, we repeated both $16^3$ triples with a
+$10^{-11}$ Ry threshold, holding the other inputs fixed. At 0.02 and
+0.03 Ry the energy estimates became $556.5200$ and $550.7478$
+cm$^{-1}$. The change was $-1.0372\%$ from energies, $-1.0315\%$
+from forces and $-1.0429\%$ after canceling the quartic term.
+Reweighting the tighter source at fixed charge gave $551.2040$
+cm$^{-1}$, or $-0.9552\%$. Thus all three recomputed measures still
+crossed the threshold and the band estimate still did not. These six
+runs are a precision check on the same case and do not add new
+forecasts.
+
+\subsection{A larger separation test}
+A second set of forecasts tested the change from 0.02 to 0.01 Ry.
+We selected that width after inspecting the predictions and before
+computing the target states. It separates the two band estimates and
+tests a specific reversal of the apparent agreement between $8^3$
+and $12^3$. At 0.02 Ry their energy wavenumbers differ by only
+$-0.824$ cm$^{-1}$ ($12^3$ minus $8^3$). The predicted contrast at
+0.01 Ry is $+79.683$ cm$^{-1}$ at fixed charge and $+84.277$ cm$^{-1}$
+at held $\mu$.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Grid & Source & Held $\mu$ & Fixed charge & Recomputed & Error & Relative\\
+\midrule
+$16^3$ & 556.52 & 551.05 & 551.23 & 550.75 & $+0.48$ & $0.087\%$\\
+\midrule
+$4^3$ & 380.86 & 499.50 & 406.42 & 405.04 & $+1.39$ & $0.342\%$\\
+$8^3$ & 569.41 & 585.89 & 570.22 & 570.39 & $-0.17$ & $0.030\%$\\
+$12^3$ & 568.58 & 670.17 & 649.91 & 651.89 & $-1.99$ & $0.305\%$\\
+$12^3-8^3$ & $-0.82$ & 84.28 & 79.68 & 81.50 & $-1.82$ & $2.230\%$\\
+\bottomrule
+\end{tabular}
+\caption{Prospective predictions in cm$^{-1}$ from 0.02 Ry to 0.03 Ry
+(first row) or 0.01 Ry (remaining rows). Error is fixed charge minus
+recomputation, calculated before rounding. The last column divides its
+magnitude by that of the recomputation. The final contrast reuses two rows.}
+\end{table}
+
+The recomputed difference of $+81.500$ cm$^{-1}$ confirms the
+reversal. Both forecasts miss the contrast by more than 1 cm$^{-1}$
+and more than $1\%$. The force and quartic-canceled estimates give
+$+80.874$ and $+82.127$ cm$^{-1}$, respectively. At $12^3$, narrowing
+the width changes the central energy by $-0.547$ meV per atom.
+The largest change in any stress component,
+$\max_{ij}|\Delta\sigma_{ij}|$, is $0.644$ kbar. Both changes are
+within our 1 meV per atom and 1 kbar diagnostics. Yet the force
+wavenumber rises from $568.659$ to $651.612$ cm$^{-1}$, or $14.59\%$.
+These scalar and tensor checks at the undistorted geometry cannot
+substitute for a derivative check at the displaced geometries.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{width.pdf}
+\caption{Left, the three finer grids. Points are self-consistent
+calculations and lines guide the eye. The width decreases to the right.
+Right, errors of the two band updates in the first four rows of Table~1.
+The dashed line marks the 1 cm$^{-1}$ diagnostic. The $16^3$ test goes
+to a wider smearing and the other three go to a narrower one.}
+\end{figure}
+
+Across the four individual forecasts, the fixed-charge calculation
+gets the direction right and stays within $1\%$ in all four. Two pass
+the 1 cm$^{-1}$ test. At 0.01 Ry the held-$\mu$ estimates miss by
+$94.46$, $15.50$ and $18.27$ cm$^{-1}$ on $4^3$, $8^3$ and $12^3$,
+respectively, even though the maximum charge drift at any geometry
+is below $0.016$ electron per cell. On $4^3$ the force estimate
+$412.48$ cm$^{-1}$ differs from the energy estimate by $7.44$ cm$^{-1}$,
+more than the error in the fixed-charge forecast. A high score against
+the finite-step energy target does not imply accurate harmonic curvature.
+The negative residuals on $8^3$ and $12^3$ rule out a general upper
+estimate within this family.
+
+Both forecast sets are local, dated computation records with hashes
+of the sources. They have no independent timestamp. The second set
+was chosen to challenge the estimate. The four cases do not constitute
+a random test set or independent evidence across different materials.
+
+\section{How far the estimate travels}
+\subsection{Retrospective width and grid changes}
+The original 20 comparisons comprised 12 directed changes between
+adjacent widths of 0.04, 0.03 and 0.02 Ry on $4^3$, $8^3$ and $12^3$,
+and eight nested grid changes. Reversals reuse the same calculations.
+All 20 fixed-charge residuals were positive. The stationary argument
+supplies no one-sided bound. Across the 12 width comparisons, median
+absolute errors in cm$^{-1}$ were 18.33 for the unchanged source,
+16.65 for the linear estimate, 2.51 at held $\mu$ and 0.48 at fixed
+charge. Both finite updates improved on the unchanged baseline in
+every one of these comparisons.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Change & Source & Linear & Held $\mu$ & Fixed charge & Recomputed\\
+\midrule
+$4^3$, $0.03\to0.02$ & 323.17 & 301.47 & 387.63 & 391.00 & 380.86\\
+$8^3$, $0.03\to0.02$ & 562.76 & 569.40 & 566.61 & 569.67 & 569.41\\
+$12^3$, $0.03\to0.02$ & 538.57 & 549.72 & 568.12 & 569.18 & 568.58\\
+$12^3$, $0.02\to0.03$ & 568.58 & 517.15 & 539.01 & 539.27 & 538.57\\
+\midrule
+$8^3\to4^3$, $0.02$ & 569.41 & --- & 1017.34 & 599.30 & 380.86\\
+$12^3\to4^3$, $0.02$ & 568.58 & --- & 858.86 & 512.33 & 380.86\\
+$16^3\to4^3$, $0.02$ & 556.52 & --- & 841.28 & 524.66 & 380.86\\
+$16^3\to8^3$, $0.02$ & 556.52 & --- & 540.79 & 577.55 & 569.41\\
+\bottomrule
+\end{tabular}
+\caption{Selected retrospective changes. Entries are energy wavenumbers
+in cm$^{-1}$, with widths in Ry. Linear denotes a first-order update of
+the curvature in the width. All comparisons accompany the paper.}
+\end{table}
+
+At fixed charge, the eight directed width changes on $8^3$ and $12^3$
+give discrepancies between 0.182 and 0.702 cm$^{-1}$. The four on
+$4^3$ give 7.12 to 12.95 cm$^{-1}$. The linear estimate is close
+on $8^3$ for the decrease from 0.03 to 0.02 Ry, but it has the wrong
+direction on $4^3$ for that step. On $12^3$ the held-$\mu$ control is
+closer than fixed charge in both directions of the same step.
+
+For the six thinnings from $8^3$ or $12^3$ to $4^3$ the fixed-charge
+discrepancies range from 59.55 to 218.43 cm$^{-1}$. Thinning $8^3$
+at 0.02 Ry even predicts the wrong direction. The $16^3\to8^3$
+calculation at that width recovers the direction at fixed charge but
+overshoots by 8.14 cm$^{-1}$. These comparisons change the size of the
+perturbation as well as its type. They cannot establish a general
+advantage of reweighting in width.
+
+\subsection{Which convergence checks disagree?}
+At fixed 0.02 Ry the recomputed force wavenumbers on $8^3$, $12^3$
+and $16^3$ are $569.604$, $568.659$ and $556.474$ cm$^{-1}$.
+The first refinement changes the mode by only $-0.17\%$ and the
+next by $-2.14\%$. On the latter step the central energy
+changes by $+0.476$ meV per atom and the largest change in any
+stress component is $0.924$ kbar. Both pass the respective 1 meV per atom
+and 1 kbar diagnostics. These are working tolerances for this study.
+On the preceding step the largest stress change was $13.03$ kbar.
+A small change on a single refinement is inadequate evidence for
+joint convergence.
+
+The resulting grid error also depends on the width. The $12^3\to16^3$
+force shift at 0.03 Ry is $+12.154$ cm$^{-1}$. At 0.02 Ry it is
+$-12.185$ cm$^{-1}$. The difference of $-24.339$ cm$^{-1}$ measures
+their interaction directly. An additive grid plus width correction
+would give zero for this contrast.
+
+\subsection{Why the choice of energy matters}
+At $4^3$, 0.04 Ry, the MP correction contributes
+$\mathcal K[M]=0.22379$ Ry/bohr$^2$, exceeding
+$\mathcal K[F]=0.12373$ Ry/bohr$^2$. Substituting the separate
+internal energy $F-M$ would give $-349.70$ cm$^{-1}$ instead of
+$+388.85$ cm$^{-1}$ from $F$ and $+389.39$ cm$^{-1}$ from forces.
+The identity for the width derivative explains why the correction
+can matter for a displaced metal. The negative curvature of that
+substituted quantity is no evidence of a lattice instability.
+
+\section{Implications and limits}
+For calculations of this kind, the stored bands allow a low-cost
+question before a new run. Which width or grid choices are likely
+to change a specific finite-displacement result? A large forecast
+change warrants direct testing. A small one cannot remove the need
+for a convergence sequence. In particular the $16^3$ example shows
+that forecasting the value and deciding to stop refining can succeed
+or fail separately.
+
+This is a fixed-cell numerical benchmark on one metal with one set of
+potentials and one electronic structure implementation. Widths are
+integration parameters. We do not extrapolate to zero broadening, infer
+the physical phonon energy, assign a pressure to a residual stress, or
+estimate a transition temperature. Material screening at ambient pressure
+would also need a relaxed structure, independent convergence of the
+basis and integration grids, and stability and coupling calculations
+beyond this mode.
+
+\section*{Data and computational methods}
+The ancillary material includes the spectra and weights, variational
+energies, MP terms, forces and stresses at all three geometries, the two
+local forecast records, input templates and an offline Python analysis.
+The fully recomputed references use the same electronic solver and
+default randomized initial states. Numerical agreement at the last digits
+is build-dependent. The original potential files and executables are
+external. Across the 42 primary electronic states the magnitude of
+the occupation of the highest retained band and its recomputed
+fixed-charge counterparts stayed below $10^{-68}$. All 12 new states
+converged in seven iterations. At $12^3$, an unconverged eigenvalue
+was reported during iteration four for the negative displacement
+at 0.03 Ry and the positive displacements at 0.02 and 0.01 Ry.
+The warnings did not persist to convergence.
+The six higher-precision calculations took eight or nine iterations
+and had no such warning.
+\newpage
+\section*{Use of generative AI}
+AI tools contributed to the literature search, mathematical
+arguments, code, execution and interpretation of calculations, manuscript
+preparation and technical checks. These checks do not constitute independent
+human peer review.
+
+\begin{thebibliography}{99}
+\bibitem{boeri} L. Boeri, G. B. Bachelet, E. Cappelluti and L. Pietronero,
+\href{https://arxiv.org/abs/cond-mat/0112075}{Small Fermi energy and phonon
+anharmonicity in MgB$_2$ and related compounds}.
+\bibitem{lazzeri} M. Lazzeri, M. Calandra and F. Mauri,
+\href{https://arxiv.org/abs/cond-mat/0306650}{Anharmonic phonon frequency
+shift in MgB$_2$}.
+\bibitem{calandra} M. Calandra, G. Profeta and F. Mauri,
+\href{https://arxiv.org/abs/1007.2098}{Adiabatic and non-adiabatic phonon
+dispersion in a Wannier function approach}.
+\bibitem{zhang} X. Zhang et al.,
+\href{https://doi.org/10.1103/PhysRevB.95.165126}{Accurate electronic
+free energies of the 3$d$, 4$d$, and 5$d$ transition metals at high
+temperatures}, Phys. Rev. B \textbf{95}, 165126 (2017).
+\bibitem{mp} M. Methfessel and A. T. Paxton,
+\href{https://doi.org/10.1103/PhysRevB.40.3616}{High-precision sampling
+for Brillouin-zone integration in metals}, Phys. Rev. B \textbf{40}, 3616 (1989).
+\bibitem{tutorial} \href{https://docs.epw-code.org/tutorials/tutorial_04/index.html}{EPW
+superconductivity tutorial}, input geometries and pseudopotentials.
+\bibitem{qe} P. Giannozzi et al.,
+\href{https://doi.org/10.1088/1361-648X/aa8f79}{Advanced capabilities
+for materials modelling with Quantum ESPRESSO},
+J. Phys. Condens. Matter \textbf{29}, 465901 (2017).
+\bibitem{dojo} M. J. van Setten et al.,
+\href{https://arxiv.org/abs/1710.10138}{The PseudoDojo},
+Comput. Phys. Commun. \textbf{226}, 39 (2018).
+\bibitem{roots} F. J. dos Santos and N. Marzari,
+\href{https://arxiv.org/abs/2212.07988}{Fermi energy determination for
+advanced smearing techniques}.
+\bibitem{foulkes} W. M. C. Foulkes and R. Haydock,
+\href{https://doi.org/10.1103/PhysRevB.39.12520}{Tight-binding models and
+density-functional theory}, Phys. Rev. B \textbf{39}, 12520 (1989).
+\end{thebibliography}
+\end{document}

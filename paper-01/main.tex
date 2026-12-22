@@ -1,0 +1,571 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153C56}
+\definecolor{sea}{HTML}{006962}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,unicode]{hyperref}
+\hypersetup{pdfauthor={Ivan Chukhryaev},pdftitle={A finite certificate for the spectral-area bound in linearized Eliashberg theory}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{.22em}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ddlam}{\dd\lambda}
+\newcommand{\kmax}{\kappa}
+\newcommand{\lead}{\noindent\textbf}
+\title{\bfseries A finite certificate for the spectral-area bound in linearized Eliashberg theory}
+\author{Ivan Chukhryaev\\[2pt]{\normalsize\itshape Independent Researcher}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In isotropic, even-frequency, linearized Eliashberg theory with zero Coulomb pseudopotential, let $A$ be the area under the electron--phonon spectral function. We prove that the least universal coefficient in the bound $\kappa(T)\le cA/T$ for the top pairing value satisfies $0.2308678<c<0.2308680$. This lowers Siraj's certified upper endpoint from 0.23088. A weighted row comparison reduces the infinite tail to one boundary row. An interpolation estimate extends 255 rational node checks to the frequency continuum. A finite trial vector supplies the lower bound. Two rational arithmetic checks complement a Lean formalization whose four numerical checks rely on Lean's compiled evaluator. For incomplete spectra, combining area and second-moment bounds on separate parts can strengthen exclusions. In a retrospective test on 369 calculated spectra, rounding the area coefficient up to 0.2309 changed no such decision.
+\end{abstract}
+
+\section*{In plain language}
+A superconductor carries electric current without electrical resistance.
+One way electrons can pair up is by interacting with vibrations of a
+material's atoms. We ask how high the transition temperature could be
+if we know the total strength of those interactions across the range
+of vibration energies.
+
+The answer is a ceiling within one model. If it lies below room
+temperature, researchers can set that case aside when searching for
+room-temperature superconductivity by this mechanism. A higher ceiling
+leaves the question open. For example, at a target of 300~K
+(about $27\,^\circ$C), our refinement changes the cutoff for the spectral
+area by less than 0.07~K in energy units. Knowing which vibrations are
+missing from a calculation can matter much more. In one test at 20~K,
+that extra information let us rule out 275 cases instead of 90.
+The test used computed spectra and did not identify a room-temperature
+superconductor.
+
+\section{The coefficient and the model}\label{sec:model}
+
+Leavens gave the area estimate $0.2309A$ and identified an optimal
+single-frequency spectrum \cite{leavens}. The operator formulation of
+Kiessling, Altshuler and Yuzbashyan \cite{kay2,kay3} and the moment
+comparison of Rens \cite[Theorem~8]{rens} provide the context for the
+variational reduction below. Siraj \cite[Supplement, Theorem~S13.1]{siraj}
+reports the certified interval $[0.230867,0.23088)$. The reported lower witness
+near $0.230867891819$ in the accompanying calculations is stronger than
+the one used here. Our contribution is the smaller global upper endpoint
+and a finite certificate for it. The earlier computation uses a two-block
+majorant. Here we use a constant continuation of the weights, a secant
+estimate and integration of finite sections in Lean.
+
+Use kelvin as the unit of energy, setting $k_{\rm B}=1$. Let
+$\ddlam$ be a finite, nonzero, positive measure on $(0,\infty)$ with
+$Q=\int\theta^2\ddlam<\infty$. For a density,
+$\ddlam=2\alpha^2F(\theta)\dd\theta/\theta$. Thus
+$A=\tfrac12\int\theta\ddlam$ is the usual spectral area, finite by Cauchy--Schwarz. We use the
+isotropic even-frequency problem with zero Coulomb pseudopotential.
+At $T>0$ put
+\[
+  a_j(T)=\int \frac{\theta^2}{\theta^2+(2\pi Tj)^2}\ddlam
+   \quad(j\ge1), \qquad a_0=0,\qquad p_i=2i+1 .
+\]
+For real coordinates indexed by $i,m\ge0$, define
+\begin{equation}\label{eq:kernel}
+ K_{im}[a]=
+ \frac{a_{|i-m|}+a_{i+m+1}}{\sqrt{p_i p_m}}
+ -\delta_{im}\frac{2}{p_i}\sum_{j=1}^i a_j,\qquad
+ \kmax(K)=\sup_{\|z\|_2=1}\langle z,Kz\rangle .
+\end{equation}
+The value at index zero implements the diagonal cancellation. It is
+excluded from all monotonicity assumptions on transfers.
+Since $0\le a_j\le Q/(2\pi Tj)^2$ for $j\ge1$, the transfers are summable.
+In any row, the two positive terms together use each transfer at most
+twice. The subtracted term adds at most two more copies to an absolute
+bound. The symmetric matrix therefore defines a bounded self-adjoint
+operator on $\ell^2$, with norm at most $4\sum_{j\ge1}a_j$. The same
+norm estimate holds with absolute values for signed transfers.
+
+\begin{theorem}\label{thm:area}
+The least constant $c$ such that $\kmax(K[a(T)])\le c A/T$ for every
+admissible measure and every $T>0$ satisfies
+\[
+ \boxed{0.2308678<c<0.2308680.}
+\]
+For a fixed input measure, $0.2308680\,A<T_0$ implies
+$\kmax(K[a(T)])<1$ for every $T\ge T_0>0$.
+\end{theorem}
+
+Here $1$ is the linear instability threshold. The implication is
+one-sided. At $T_0=300$~K the sufficient cutoff on $A$ increases from
+$300/0.23088$ to $300/0.2308680$, a change of about $0.06754$~K.
+The change concerns the screening threshold on the input area.
+The calculation makes no prediction of a shift in a sample's transition
+temperature.
+
+\subsection{Reduction to one frequency}
+For $x=\theta/(2\pi T)$ let $f_j(x)=x/(x^2+j^2)$ for $j\ge1$ and
+$f_0(x)=0$. A point mass of spectral area $A$ has transfers
+$A f_j(x)/(\pi T)$. For a general measure, first take a unit vector
+of finite support. Its quadratic form is a finite linear combination
+of transfers and hence equals
+\[
+ \frac{1}{\pi T}\int
+ \langle z,K[f(\theta/(2\pi T))]z\rangle\,\frac{\theta}{2}\ddlam .
+\]
+Bound the integrand by the largest single-line supremum, then pass to
+arbitrary unit vectors by density and boundedness. Point masses give the
+reverse inequality, so
+\begin{equation}\label{eq:one}
+ c=\frac{1}{\pi}\sup_{x>0}\kmax(K[f(x)]).
+\end{equation}
+
+\section{A boundary row controls the infinite tail}\label{sec:tail}
+
+The weighted row argument is related to the inverse-square certificate
+of Kondratev \cite[Sec.~11]{kondratev} and to prior weighted estimates
+\cite{rens,siraj}. We use a flat continuation in the variables $w_i$.
+The useful feature is a comparison of all rows beyond its junction,
+including their signed diagonal terms.
+
+\begin{lemma}\label{lem:row}
+Suppose $f_j$ is nonnegative, nonincreasing and summable for $j\ge1$.
+Let $w_0,\ldots,w_N>0$ with $w_i\ge w_N$ and extend by $w_i=w_N$
+for $i\ge N$. Set $v_i=w_i/\sqrt{p_i}$ and
+$R_i=\sum_m K_{im}[f]v_m/v_i$. Then $R_{i+1}\le R_i$ for $i\ge N$
+and $\kmax(K[f])\le\max_{0\le i\le N}R_i$.
+\end{lemma}
+
+\begin{proof}
+On each finite leading section use
+$2z_i z_m\le z_i^2 v_m/v_i+z_m^2 v_i/v_m$ off the diagonal
+and retain the diagonal exactly. Extending each row only adds
+nonnegative off-diagonal entries. The resulting bound on the quadratic
+form is $\sum_i R_i z_i^2$. The row sums converge absolutely and
+density applies even if $v$ has infinite norm.
+
+Start with constant weights. The coefficient of $f_j$ in row $i$ is
+\[
+ C(i,j)=\frac1{p_i+2j}+\frac1{|p_i-2j|}
+             -\frac{2\cdot\mathbf{1}_{\{j\le i\}}}{p_i}.
+\]
+For fixed $J\ge1$ and $0\le i\le J$,
+\[
+ \sum_{j=1}^{J} C(i,j)=\sum_{m=i-J}^{i+J}\frac{1}{|2m+1|}-1 .
+\]
+Indeed the skipped center and the losses remove $(1+2i)/p_i=1$.
+Increasing $i$ by one for $i<J$ replaces the leftmost reciprocal by
+a smaller one on the right. For $i\ge J$, each $j\le J$ gives
+$C(i,j)=8j^2/[p_i(p_i^2-4j^2)]$, decreasing in $i$. Both descriptions
+apply at $i=J$. Thus each prefix is nonincreasing. Summation by parts
+against the nonincreasing sequence $f_j$ preserves the order on every
+finite prefix, and absolute convergence gives the order on full rows.
+
+For $i\ge N$ the change from constant weights in column $m<N$ adds
+\[
+ \left(\frac{w_m}{w_N}-1\right)\frac{f_{i-m}+f_{i+m+1}}{p_m}.
+\]
+Each addition is nonnegative and nonincreasing in $i$. Therefore the
+first tail row bounds all subsequent rows.
+\end{proof}
+
+
+\section{A finite proof of the enclosure}
+
+\subsection{Checking a frequency}
+Let $N\ge1$, $J=3N$, $d_i=w_i/p_i$ and $f_j\le L/j^2$ under the
+hypotheses of Lemma~\ref{lem:row}. Write $b(i,j)=i-j$ if $j\le i$
+and $b(i,j)=j-i-1$ otherwise. For $0\le i\le N$ we have
+\begin{equation}\label{eq:test}
+ w_i R_i \le
+ \sum_{j=1}^J f_j\left(d_{i+j}+d_{b(i,j)}
+                   -2\cdot\mathbf{1}_{\{j\le i\}}d_i\right)
+      +\frac{2Lw_N}{3(J-N)^2}.
+\end{equation}
+Indeed for $j>J$ both columns lie in the flat tail. With $k=j-N$
+the sum of the reciprocals of their $p$'s is bounded by
+$1/(2k+1)+1/(2k-1)\le4/(3k)$. Apply $j^{-2}\le k^{-2}$ and
+$\sum_{k>J-N}k^{-3}\le1/[2(J-N)^2]$. In the area problem use $L=x$.
+
+The vectors in the certificate are positive integers. Their construction
+used approximate eigenvectors with an aggregated tail. Only the
+inequalities they satisfy enter the proof. For clarity, the integer
+test in Lean uses $S=10^9\cdot32768^2$ and
+\[
+ D(t)=\lfloor St\rfloor/S,\qquad U(t)=D(t)+1/S .
+\]
+In the positive products in \eqref{eq:test} replace both factors
+by $U$ of the factor. Replace both factors in each subtracted
+$f_jd_i$ by their $D$ values. Keep the remainder exact. Check that
+the resulting expression is at most $w_i K_x/S$ by clearing
+denominators. Here $K_x$ is an integer supplied for that endpoint.
+The checks include $w_i\ge w_N>0$ and the convexity test used below.
+
+\subsection{Passing between frequencies}
+On the secant interpolation of two transfer sequences, the largest
+Rayleigh quotient is at most the larger endpoint bound, by linearity
+for each vector. To control the error, fix a positive shift $j$.
+Write $u(t)=t/(t^2+j^2)$ and $v(t)=j/(t^2+j^2)$ for $j\ge1$.
+For $0\le a\le x\le b$ with $a<b$, put
+$\ell(x)=((b-x)u(a)+(x-a)u(b))/(b-a)$. The exact identity
+\[
+\begin{aligned}
+u(x)-\ell(x)=(x-a)(b-x)\big(&u(a)v(x)v(b)+v(a)u(x)v(b)\\
+                         &+v(a)v(x)u(b)-u(a)u(x)u(b)\big)
+\end{aligned}
+\]
+uses only real arithmetic. The factor in parentheses has absolute
+value at most $2/j^3$ by $0\le u(t)\le 1/(2j)$ and
+$0\le v(t)\le 1/j$. In particular,
+$|u(x)-\ell(x)|\le (b-a)^2/(2j^2)$. For transfers bounded in magnitude
+by $D/j^2$ the form error is at most $8D$ times the squared norm,
+using $\sum_{j\ge1}1/j^2\le2$ and counting both the entry and the
+diagonal contributions. Thus a cost of $4(b-a)^2$ suffices on each
+interval. Beyond $x=16$, the constant-weight row at $i=0$ has coefficients
+$4j/(4j^2-1)\le4/(3j)$. The first four terms sum to at most $1/3$
+using $u(x)\le1/16$. The rest contribute at most $1/6$ since
+$u(x)\le1/(2j)$ and $\sum_{j>4}j^{-2}\le1/4$. Lemma~\ref{lem:row}
+thus gives a bound of $1/2$ on this whole range.
+
+\subsection{The lower witness}
+For an integer trial vector $y$ of length $n$ extended by zero put
+$z_i=\sqrt{p_i}\,y_i$. Direct summation of \eqref{eq:kernel} gives
+\[
+ \frac{\langle z,K[f]z\rangle}{\|z\|^2}
+ =\frac{\displaystyle\sum_{j=1}^{2n-1} f_j
+   \left(2\sum_{i\ge j}y_i(y_{i-j}-y_i)+
+                 \sum_{i=0}^{j-1}y_i y_{j-1-i}\right)}
+ {\displaystyle\sum_{i=0}^{n-1}p_i y_i^2}.
+\]
+All entries of this expression are rational for rational $x$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:area}]
+The ancillary certificate covers $[0,16]$ with 254 adjacent intervals
+whose endpoints are multiples of $1/32768$. Each endpoint passes
+\eqref{eq:test} with $N\le96$. On every interval $[a,b]$ the integer
+comparison gives
+\[
+ \max(K_a,K_b)/S+4(b-a)^2\le0.725293212.
+\]
+The outer estimate $1/2$ is smaller. At $x=1.20557$ the supplied
+96-coordinate trial has quotient greater than $0.7252927$.
+Consequently \eqref{eq:one} gives
+\[
+ 0.2308678 < 0.7252927/\pi < c \le 0.725293212/\pi < 0.2308680 .
+\]
+The last decimal comparisons use Mathlib bounds on $\pi$. For
+$T\ge T_0$, the common bound $c A/T\le c A/T_0<1$ applies to the
+supremum whenever $0.2308680 A<T_0$.
+\end{proof}
+
+\section{Screening with incomplete information}\label{sec:mixed}
+
+The subtraction in \eqref{eq:kernel} complicates comparisons of
+transfers. The certificate gives a direct way to make the two
+comparisons needed here. For every supplied upper-bound weight vector the integer checks
+include $d_{i-1}+d_{i+1}\ge2d_i$ for $1\le i\le N$. This covers the
+junction. Beyond it convexity follows from that of the reciprocal.
+For $j\le i$ the coefficient of $f_j$ in $w_iR_i$ is therefore
+$d_{i-j}+d_{i+j}-2d_i\ge0$. For $j>i$ both terms are positive.
+
+As a result, decreasing any subset of the transfers while keeping them
+nonnegative preserves the upper bounds at the nodes. Compare the full
+rows first and apply Lemma~\ref{lem:row} to the original envelope.
+For the area bound, write a dominated sequence as $r_j a_j(T)$ with
+$0\le r_j\le1$. Use the same multipliers for every frequency in the
+integral. The secant errors also shrink under these multipliers, and
+the constant weights used beyond 16 have convex $d_i$. Thus the
+decimal area bound still applies even if the reduced sequence is
+nonmonotone.
+
+For the moment bound put $g=\kmax(K[(j^{-2})_{j\ge1}])$ with the
+same zero-shift convention. The calculation with $L=1$, $N=128$
+and a separate finite trial gives
+\[
+ 1.3181401<g<1.3181403,\qquad
+ \frac{\sqrt{1.3181403}}{2\pi}<0.1827263.
+\]
+The comparison above bounds the top value for $0\le a_j\le
+Q/(2\pi Tj)^2$ by $0.1827263^2 Q/T^2$. If $Q=0$ the kernel vanishes.
+This reproduces sufficient precision for the application. Related and
+sharper moment results appear in \cite{rens,kondratev,siraj,gsi}.
+
+\begin{corollary}\label{cor:mix}
+Split the spectrum into finitely many parts. For each part $r$ supply
+an upper bound $A_r$ on its area or $Q_r$ on its second moment, or
+both. Treat a missing bound as infinite. For a fixed measure, the test
+\begin{equation}\label{eq:mix}
+ \sum_r\min\left\{\frac{0.2308680 A_r}{T_0},
+                  \frac{0.1827263^2 Q_r}{T_0^2}\right\}<1
+\end{equation}
+excludes the threshold for all $T\ge T_0>0$.
+\end{corollary}
+\begin{proof}
+The kernel is additive in the parts. Each part satisfies both available
+bounds on every unit vector, and either bound decreases with $T$.
+Sum the smaller available bounds and take the supremum.
+\end{proof}
+
+For example, take one visible line of coupling $0.08$ at $100$~K
+and a hidden part with $Q\le1$~K$^2$. At $T_0=1$~K, the visible
+area is $4$~K and its second moment is $800$~K$^2$. The left side of
+\eqref{eq:mix} is below $0.957$, while the global moment estimate
+exceeds 26. Without a positive lower energy, a hidden line of energy
+$\epsilon$ and mass $1/\epsilon^2$ in these units can have arbitrarily
+large area at fixed second moment. The example illustrates a property
+of the supplied information.
+
+\section{Verification and scope}\label{sec:checks}
+\subsection{Two arithmetic checks}
+Both Python verifiers read the same integer witnesses. They share the
+weighted row argument. The first uses \eqref{eq:test} with directed
+rounding at scale $10^{18}$. The second sums exact columns through
+$m=3N$. For $m>3N$ the contribution is at most
+$Lw_N/[w_i(m-i)^3]$, giving a remainder of at most
+$Lw_N/[2w_i(3N-i)^2]$. It also checks discrete convexity.
+
+For interpolation, differentiating
+$\operatorname{Re}(x+\mathrm{i}j)^{-1}$ twice gives
+$|f_j''|\le2/j^3$. The verifiers use $6/j^3$ and $2/j^3$
+respectively. The scalar error is bounded by the derivative bound
+times $(b-a)^2/8$. The norm estimate and $\sum j^{-3}\le3/2$
+give costs of $\tfrac92(b-a)^2$ and $\tfrac32(b-a)^2$. The programs
+bound $\pi$ by alternating sums using Machin's identity and
+$\arctan(1/2)+\arctan(1/3)=\pi/4$, respectively.
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & First check & Second check \\
+\midrule
+Area lower bound & 0.2308678854 & 0.2308678854 \\
+Area upper bound & 0.2308679991 & 0.2308679591 \\
+$g$ lower bound & 1.3181402051 & 1.3181402051 \\
+$g$ upper bound & 1.3181402157 & 1.3181402145 \\
+\bottomrule\end{tabular}
+\caption{Arithmetic bounds rounded outwards for display. The lower trials coincide. Each check compares exact rational numbers to the stated thresholds.}
+\end{table}
+
+\subsection{What Lean verifies}
+The formal development uses Lean and Mathlib v4.12.0. It works with
+real finite-section forms in the coordinates $y_i=z_i/\sqrt{p_i}$.
+For every sequence with finite limiting energy $\sum_i p_i y_i^2$
+it proves convergence for inverse-square transfer decay. It uses a
+nonnegative majorant and the sum of the majorant with the signed
+form, then takes the difference of limits. Zero padding recovers the
+finite tests. The identification of this limit with
+$\langle z,Kz\rangle$ follows from the norm estimate in
+Section~\ref{sec:model}. Only positive shifts enter the forms even
+when a raw integral is defined at zero.
+
+\texttt{Area.transfer\_exists} gives existence of the limit and
+\texttt{Area.paper\_one} proves the least universal constant and both
+strict decimal bounds. A point mass at $x$ and $T=1/(2\pi)$ realizes
+the converse test. \texttt{Area.exclude\_above} treats individual
+unit vectors. The common bound in Theorem~\ref{thm:area} justifies
+taking their supremum. \texttt{Area.dominated\_area} and
+\texttt{Area.moment\_cap} give the decimal comparisons.
+\texttt{Area.partial\_exclusion} combines supplied finite-section
+bounds for a finite family. Where only one is known it can be repeated.
+
+The two upper checks and two lower checks use
+\texttt{native\_decide}. The final enclosures therefore rely on the
+compiled evaluator through \texttt{Lean.ofReduceBool}, in addition
+to the usual Lean axioms. The formalization concerns the model
+inequalities. It leaves the physical inputs and the empirical
+processing below outside its scope.
+
+
+\section{What changes a screening decision?}
+
+\subsection{Inputs and selection}
+We tested the decision rule on computed, discrete spectra. The 3D
+JARVIS archive \cite{jarvis} labels 1,058 records as 0~GPa. We
+removed 432 flagged unstable, 151 with unsuitable grids or spectral
+values and 125 failing moment checks. To the remaining 350 we added
+seven charge variants of BaB$_2$ and twelve selected EPW examples
+from the Materials Cloud archive \cite{bercx}. The latter were chosen
+for familiar controls and chemical variety. The archive's EPW index
+contained 240 linked records. These data cannot estimate the
+prevalence of superconductivity at ambient pressure.
+
+We required finite positive energies, nonnegative spectral samples,
+positive coupling and agreement within $5\%$ with the reference coupling and,
+where available, the logarithmic mean energy. For JARVIS we used the 50 original samples with widths
+between adjacent midpoints and extrapolated outer edges. EPW used the
+first smearing on the 500-point grid with mean spacing. The mass at
+energy $E$ was $2\alpha^2F(E)\Delta E/E$. After converting energies
+to kelvin we rounded both energies and masses to multiples of
+$10^{-9}$ in their respective units. All exclusions refer to these
+discrete inputs at zero Coulomb pseudopotential. A rounded discrete
+measure need not bound its physical continuum counterpart.
+
+\subsection{Which parts of the spectrum are known?}
+Divide the samples in energy order into ten equal groups by count.
+For group $k$ of total coupling $W_k$ and largest sampled energy $H_k$,
+use $W_k H_k/2$ and $W_k H_k^2$ as upper bounds. For the main partial
+test, merge groups 9 and 10 and release only
+$R=(W_9+W_{10})H_{10}^2$ for their second moment. The first test
+withholds the location of this hidden part. A second test adds the
+guarantee $\theta\ge H_8$ for every hidden sample. Since
+$\theta\le\theta^2/H_8$ on this support, the extra information gives
+an area bound $R/(2H_8)$. A third test releases the combined coupling
+and $H_{10}$. For sensitivity to the choice of groups we also hide
+groups 1 and 10 together, supplying only $(W_1+W_{10})H_{10}^2$
+for the hidden moment. Both the visible set and the cap change in
+that test.
+
+\begin{figure}[!htbp]
+\centering
+\begingroup
+\renewcommand{\arraystretch}{1.45}
+\newcommand{\rail}[1]{\makebox[0pt][l]{\textcolor{black!9}{\rule{184.5pt}{8pt}}}\textcolor{sea}{\rule{#1pt}{8pt}}}
+\small
+\begin{tabular}{@{}l@{\hspace{12pt}}p{184.5pt}r@{}}
+\textbf{Input and test} & \multicolumn{2}{r}{\textbf{Excluded at 20 K out of 369}}\\
+\midrule
+$R$ alone, global moment & \rail{9.5} & 19\\
+$R$ alone, mixed & \rail{45} & 90\\
+$R$ and lower energy, mixed & \rail{137.5} & 275\\
+Mass and upper energy, mixed & \rail{142.5} & 285\\
+All ten groups, global area & \rail{144} & 288\\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{The first four tests retain the same eight visible groups.
+The third adds a lower energy for the unknown part. The fourth gives
+its mass and upper energy. The final row uses all ten groups.}
+\label{fig:floor}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Highest two hidden}
+ & \multicolumn{2}{c}{Both ends hidden}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-7}
+$T$ (K) & Moment & Mixed & With floor & With mass & Moment & Mixed\\
+\midrule
+5 & 0 & 0 & 11 & 23 & 0 & 0\\
+10 & 0 & 2 & 111 & 123 & 1 & 25\\
+20 & 19 & 90 & 275 & 285 & 22 & 154\\
+50 & 282 & 335 & 358 & 358 & 280 & 340\\
+100 & 365 & 368 & 369 & 369 & 354 & 359\\
+300 & 369 & 369 & 369 & 369 & 369 & 369\\
+\bottomrule\end{tabular}
+\caption{Strict exclusions among 369 computed spectra per temperature.
+Moment uses a global moment bound. Mixed uses \eqref{eq:mix}.
+Both receive only the hidden moment in addition to the visible
+groups. The floor and mass columns modify the mixed test as in
+Figure~\ref{fig:floor}.}
+\label{tab:counts}
+\end{table}
+
+Figure~\ref{fig:floor} and Table~\ref{tab:counts} separate the effect
+of the rule from the effect of additional information. At 20~K, using
+the better bound for each piece gained 71 exclusions over a global
+moment test. Adding the lower energy gained another 185. With that
+information the global area test alone matched the mixed count at all
+six temperatures. With both ends hidden the mixed test gained 132 at
+20~K over the global moment calculation on the same inputs. The
+retrospective construction used complete files to compute all caps.
+It cannot measure savings in obtaining a spectrum.
+
+\subsection{Five reserved families}
+A separate comparison linked $1058+240+7=1305$ candidate records
+before scoring, reserving five singleton families, using 369 for
+development and setting 931 aside. A first acquisition failed on all
+15 requests. A separately logged retry with unchanged scientific
+settings obtained five usable files after a transport check. The
+protocol and predictions were recorded locally before reference
+evaluation. There was no independent timestamp. The new decimal
+rule was applied afterwards and is a secondary analysis.
+
+Here both ends were hidden and the actual hidden second moment was
+rounded up to whole K$^2$ to obtain $R$. The other two conditions
+added the lowest sampled energy or supplied the combined mass and
+overall upper energy. The earlier rule used the smaller available
+value of $2A_r/s$ and $14Q_r/(9s^2)$ with $s=2(3.14159)T$. It
+excluded 17, 17 and 12 of 30 cases in the three conditions.
+Equation~\eqref{eq:mix} gave 17, 17 and 13. The extra exclusion was
+C$_8$Cs at 100~K in the mass condition. The three conditions reuse
+the same five spectra and six temperatures.
+
+\section{Interpretation}
+Replacing $0.2308680$ by $0.2309$ at fixed moment coefficient changed
+no mixed decision among the $369\times6\times5=11070$ development
+comparisons or the $5\times6\times3=90$ secondary comparisons.
+Monotonicity of the test in its area coefficient gives the same result
+at $0.23088$. Thus even the C$_8$Cs difference cannot be attributed to
+the narrower enclosure. At $0.231$ one exclusion was lost in the
+both-ends test at 20~K (JVASP-79946).
+
+The mathematical gain is a smaller certified upper endpoint.
+The largest practical differences here came from the description of
+the missing spectrum. The scale of the improvement should be weighed
+against discretization, model uncertainty and the cost of obtaining
+valid input bounds. Existing screening studies also apply spectral
+ceilings to computed data \cite{gsi}. An inconclusive test gives no
+positive evidence of a transition. Establishing a candidate at ambient
+pressure would additionally require a physical assessment of structure,
+stability, anisotropy and the applicability of the model.
+
+\section*{Reproducibility}
+The ancillary directory \texttt{anc/} includes the integer witnesses,
+two arithmetic verifiers, all 20 Lean modules, a dependency specification
+and the axiom report. With Python 3.11 or later run
+\texttt{python -B verify.py} and \texttt{python -B independent.py}
+from that directory. For the benchmark, \texttt{python -B recount.py}
+uses the supplied rational caps to reproduce the counts and rounding
+tests. These derived bounds suffice for the tables. Source spectra
+for checking the upstream processing are available separately
+\cite{jarvis,bercx}. The ancillary README gives Lean commands and
+describes the input files.
+
+\section*{Use of generative AI}
+AI tools assisted with literature searches, mathematical
+derivations, proof formalization, software, data analysis, the figure
+and manuscript preparation. Additional agents working in the same
+environment checked the proof and calculations. These checks do not
+constitute independent human peer review.
+
+\begin{thebibliography}{10}
+\bibitem{leavens} C.~R. Leavens.
+\href{https://doi.org/10.1016/0038-1098\%2875\%2990982-5}{A least upper bound on the superconducting transition temperature}.
+Solid State Communications \textbf{17}, 1499--1504 (1975).
+\href{https://doi.org/10.1088/0305-4608/7/9/034}{Important parameters in strong-coupling superconductivity}.
+Journal of Physics F \textbf{7}, 1911 (1977).
+\bibitem{kay2} M.~K.-H. Kiessling, B.~L. Altshuler and E.~A. Yuzbashyan.
+\href{https://doi.org/10.1007/s10955-025-03468-z}{Bounds on $T_c$ in the Eliashberg theory of superconductivity. II. Dispersive phonons}.
+Journal of Statistical Physics (2025).
+\bibitem{kay3} M.~K.-H. Kiessling, B.~L. Altshuler and E.~A. Yuzbashyan.
+\href{https://doi.org/10.1007/s10955-025-03469-y}{Bounds on $T_c$ in the Eliashberg theory of superconductivity. III. Einstein phonons}.
+Journal of Statistical Physics (2025).
+\bibitem{rens} D. Rens.
+\href{https://arxiv.org/abs/2611.20496v1}{Sharp bounds on the Eliashberg critical temperature}.
+Preprint, arXiv:2611.20496v1 (2026).
+\bibitem{siraj} A. Siraj.
+\href{https://doi.org/10.5281/zenodo.24234156}{The critical temperature of Eliashberg superconductors}.
+MELean release 1.0.2 (2026), Theorem 10, Supplement S13.1 and stored Leavens computations.
+\bibitem{kondratev} O. Kondratev.
+\href{https://zenodo.org/records/22848039}{Sharp spectral-moment bound on the linear-stability onset temperature}.
+Zenodo preprint (2026), Theorem 2 and Section 11.1.
+\bibitem{gsi} GSI.
+\href{https://generalised.si/research/superconducting-tc-ceiling}{A sharp ceiling on $T_c$ in linearised Eliashberg theory}.
+Online research report. See also
+\href{https://generalised.si/research/tc-ceilings-published-data}{Published electron-phonon data against the Eliashberg ceiling}.
+\bibitem{jarvis} K. Choudhary and K.~F. Garrity.
+\href{https://doi.org/10.1038/s41524-022-00933-1}{Designing high-$T_c$ superconductors with BCS-inspired screening, density functional theory, and deep-learning}.
+npj Computational Materials \textbf{8}, 244 (2022).
+\href{https://doi.org/10.6084/m9.figshare.21370572}{JARVIS-SuperconDB}, 3D data, file 38307921.
+See also \href{https://doi.org/10.1021/acs.nanolett.2c04420}{High-throughput DFT-based discovery of next generation two-dimensional (2D) superconductors}.
+Nano Letters (2023).
+\bibitem{bercx} M. Bercx et al.
+\href{https://doi.org/10.1103/sb28-fjc9}{Charting the landscape of Bardeen-Cooper-Schrieffer superconductors in experimentally known compounds}.
+PRX Energy \textbf{4}, 033012 (2025).
+\href{https://archive.materialscloud.org/records/0kqen-w8h90}{Materials Cloud Archive 2025.175, version 4}.
+\end{thebibliography}
+\end{document}

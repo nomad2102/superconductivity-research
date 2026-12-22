@@ -1,0 +1,74 @@
+{
+  "inputs_sha256": {
+    "crystal-width16/forecast.py": "5882e792bf40e71306337f259b275896adec338b20d886b4f6b1d6c5083ac409",
+    "crystal-width16/launch.py": "7bd95ac0ee991f2604f0a07dd1ecbb5e7e77155e6091b61aa4fae9acbde79f04",
+    "crystal-sampling/sampling.py": "de3af0e6fabb7e0c46cc5469fd88f62330590b478d1aec77a391f46c431aa724",
+    "paper-02/scripts/run.py": "57ff4bc9c7c733ecf3fb9e3e7aa576c001b539819fd98ec005b2c56ac76a8c1d",
+    "paper-02/evidence/inputs/inputs.csv": "19109409e2e70fb2590161f8366cd587b05b2971592afd85e2bfec12147d7417",
+    "crystal-16/runs.csv": "457bd2ff0942858d41b44ba5d1d4b2e268f9d1c45b6f0dfefa387e6408c32681",
+    "crystal-16/sha256.csv": "5e08102774209972e9114e27296b010eda42325f17e03acbbc4b1b906b73b099",
+    "crystal-16/evidence/mgb2-ym-k16w2/data-file-schema.xml": "4ec4dcf39245768b0cf4fad0fadfca65fda9d457f263694b88f9fdb7b9e05ff1",
+    "crystal-16/evidence/mgb2-ym-k16w2/scf.in": "6353c5b5b3ed518db6845a8bcc0fdc40e2c7d80e281aed465bde95835483fb45",
+    "crystal-16/evidence/mgb2-y0-k16w2/data-file-schema.xml": "bbc97f10972596f534cc4c571e777dfe34796586e51af640dd0b1de139571311",
+    "crystal-16/evidence/mgb2-y0-k16w2/scf.in": "cd162e4038ae514f9a2e5e6055e20c33ef8fcaaf243097090086f982ab96f7f8",
+    "crystal-16/evidence/mgb2-yp-k16w2/data-file-schema.xml": "96e6f319023e8f48b3375fd36d53778725ab1e18cc5469bc11990ccbccac96ee",
+    "crystal-16/evidence/mgb2-yp-k16w2/scf.in": "24440fee66764c65d9c0b2026ef89a9635ef108e4c0af2c9aafcf56226a7842f"
+  },
+  "forecast": {
+    "system": "fixed-cell MgB2, Gamma E2g, 16^3 unshifted, MP1",
+    "source_Ry": 0.02,
+    "target_Ry": 0.03,
+    "displacement_bohr": 0.004,
+    "observable": "SCF variational energy central difference converted to cm^-1",
+    "primary": "fixed_charge",
+    "control": "held_mu",
+    "residual": "prediction minus SCF",
+    "tests": [
+      "signed change has correct direction",
+      "100 * abs(residual) / abs(SCF target) <= 1",
+      "abs(residual) <= 1 cm^-1"
+    ],
+    "source_cm": 556.5204878917928,
+    "source_K_Ha_bohr2": 0.1267125488979559,
+    "fixed_charge": {
+      "delta_K_Ha_bohr2": -0.0023983746100242342,
+      "target_cm": 551.228506103526,
+      "delta_cm": -5.291981788266753
+    },
+    "held_mu": {
+      "delta_K_Ha_bohr2": -0.0024781623420011556,
+      "target_cm": 551.0515820646069,
+      "delta_cm": -5.468905827185836
+    },
+    "geometries": [
+      {
+        "sign": "m",
+        "source_F_Ha": -65.29177901674292,
+        "source_mu_Ha": 0.3367827758216403,
+        "held_mu_delta_B_Ha": -2.431469717834034e-05,
+        "fixed_charge_delta_B_Ha": -2.4210781276678972e-05,
+        "fixed_charge_delta_mu_Ha": 0.00010359708268858903,
+        "held_mu_delta_N": -0.002006517802351837
+      },
+      {
+        "sign": "0",
+        "source_F_Ha": -65.29178102044717,
+        "source_mu_Ha": 0.3367832050501509,
+        "held_mu_delta_B_Ha": -2.427769471680108e-05,
+        "fixed_charge_delta_B_Ha": -2.4175091912326252e-05,
+        "fixed_charge_delta_mu_Ha": 0.00010293543805550698,
+        "held_mu_delta_N": -0.0019938936720471645
+      },
+      {
+        "sign": "p",
+        "source_F_Ha": -65.29177896934986,
+        "source_mu_Ha": 0.3367827667706701,
+        "held_mu_delta_B_Ha": -2.4319993450205857e-05,
+        "fixed_charge_delta_B_Ha": -2.4216150535494307e-05,
+        "fixed_charge_delta_mu_Ha": 0.00010356050286008944,
+        "held_mu_delta_N": -0.0020058166324119497
+      }
+    ]
+  },
+  "frozen_local": "2026-12-21T16:14:04.584-08:00"
+}

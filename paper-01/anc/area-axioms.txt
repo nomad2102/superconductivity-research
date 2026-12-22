@@ -1,0 +1,58 @@
+Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+Trust boundary: native_decide for the four closed arithmetic checks.
+AreaDef.lean 0b1043f71144e829f3e190ef3fa27834ee5ce1d0bb63bb1399ec412a4b9e74c3
+AreaInteger.lean f4e370df6ece8fbb869d867536b9ceac98961a09570afe9fdb3482ea6894b009
+AreaError.lean bb3cd7d937deea66d9a80566da4f9bcf942d902872e8085fed14b5ac1e3a876a
+'Area.form_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.form_lcomb' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaSecant.lean 31d15ca736e09675262fe5b6a49fc9c96321ba124f37be572f99ea34a0e3b296
+'Area.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaRow.lean 730b1efbd730451a260c6a0089ffa5b4cd2a529c59e3714f7e3c7fef5e869fc2
+AreaTail.lean fb18f292404abf2a2510d32d4135cbb4ba966da84035f119e08b93b4cec0b51a
+AreaDominated.lean 75bd2bbb148349ddf8be15a504999256326989a230f02aaf0af55db1289a0745
+AreaFar.lean 47351f785fa54a150e5457ae649f9b5b7d11f906384dd5e30eccc500de787f48
+AreaCover.lean 55b5af524455fb5af0b9d9322ac4cef57ad7043fa7537a8099083e99024ac06f
+'Area.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaHead.lean d4c3876103a39a119c53e4cef6fc3e48dc3a1ec9cca84678a2f6df11d2bd5981
+'Area.head_rem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.wr_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaData.lean 0c3887d18583c12aab7740cb3ba5ade2513798032f988e3dbec9477f80c524a8
+'Area.panel_pass' depends on axioms: [propext, Lean.ofReduceBool]
+'Area.gamma_pass' depends on axioms: [propext, Lean.ofReduceBool]
+AreaLower.lean 188f054001f70a0c1cb0ab44feb4746f673d39cf226c46b38001fc14e2154976
+'Area.Lower.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.Lower.area_arithmetic' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.Lower.gamma_arithmetic' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.area_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.gamma_lower' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+AreaUpper.lean 5d740bb4afed30a052a3e5bd9416a92de1947b705971f49a0755b9d9d6cb1414
+'Area.asEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.area_uniform' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.gamma_uniform' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+AreaLimit.lean af4d2241588d8eaf1dbe1d7ab9137a1aa2c6efa041afa691a4e3c4ff9315989b
+'Area.form_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaEmbed.lean e6e214d514f61c6d70c9f1cb17a12587554da55987028ac5642d0382febb122d
+'Area.finite_of_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.lim_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaMixture.lean 3e77b4f7631ef1202aafab1c6fd6427785853c9ffc4cf7541caf402de0b34941
+'Area.integral_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.finite_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaOptimal.lean 19d4b9b86b79b1eabd956f1704b4819df07401432412079b4bf9be34d7a7be23
+'Area.optimal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.gamma_optimal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.infinite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaPhysical.lean d515c4ab2d2cb8175024297e50a5d2d27ab9a0a67e8928bb3923c8c434f89f27
+'Area.area_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.normalized_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.moment_cap' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+AreaTheorem.lean 3bd1589e05d60731b6a1a6cbc496182c6a38794bf03cd88f4d7632f4b007852a
+'Area.paper_one' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.transfer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Area.exclude_above' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+AreaCorollary.lean a324461baa0f85f888b41ec1c80bed2b358c816158affc24f20116841dacd1d3
+'Area.dominated_area' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Area.partial_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
