@@ -1,7 +1,7 @@
 # Bounds and numerical checks for superconductivity research
 
 **Ivan Chukhryaev**  
-*Independent Researcher*
+*Independent Researcher* · [ORCID iD 0000-0002-9645-591X](https://orcid.org/0000-0002-9645-591X)
 
 Ivan Chukhryaev holds a master's degree in applied physics from Columbia University and a bachelor's degree in physics and mathematics from Vanderbilt University.
 
