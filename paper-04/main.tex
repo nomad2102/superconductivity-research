@@ -1,0 +1,922 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{153C56}
+\definecolor{sea}{HTML}{006962}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,unicode]{hyperref}
+\hypersetup{pdfauthor={Ivan Chukhryaev},pdftitle={Certifying the onset of nonzero solutions in finite Eliashberg equations with a one-sided cutoff}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{.2em}
+\setlength{\parindent}{1.15em}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\bfseries Certifying the onset of nonzero solutions in finite Eliashberg equations with a one-sided cutoff}
+\author{Ivan Chukhryaev\\[2pt]{\normalsize\itshape Independent Researcher}\\[1pt]{\small\href{https://orcid.org/0000-0002-9645-591X}{ORCID iD\enspace 0000-0002-9645-591X}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Coulomb cutoff on the summed frequency alone gives a nonsymmetric
+pairing matrix even for a single Einstein phonon. A singular linearization
+identifies a candidate onset, but can miss finite-amplitude solutions.
+We give two exclusion tests for finite nonlinear Eliashberg equations.
+One retains a squared residual under a one-sided balance condition.
+The other eliminates all but one coordinate and bounds the nonlinear
+remainder in that coordinate. Combined with a degree argument, the
+second test resolves an eight-frequency example for every coupling
+$0\le\lambda\le2$. A nonzero solution exists exactly for
+$\lambda>\lambda_*$ in this range, where
+$1.1562336601<\lambda_*<1.1562336602$.
+The local branch is unique up to phase and opens with a square-root law.
+We also bracket onsets at 4, 16 and 32 frequencies and examine a wider repulsion cutoff.
+On $[1.15,1.15622]$ the residual test succeeds although every positive
+diagonal weighting of the basic signed form fails.
+Lean checks the five theorems and the finite onset brackets.
+A separate proof of the negative-determinant implication uses
+integration by parts.
+On a separate panel of 210 finite systems, the residual test ties
+two simpler comparisons. Independent integer checks certify 110
+zero-only and 100 nonzero cases. The results concern fixed points of
+specified truncations and do not determine a thermodynamic transition.
+\end{abstract}
+
+\section*{In plain language}
+A program that tries to compute how strongly electrons pair can return
+a number close to zero. That can mean pairing is absent in the model,
+or that the program has difficulty finding a solution. We give ways to
+distinguish the two. In one small example we pin down the interaction
+strength at which nonzero solutions appear. We also show that changing
+how many frequencies a program keeps can reverse the answer for the
+same material input. A reliable calculation needs both a check of the
+equations it solved and a check that those equations represent the
+material well enough.
+
+For example, both grid sizes in our material study give 55 zero-only
+cases out of 105. Yet two inputs switch places. Lean, a program
+that checks mathematical proofs, verifies which two records changed.
+A separate calculation checks the matrix products behind the records.
+So matching totals can hide a result that depends on the grid.
+
+\section{Question and setting}
+For a fixed temperature and finite grid, when is the zero gap the only
+solution? The even-frequency reduction of the imaginary-axis equations
+couples positive and negative frequencies. The attractive terms enter
+as a sum in the pairing equation and a difference in the mass
+renormalization. A repulsion cut off only in the summation index
+breaks symmetry across the cutoff \cite{kostrzewa,liang}. Thus a
+symmetric quadratic test can lose information even for an isotropic
+interaction.
+
+\paragraph{Finite equations.}
+Take $m$ coordinates, real $m\times m$ matrices $A,B$ with $B\ge0$
+entrywise, and $d_i>0$. Put $\omega_i=h d_i$ with $h>0$.
+Use $y_i=\Delta_i/\omega_i$, $t_i=(1+|y_i|^2)^{-1/2}$ and $u_i=t_i y_i$.
+Unless a matrix product is indicated, vector products and quotients
+are componentwise. We study
+\begin{equation}\label{eq:gap}
+ f_i(y)=y_i\bigl(d_i+(Bt)_i\bigr)-(Au)_i=0,\qquad
+ D=d+B\one,\qquad M=\diag(D)-A .
+\end{equation}
+This is the equation obtained after eliminating the mass factor
+$1+(Bt)_i/d_i$. The exclusion tests apply to real or complex $y$.
+For real $y$, $f'(0)=M$. A directed system may have $A_{ij}\ne A_{ji}$
+or $B_{ij}\ne B_{ji}$ without imposing detailed balance.
+Restriction to a subset requires accounting for any terms entering
+from outside it.
+
+For $N$ positive frequencies with band indices $a,b$, put
+$d_{ia}=2i+1$, $h=\pi k_BT$ and $i,j=0,\ldots,N-1$. In the examples
+\begin{align}
+ A_{ia,jb}&=L_{ab}(|i-j|)+L_{ab}(i+j+1)-C_{ia,jb},\nonumber\\
+ B_{ia,jb}&=L_{ab}(|i-j|)-L_{ab}(i+j+1).
+ \label{eq:lags}
+\end{align}
+A positive sum of Einstein spectra gives decreasing nonnegative lags.
+The example below uses a single frequency $\Omega=4h$,
+so that $L(k)=\lambda\Omega^2/(\Omega^2+4h^2 k^2)$.
+
+\begin{theorem}[Finite onset]\label{th:onset}
+Take $N=8$, one band, $L(k)=4\lambda/(4+k^2)$ and
+$C_{ij}=(2/5)\mathbf 1_{\{j<2\}}$. Truncate both sums in
+\eqref{eq:gap} to these eight frequencies.
+On $0\le\lambda\le2$ there is a unique root $\lambda_*$ of
+$\det M=0$, with
+\[
+ 1.1562336601 < \lambda_* < 1.1562336602 .
+\]
+For $0\le\lambda\le\lambda_*$ the only complex solution
+is zero. For $\lambda_*<\lambda\le 2$ there is at least one pair of
+opposite nonzero real solutions.
+\end{theorem}
+
+The repulsion is $2\mu^*$ with $\mu^*=0.2$ and cutoff $4h$ on
+$|\omega_j|$ only. The factor two combines the two frequency signs.
+We selected this small example by exploring parameters for which
+standard comparisons differ. It is a test of a discretization, with
+an unusually short cutoff, and carries no material assignment.
+Here $\lambda$ varies at fixed frequency ratios. Varying temperature
+at fixed phonon energy is a different problem.
+
+\paragraph{Relation to earlier work.}
+The normalized variables are closely related to the classical spins
+of Yuzbashyan and Altshuler \cite{spin}. Variational results for
+linear stability include Kiessling, Altshuler and Yuzbashyan
+\cite{kay}. Rens \cite{rens} establishes stronger statements on
+thermodynamic minimizers in a reciprocal setting without Coulomb
+repulsion. Siraj \cite{siraj} treats both Coulomb conventions in
+linearized bounds. Generalised Superintelligence \cite{gsi} gives
+nonlinear exclusion via an energy identity, including complex gaps
+in the symmetric setting. Its Proposition~6 studies a one-sided
+linear truncation retaining the full normal self-energy. In
+Theorem~\ref{th:onset} the normal sum is finite too.
+We address all fixed points of the finite equations, with no energy
+minimization assumption. We do not infer equilibrium stability from
+a fixed point, or the absence of remote roots merely from the sign of
+a linearized eigenvalue.
+
+\section{An exclusion test retaining the residual}
+Write $W=\diag(w)$ and $\sym(H)=(H+H\trans)/2$. Suppose that
+$g_i>0$ bounds $|y_i|$ at every solution.
+For example $g_i\ge\sum_j |A_{ij}|/d_i$ suffices, since $|u_j|\le1$.
+Section~\ref{sec:checks} tightens these bounds.
+\begin{theorem}[Directed residual test]\label{th:res}
+Let $w>0$ and $B\trans w\le wD$. Define
+\begin{equation}\label{eq:gram}
+ J=\sym(WM)+M\trans\diag\!\left(\frac{w}{Dg^2}\right)M .
+\end{equation}
+Every nonzero solution of \eqref{eq:gap} satisfies $u^*Ju<0$.
+In particular $J\succeq0$ excludes every nonzero solution.
+\end{theorem}
+\begin{proof}
+Put $s=\one-t$ and $e=\diag(D)s-Bs$. Then
+$t_i(Mu)_i=-e_i u_i$ and
+\[
+ -\operatorname{Re}(u^*WMu)=\sum_i w_i F(s_i)e_i,\qquad
+ F(x)=\frac1{1-x}-(1-x),\quad 0\le x<1.
+\]
+Let $\Phi(x)=-\log(1-x)-x+x^2/2$. Since $\Phi'=F$ and
+$\Phi''\ge2$, with strict inequality on $(0,1)$,
+\[
+ F(x)(x-z)\ \ge\ \Phi(x)-\Phi(z)+(x-z)^2
+\]
+with strict inequality when $x\ne z$. Apply this to
+$e_i=d_i s_i+\sum_j B_{ij}(s_i-s_j)$, taking $z=0$ in
+the term with coefficient $d_i$. For nonzero $y$ at least one such
+term is strict. Thus
+\begin{align*}
+ \sum_i w_i F(s_i)e_i
+ &> (wD-B\trans w)\trans\Phi(s)
+   +\sum_i w_i\left(d_i s_i^2+\sum_j B_{ij}(s_i-s_j)^2\right)\\
+ &\ge \sum_i w_i e_i^2/D_i
+ \ \ge \sum_i w_i |(Mu)_i|^2/(D_i g_i^2).
+\end{align*}
+Here $\Phi\ge0$, the row estimate uses weighted Cauchy--Schwarz,
+and $|(Mu)_i|=|e_i y_i|$. This proves the claim.
+\end{proof}
+
+The balance controls a directed sum. In particular
+$W(\diag(D)-B)$ has nonpositive off-diagonal entries and nonnegative
+row and column sums. Its pairing with a monotone function is related
+to the rearrangement inequalities of Willems and Brockett
+\cite{willems}. The additional step here converts the quadratic
+remainder into the explicit residual in \eqref{eq:gram}. For symmetric
+$B$ we may take $w=\one$ even if $A$ is asymmetric.
+Dropping the square gives the basic signed test $\sym(WM)\succeq0$
+under the same balance assumption.
+
+\section{An exclusion test at a singular linearization}
+A positive definite matrix certificate can become difficult to obtain
+near a singular $M$. We next isolate a single coordinate, numbered
+zero, that controls any putative solution. The choice of coordinate is
+part of the certificate. The test applies after any simultaneous
+permutation of rows and columns. Let $T$ denote the other coordinates.
+
+\begin{theorem}[Single-coordinate test]\label{th:pivot}
+Suppose $|y_0|\le g_0$ and $t\ge\ell\ge0$ for every solution.
+Choose positive vectors $p,r$ with $p_0=r_0=1$. Assume
+\begin{align}
+ D_j p_j &> \sum_i |A_{ij}|p_i &&(j\in T),\label{eq:col}\\
+ (d_i+(B\ell)_i)r_i &> \sum_j |A_{ij}|r_j &&(i\in T).\label{eq:row}
+\end{align}
+Set $c_j=\sum_i p_i r_i B_{ij}$ and $\gamma\ge1+g_0^2$.
+If
+\begin{equation}\label{eq:cost}
+ D_0-c_0-\gamma\sum_{j\in T}
+  (p_jD_j r_j+c_j)r_j^2>0,
+\end{equation}
+then $\det M\ge0$ implies that zero is the only solution.
+\end{theorem}
+\begin{proof}
+Suppose $y\ne0$ solves \eqref{eq:gap}. The maximum of $|y_i|/r_i$
+cannot occur in $T$, by \eqref{eq:row} and $|u_j|\le|y_j|$.
+Thus $y_0\ne0$ and $|y_i/y_0|\le r_i$.
+
+For $0\le\tau\le1$, the matrix
+$\diag(D_T)-\tau A_{TT}$ is invertible. Otherwise a nonzero vector
+in its left kernel would contradict \eqref{eq:col} at a maximum of
+its absolute entries divided by $p_j$. By continuity $\det M_{TT}>0$.
+There is a real $z$ with $z_0=1$ and
+\[
+ z\trans M=\alpha e_0\trans,\qquad
+ \alpha=\det M/\det M_{TT}\ge0 ,
+\]
+where $e_0$ is the first coordinate vector. This is block elimination
+on $T$. Again \eqref{eq:col} at a maximum of $|z_j|/p_j$ implies
+$|z_j|\le p_j$ for all $j$.
+
+Write $s=\one-t$. For $a\ge0$,
+\[
+  1-(1+a^2)^{-1/2}=\frac{a^2}{\sqrt{1+a^2}(1+\sqrt{1+a^2})}.
+\]
+The denominator is always at least two and is at most $2(1+g_0^2)$ at
+$a=|y_0|$. It follows that $s_j\le\gamma r_j^2s_0$.
+Rewriting the equation gives
+\[
+  f(y)=M u + y\bigl(Ds-Bs\bigr).
+\]
+Divide $z\trans f(y)$ by $y_0$ and take real parts.
+The first term gives $\alpha t_0$. The $j=0$ diagonal term
+gives $D_0s_0$. The other diagonal terms are bounded below by
+$-\sum_{j\in T}p_j D_j r_j s_j$, and the remaining convolution by
+$-\sum_j c_j s_j$. Therefore
+\[
+ 0\ \ge\ \alpha t_0+
+ s_0\left[D_0-c_0-\gamma\sum_{j\in T}(p_j D_j r_j+c_j)r_j^2\right]>0 .
+\]
+The contradiction uses $s_0>0$ and holds also for $\alpha=0$.
+\end{proof}
+
+The two tests use different information. For example, take $d=(1,1)$,
+\[
+ B=\begin{pmatrix}0.10&0.03\\0.02&0.11\end{pmatrix},
+ \qquad A=\begin{pmatrix}1.133&0.10\\-0.10&1.133\end{pmatrix}.
+\]
+Both entries of $D$ equal $1.13$. No choice of distinguished coordinate
+can meet \eqref{eq:col}, since each diagonal of $A$ exceeds $D_i$.
+The basic form has negative diagonal for every $w>0$.
+But $w=\one$ satisfies balance, $g_i=1.233$ is a row bound, and
+\[
+ J=\left(\frac{0.003^2+0.10^2}{1.13\cdot1.233^2}-0.003\right)I
+ \succ 0.0028 I.
+\]
+This is an algebraic example for \eqref{eq:gap}. It has no material
+interpretation.
+
+\begin{lemma}[Opposite sign]\label{lem:degree}
+If $\det M<0$, \eqref{eq:gap} has a nonzero real solution.
+\end{lemma}
+\begin{proof}
+On $\R^m$ put $P(y)=Au/(d+Bt)$.
+Its infinity norm is bounded by $\max_i\sum_j|A_{ij}|/d_i$.
+On the open cube about zero of any larger radius, $y-\tau P(y)$
+does not vanish on the boundary for $0\le\tau\le1$. Its Brouwer
+degree at zero is therefore one \cite{degree}. The derivative at zero
+for $\tau=1$ is $\diag(D)^{-1}M$. Its negative determinant gives
+local degree $-1$. Hence the origin cannot be the only zero.
+Oddness supplies the opposite solution.
+\end{proof}
+
+Appendix~\ref{sec:degree-integral} gives the direct proof used
+in Lean. It obtains a zero with nonnegative Jacobian determinant by
+integrating a compactly supported expression. The degree argument
+above is standard. A positive determinant by itself
+would give no exclusion. The role of Theorem~\ref{th:pivot} is to
+supply that missing implication under checkable inequalities.
+
+\section{Exact classification of the eight-frequency problem}\label{sec:checks}
+All terminating decimals in the interval proofs are rationals.
+The companion \code{interval.py} uses integer square roots and rational
+arithmetic. It performs no eigensolver calls and needs only the
+Python standard library.
+
+\paragraph{Uniform enclosure.}
+On a closed coupling interval $[a,b]\subset[0,2]$, $A,B,D,M$ are affine
+in $\lambda$, and $B,D$ are nondecreasing entrywise. Set
+$K_{ij}=\max(|A_{ij}(a)|,|A_{ij}(b)|)$.
+Start with $x=\one,\ell=0$. From $|u|\le x,\ t\ge\ell$, update
+\begin{equation}\label{eq:box}
+ g\ \ge\ \frac{Kx}{d+B(a)\ell},\qquad
+ \ell'\ \le\ \frac{1}{\sqrt{1+g^2}},\qquad
+ x'\ \ge\ \frac{g}{\sqrt{1+g^2}} .
+\end{equation}
+Use nonnegative bounds. Equation~\eqref{eq:gap} bounds $|y|$ by $g$,
+then monotonicity bounds $t$ below and $|u|$ above.
+The verifier rounds $g$ up and $\ell'$ down on a $10^{-7}$ grid.
+For $x'$ it uses the next grid point strictly above the value.
+It checks the squared inequalities at each step.
+
+\begin{proof}[Proof of Theorem~\ref{th:onset}]
+On $[0,1.13]$, $\sym(M)$ is positive definite at both endpoints
+by exact symmetric elimination with positive pivots, hence throughout
+by affinity. Theorem~\ref{th:res} with $w=\one$ excludes nonzero
+solutions. Also $\det M>0$, since the segment from $\sym(M)$ to $M$
+has positive definite symmetric part and is therefore nonsingular.
+
+On $[1.13,1.15624]$ take two steps of \eqref{eq:box} and set
+\begin{align*}
+ 100p&=(100,34,24,14,9,6,4,3),\\
+ 100r&=(100,38,15,6,3,3,3,3),\qquad\gamma=8.
+\end{align*}
+The verifier checks $1+g_0^2\le8$.
+Using $D(a),B(a)$ on the left of \eqref{eq:col}--\eqref{eq:row}
+and $K$ on the right gives minimum slacks greater than
+$0.085$ and $0.039$, respectively.
+In \eqref{eq:cost} use $D_0(a)$ and subtract terms at $b$.
+The result exceeds $0.225$. Thus $\det M\ge0$ suffices even at
+a singular endpoint.
+
+To determine the sign on $[1.13,2]$, set $a=1.13$, $b=2$, and
+$\lambda=(a+bz)/(1+z)$ for $z\ge0$. Row multilinearity gives
+\[
+ (1+z)^8\det M(\lambda)=\det(M(a)+zM(b))=\sum_{k=0}^8 c_k z^k .
+\]
+For each of the $2^8$ choices of rows from $M(a)$ or $M(b)$,
+add its determinant to $c_k$ when $k$ rows came from $M(b)$.
+Exact elimination gives $c_0>0$ and $c_1,\ldots,c_8<0$.
+The polynomial is strictly decreasing for $z\ge0$ with one simple
+positive root. Direct substitution gives positive and negative
+determinants, respectively, at the two displayed bracket endpoints
+of Theorem~\ref{th:onset}. Also $\det M(b)=c_8<0$.
+Theorem~\ref{th:pivot} covers the entire remaining nonnegative side,
+and Lemma~\ref{lem:degree} covers the negative side.
+\end{proof}
+
+
+\subsection{How the branch opens}
+\begin{theorem}\label{th:branch}
+For all $\lambda$ sufficiently close to $\lambda_*$ from above, the
+nonzero solutions are unique up to a common phase. With $y_0>0$ they
+are real, with signs $+,+,+,+,+,-,-,-$ in frequency order, and
+\[
+ y_0=\kappa\sqrt{\lambda-\lambda_*}
+       +O\bigl((\lambda-\lambda_*)^{3/2}\bigr),
+ \qquad 1.44846<\kappa<1.44847 .
+\]
+\end{theorem}
+\begin{proof}
+Every sequence of solutions for $\lambda\to\lambda_*$ tends to zero.
+Indeed the row bounds are uniform on $[0,2]$, and any subsequential
+limit solves the equation at $\lambda_*$. In the interval of the
+single-coordinate test, rotate a nonzero solution so $y_0>0$.
+Its imaginary tail satisfies the homogeneous system with matrix
+$(\diag(d+Bt)-A\diag(t))_{TT}$. By \eqref{eq:row}, a maximum
+of $|\operatorname{Im} y_i|/r_i$ in the tail must be zero.
+
+Work now over the reals. The analytic implicit function theorem
+applied to $f_T=0$ gives $y_T=Y(x,\lambda)$ for $x=y_0$ near
+zero, since $M_{TT}$ is invertible. Uniqueness makes $Y$ odd
+in $x$. Thus $f_0(x,Y(x,\lambda))=x H(x^2,\lambda)$ locally with
+$H$ analytic. Differentiating the tail equation at zero gives
+$H(0,\lambda)=\alpha(\lambda)$, the Schur complement in the
+single-coordinate proof.
+
+At $\lambda_*$ take $M\xi=0$, $z\trans M=0$, $\xi_0=z_0=1$.
+Then $y=x\xi+O(x^3)$ on the tail solution at this coupling.
+Differentiating the Schur complement and expanding $z\trans f$
+using $s_i=y_i^2/2+O(y_i^4)$ yields
+\begin{align*}
+ \alpha'(\lambda_*)&=z\trans M'\xi,\\
+ \beta=\partial_1 H(0,\lambda_*)&=
+ \tfrac12\sum_i z_i\xi_i\left(D_i\xi_i^2-\sum_j B_{ij}\xi_j^2\right).
+\end{align*}
+For the first identity one may extend the normalized vectors to
+nearby $\lambda$ by solving only the tail rows and columns.
+In differentiating $z\trans M\xi$ the terms involving their derivatives
+then vanish at $\lambda_*$. For the second identity the linear
+term $z\trans Mu$ vanishes exactly and $z\trans f=f_0$ on the tail solution.
+
+Here are the rational checks for the signs and coefficient.
+The accompanying \code{branch.py} uses eight-decimal candidates
+$\widehat\xi,\widehat z$, with zeroth coordinate fixed to one.
+For each tail row at both bracket endpoints it checks
+\[
+ |(M\widehat\xi)_i|<
+  10^{-6}\Big(D_i r_i-\sum_{j\in T}|A_{ij}|r_j\Big).
+\]
+For the left vector use $M\trans,A\trans,p$. The slack is concave
+in $\lambda$, so the inequalities persist between endpoints.
+Applying the weighted maximum argument to the tail errors gives
+$|\xi_i-\widehat\xi_i|<10^{-6}r_i$ and
+$|z_i-\widehat z_i|<10^{-6}p_i$ there.
+Interval products give the stated signs of $\xi$ and
+\[
+ -1.91490<\alpha'(\lambda_*)<-1.91488,\qquad
+ 0.91270<\beta<0.91271 .
+\]
+Using the unrounded rational intervals bounds
+$\kappa=\sqrt{-\alpha'(\lambda_*)/\beta}$ as stated.
+The implicit function theorem now gives a unique small solution
+of $H(q,\lambda)=0$ in $q$, with
+$q=\kappa^2(\lambda-\lambda_*)+O((\lambda-\lambda_*)^2)$.
+Taking $q=x^2$ proves the claim, since all solutions are small
+sufficiently close to the threshold.
+\end{proof}
+The sign change is across Matsubara frequencies. It does not identify
+a momentum-space node or a second superconducting gap.
+
+
+\subsection{Frequency count and width of the repulsion window}\label{sec:sizes}
+
+Keep $\Omega=4h$ and $\mu^*=0.2$. Vary the number of positive
+frequencies $N$ and the number $J_c$ of columns on which the
+repulsion acts. Thus $C_{ij}=(2/5)\mathbf 1_{\{j<J_c\}}$.
+The windows $J_c=2,6$ correspond to cutoffs $\Omega,3\Omega$.
+For each row in Table~\ref{tab:sizes}, the zero-only and existence
+conclusions of Theorem~\ref{th:onset} hold with the indicated
+threshold on $[0,2]$. The branch coefficient and the separation
+result in Section~\ref{sec:separate} concern only $(N,J_c)=(8,2)$.
+
+\begin{table}[ht]
+\centering
+\caption{Strict onset brackets for the finite Einstein model.
+The last three columns specify the proof intervals and the first
+negative coefficient index of the transformed determinant.}
+\label{tab:sizes}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$J_c$ & $N$ & Lower endpoint & Upper endpoint & $a$ & $b$ & Index\\
+\midrule
+2 & 4  &1.0405374&1.0405375&1.00&1.05&1\\
+2 & 8  &1.1562336601&1.1562336602&1.13&1.15624&1\\
+2 & 16 &1.2036844&1.2036845&1.10&1.21&3\\
+2 & 32 &1.2170739&1.2170740&1.10&1.22&5\\
+\midrule
+6 & 8 &1.2033300&1.2033301&1.15&1.21&1\\
+6 & 16 &1.2542634&1.2542635&1.15&1.26&3\\
+6 & 32 &1.2688128&1.2688129&1.15&1.27&5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the six additional rows the Lean development and a rational
+program check the same onset brackets by different arguments. Lean
+bounds the normalized first row of the adjugate using column dominance.
+Pairing this row with a trial vector whose first entry is one gives
+the determinant divided by its positive first cofactor. Two trial
+vectors certify opposite signs at the bracket endpoints. Bounds on
+the normalized right null vector and the slope of the matrix pencil
+then rule out a second crossing on $[0,2]$. Two successive enclosures
+of the normalized coordinates supply the bounds in
+Theorem~\ref{th:pivot}. On the nonzero side the proof fixes the first
+gap and solves the remaining equations by contraction. A sign change
+in the first residual gives a nonzero solution.
+
+For comparison, the ancillary verifier \code{cutoffs.py} checks
+$\sym(M)\succ0$ at $0$ and $a$ and the single-coordinate
+hypotheses on $[a,b]$. To reproduce the latter, use four updates
+of \eqref{eq:box} and $\gamma=1+g_0^2$. For the left comparison
+set $(R,E)=(K\trans,D(a))$ and for the right comparison set
+$(R,E)=(K,d+B(a)\ell)$. Starting from $w=e_0$, perform 32 updates
+with $w_0=1$ fixed. For each $i\in T$ replace $w_i$ simultaneously
+by the first multiple of $10^{-7}$ strictly greater than
+$((Rw)_i+0.001)/E_i$. These two proposals yield $p$ and $r$.
+Direct rational substitution verifies both strict comparisons and
+a lower bound greater than one for the left side of \eqref{eq:cost}.
+
+Finally, interpolate $\det(M(a)+zM(2))$ from $z=0,\ldots,N$ by
+exact forward differences. All coefficients before the index
+in the table are positive, and all coefficients from that index on
+are negative. There is exactly one positive root by the rule of signs
+and the opposite endpoint signs. Substitution verifies the two
+determinant signs in each bracket. The same proof as for $N=8$ now
+applies. At $\lambda=1.16$ and $J_c=2$ there are nonzero solutions
+at $N=4,8$ but only zero at $N=16,32$. At $\lambda=1.23$ and
+$N=32$, widening the repulsion window from two to six columns changes
+the answer from nonzero to zero-only. These comparisons do not prove
+monotonicity in $N$ or convergence to an infinite-grid threshold.
+
+\section{Where the residual changes the decision}\label{sec:separate}
+The single-coordinate argument settled the endpoint. A separate
+question is whether the residual in Theorem~\ref{th:res} adds power
+over less expensive tests. We compare the following specific rules.
+Here $|A|$ denotes entrywise absolute value.
+\begin{itemize}
+\item The basic signed rule seeks $w>0$ with
+$\sym(WM)\succeq0$, subject to a suitable balance condition.
+\item A weighted absolute rule retaining the mass term seeks $v>0$
+such that for every $i$,
+\begin{equation}\label{eq:clip}
+ \sum_j\max\left(\frac{|A_{ij}|v_j}{d_j v_i}
+                    -\frac{B_{ij}}{d_i},0\right)<1 .
+\end{equation}
+For a nonzero solution, take a maximum of $|d_i y_i|/v_i$ in
+\eqref{eq:gap}. Moving the mass term to the right yields $1$ at most
+the same sum before clipping, with each summand multiplied by $t_j$.
+Since $0<t_j\le1$, this contradicts \eqref{eq:clip}.
+\item For the two-step rule, write $u=\diag(z)Au$ with
+$z=t/(d+Bt)$. Enclose $z$ in a box $[c-b,c+b]$ with $b\ge0$
+and $c+b>0$ containing the values at all solutions, including zero.
+Substitution inside $Au$ gives
+\[
+ |Au|\le H|u|,\qquad
+ H=|A\diag(c)A|+|A|\diag(b)|A|.
+\]
+A strict positive vector comparison for $\diag(c+b)H$ excludes
+a nonzero solution, by the same maximum argument.
+\end{itemize}
+
+\begin{theorem}[Separation for a column cutoff]\label{th:separation}
+On $[1.15,1.15622]$ in Theorem~\ref{th:onset},
+Theorem~\ref{th:res} succeeds with $w=\one$.
+None of the three preceding rules can succeed, even allowing
+arbitrary positive weights in each vector comparison.
+\end{theorem}
+\begin{proof}
+For the basic signed and clipped rules use
+\[
+ q=(70205,18690,7271,2707,641,0,0,0)\trans .
+\]
+Direct rational substitution at both endpoints gives $(Mq)_i<-98$
+on the support of $q$. Affinity extends the inequalities to the whole
+interval. Thus $q\trans WMq<0$ for every $w>0$.
+For \eqref{eq:clip}, maximize $d_i q_i/v_i$ at $i$. Since
+$(|A|q)_i\ge(Aq)_i>D_i q_i$, the sum before clipping exceeds one
+there. This also rules out the test omitting $B$.
+
+For the two-step rule, the box contains $z=\one/D$.
+Consequently $\diag(c+b)H$ dominates the nonnegative matrix
+\[
+ U=\diag(\one/D)\,|A\diag(\one/D)A|.
+\]
+Use the positive column vector
+\[
+ v=(100000000,26624049,10354513,3837277,
+ 863548,1007000,1480000,1700000)\trans .
+\]
+The verifier divides the interval into four equal pieces.
+On each piece it bounds each product $A_{ik}A_{kj}$ by its four
+endpoint products, permitting independent endpoints for the factors.
+It divides by the positive interval for $D_k$ and sums the intervals.
+For a resulting interval $[a,b]$ the absolute value is at least
+$\max(0,a,-b)$. Dividing by the upper bound for $D_i$ gives entrywise
+lower bounds proving $Uv>1.002v$. No positive vector can give an
+upper ratio below one, as seen by maximizing the ratio of $v$ to
+that vector.
+
+For the successful test, take one row of Table~\ref{tab:sub} at a time.
+On $[a,b]$ let $g$ be the bound from \eqref{eq:box} and let
+$P=\diag(1/(D(b)g^2))$. Put $M_0=M((a+b)/2)$.
+A lower bound for $J$ in the order of real symmetric matrices is
+\begin{equation}\label{eq:tangent}
+ \sym(M)+M_0\trans P M+M\trans P M_0-M_0\trans P M_0.
+\end{equation}
+Indeed $D\le D(b)$ and the remaining difference includes the
+positive semidefinite square $(M-M_0)\trans P(M-M_0)$.
+Expression~\eqref{eq:tangent} is affine, so checking positive
+definiteness at both endpoints suffices. The rational pivots are
+strictly positive throughout the indicated endpoint checks.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Interval certificates for the residual comparison. The final
+column rounds the smallest endpoint elimination pivot downward.
+It is not an eigenvalue estimate.}\label{tab:sub}
+\begin{tabular}{@{}rrcr@{}}
+\toprule
+Left endpoint & Right endpoint & Enclosure updates & Pivot lower bound\\
+\midrule
+1.15000&1.15300&2&1.464\\
+1.15300&1.15500&3&3.419\\
+1.15500&1.15600&6&0.788\\
+1.15600&1.15620&12&0.0086\\
+1.15620&1.15622&32&0.0201\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{A finite panel from material spectra}
+The directed example above was chosen to separate methods.
+We also ask how often a difference appears on a distinct set of
+material inputs. This panel uses a Coulomb term on the \emph{whole}
+retained grid. It does not replicate the column cutoff example.
+
+\paragraph{Inputs.}
+We used the first spectral column for eleven archived calculations
+of Bercx et al.\ \cite{bercx}. The archive labels are AlV3, CRu3Ta,
+Ga, Nb, Nb3Sn, NbSe2, Pb, Ru, RuSbZr, Sn and V. They are a convenience
+sample from an existing local selection with the development compound
+MgB$_2$ excluded. The isotropic inputs were supplemented by the
+three-band CaC$_6$ model of Sanna et al.\ \cite{sanna}.
+Two peaks in their Fig.~1 extend outside the plot. We clipped them
+at the panel boundary, then normalized the nine reconstructed
+spectra separately to Table~I. The maximum relative discrepancy in
+couplings before normalization was below $2\%$. Three sensitivity
+variants put each entry's tabulated coupling at a common energy of
+10, 50 or 170 meV. Thus 15 spectral models represent 12 material
+inputs, not 15 independent materials.
+
+For a spectrum sampled at $E_s>0$ use
+\[
+ L_{ab}(k)=\sum_s \lambda_{ab,s}
+  \frac{E_s^2}{E_s^2+(2hk)^2},\qquad
+ C_{ia,jb}=0.26\,\frac{\nu_b}{\sum_c\nu_c}.
+\]
+Here $\lambda_{ab,s}=2\alpha^2F_{ab}(E_s)\,\delta E_s/E_s$ for a
+sampled spectrum, or the given line weight. The archive uses its
+mean grid spacing. For CaC$_6$ use the local spacing of the extracted
+coordinates and relative densities $\nu=(412,104,249)$.
+Temperatures are $2,4,8,16,32,64,128$ K and $N=32,64$.
+Rounding $L,C$ to multiples of $10^{-12}$ defines 210 correlated
+finite problems. The comparison scores were recorded before two fixed-point solves
+per problem, without external preregistration. The two starts were
+uniform gaps of 1 and 10 meV. Each update averaged the old gap with
+the unmixed right-hand side. The stopping test used an unmixed
+maximum residual below $10^{-10}$ meV or 30,000 steps.
+The exact witnesses were constructed afterward.
+
+\begin{table}[ht]
+\centering
+\caption{Finite outcomes and exclusions. Each entry in the last four
+columns counts zero-only cases identified. No method excluded a case
+with a verified nonzero solution.}\label{tab:panel}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Input & Cases & Zero only & Clipped & Two-step & Basic & Residual\\
+\midrule
+Archive &154&88&74&88&88&88\\
+CaC$_6$ reconstruction &14&6&6&6&6&6\\
+CaC$_6$ sensitivity &42&16&10&16&16&16\\
+\midrule
+Total &210&110&90&110&110&110\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The clipped rule used eight weight updates. The two-step test used
+$z\in[\ell/D,1/(d+B\ell)]$ and 100 power steps for the positive
+comparison. The signed tests started from the band densities repeated
+over frequency. For the residual test, 100 ordinary updates were
+followed by 20 updates that also used $H$ frozen from the ordinary box,
+taking the tighter of the two bounds on $|Au|$ and retaining the
+previous bound on $|y|$ if better. Two further weight proposals were
+tried. The comparison counts, including the two-step column, are numerical
+algorithm outcomes. The certificates
+below establish the classifications separately. In particular a
+successful basic form at the same balance implies a successful
+residual test with any positive valid enclosure.
+
+\paragraph{Verification of both outcomes.}
+For the 110 zero-only cases integer arithmetic establishes the
+balance and strict positivity of the basic form. Following the general approach of verified positivity tests
+\cite{rump}, a real Cholesky
+factorization proposes a triangular integer change of variables.
+The checker verifies invertibility from its diagonal and strict
+positive row dominance of the transformed symmetric form by exact
+products. This is sufficient by $2|x_i x_j|\le x_i^2+x_j^2$.
+The 90 clipped comparisons are also checked by clearing denominators.
+
+For the other 100 cases we use a local contraction for real $y$,
+related to componentwise radii tests \cite{radii}.
+Let $c$ approximate a root and let $R$ approximate the inverse
+Jacobian there. A sufficient test for a box of radius $r$ is
+\begin{align}
+ \|c\|_\infty&>r,\qquad
+ \frac{\|R f(c)\|_\infty}{r}+
+ \sup_{\|y-c\|_\infty\le r}\|I-Rf'(y)\|_\infty<1 .
+ \label{eq:contract}
+\end{align}
+The map $y\mapsto y-R f(y)$ then takes the box into itself and
+contracts. Moreover $R f'(c)$ is invertible, so the fixed point
+is a root. We use a slightly weaker sufficient condition in the verifier.
+For each row, add the absolute displacement divided by $r$ to
+that row's derivative bound and require the sum to be below one. The maximum derivative row sum is then strictly
+below one and the componentwise bound still gives self-mapping.
+The uniqueness conclusion is local to that box.
+
+The real Jacobian used for this test is
+\[
+ f'(y)=\diag(d+Bt)-
+   \bigl(A+\diag(y)B\diag(y)\bigr)\diag(t^3).
+\]
+The stored centers and preconditioners have denominator $10^{15}$.
+The verifier brackets each $t_i(c)$ by squaring integer bounds.
+For $a=|A|\one$, $b=B\one$, a bound for the change of the Jacobian
+in absolute row sums on this box is
+$r[(2+3|c|)b+3a]$, using $|t'|\le1$, $|t''|\le3$ and
+$|(s/\sqrt{1+s^2})''|\le3$. The complete row budgets, including
+matrix rounding and coefficient variation, accompany the witnesses.
+The zero and nonzero sets are disjoint and exhaust the panel.
+All classifications survive simultaneous perturbations of the stored
+$L,C$ entries by at most $10^{-12}$ each. With $\epsilon=10^{-12}$,
+each entry of $A$ changes by at most $3\epsilon$ (two lag terms and
+one repulsion term) and each entry of $B$ by at most $2\epsilon$.
+The checker verifies $B_{ij}\ge 2\epsilon$ before perturbation, so the
+perturbed mass kernel stays nonnegative. This statement does not
+cover reconstruction of the spectra or omission of high frequencies.
+
+\paragraph{Sensitivity to truncation.}
+At each cutoff 55 cases had only the zero solution. Two changes
+cancel in that count. For AlV$_3$ at 2 K the classification changed
+from nonzero to zero-only as $N$ increased from 32 to 64. For Pb
+at 4 K the direction reversed. In a subsequent check of AlV$_3$
+at $N=128$, two fixed-point iterations reached the 30,000-step limit.
+A separate contraction check for the rounded problem established a
+nonzero solution with maximum $|\Delta_i|$ about $0.00685$ meV.
+No coefficient perturbation allowance is asserted for that extra
+case. Changing $N$ also changes the energy span of the repulsion.
+These outcomes preclude treating the panel as a table of material
+transition temperatures.
+
+\section{Scope and reproducibility}
+The principal result is a fixed-point classification for a specified
+finite kernel. The single-coordinate proof handles a singular endpoint
+and the residual argument gives a separate interval of strict improvement
+over three comparisons. Equal counts in Table~\ref{tab:panel} show why
+a separation example is needed. No method here tests whether the input
+crystal is stable, or whether omitted degrees of freedom would change
+the classification.
+
+\paragraph{Checks.}
+Run \code{python -B interval.py} in the ancillary directory for
+Theorems~\ref{th:onset} and \ref{th:separation}. Run \code{branch.py} for Theorem~\ref{th:branch}. A second standalone
+calculation, \code{independent.py}, reconstructs the frequency pairs
+and checks the threshold and separation by different arithmetic.
+Run \code{cutoffs.py} for Table~\ref{tab:sizes}.
+The \code{panel/} subdirectory contains the finite coefficients and
+witnesses. Run \code{python -B verify\_panel.py} there with NumPy,
+then \code{python -B existence.py --extra} for the additional case.
+
+\paragraph{What the proof assistant checks.}
+The companion development in Lean 4.12.0 and Mathlib checks
+Theorems~\ref{th:onset}, \ref{th:res}, \ref{th:pivot},
+\ref{th:branch} and \ref{th:separation}, Lemma~\ref{lem:degree}
+and the onset classifications in all seven rows of
+Table~\ref{tab:sizes}. Complex gaps are pairs of real vectors with
+a common normalization. The audit lists the declarations and their
+dependencies. These use only propositional extensionality, classical
+choice and quotient soundness.
+
+For the panel the distinction between proving an implication and
+checking its numerical inputs is important. The Lean kernel
+checks the packed coefficient records, square-root brackets, row
+inequalities, case counts and the two changes in classification.
+For the zero-only cases a positive definite congruence forces its
+change of coordinates to be injective and hence invertible. For the
+other cases the proof uses the strict row bounds to show that the
+iteration maps the box into its interior. This also proves that $R$
+is onto. Indeed, one can translate the iteration by any sufficiently
+small vector $b$ and retain a contraction of the box into itself.
+Its fixed point satisfies $Rf(y)=b$. The range of a linear map
+containing a neighborhood of zero is the full space. Thus the original
+fixed point, for which $Rf(y)=0$, solves $f(y)=0$.
+
+The formal applications have explicit hypotheses relating the stored
+budgets to matrix products and bounds on the residual and Jacobian. A separate executable written in
+Lean recomputes the dense products from the stored witnesses and
+compares every row with the checked records. This execution and the
+conversion of the source data into the packed records lie outside
+the kernel proof. The program \code{formal/verify.py} rebuilds the
+proofs. The instructions in \code{formal/README.md} also give the
+independent product replay.
+
+\paragraph{Data and implementation.}
+The four rational programs require only the Python standard library.
+The complete ancillary replay checks their outputs, the panel counts,
+the 420 numerical residuals and both kinds of integer witnesses.
+The panel archive contains the rounded lag and repulsion blocks,
+input identifiers, forecast record, finite solutions and verification
+code. It also includes the proposals for the congruence matrices
+and the contraction centers and preconditioners. The numerical tests
+can thus be run without access to the original spectral archive.
+The archived scripts and bounds distinguish this check from a
+reconstruction of the input spectra \cite{bercx,sanna}.
+
+\paragraph{Limits of interpretation.}
+In particular, the precise location of an onset on a short grid does
+not imply a similarly precise physical coupling. At fixed $J_c=2$ the
+change in threshold from 16 to 32 frequencies exceeds $0.013$,
+far larger than either certified bracket width. In a material
+calculation one would have to control the high-frequency tail and
+the convention for the Coulomb term before using such a threshold
+in a search for superconductors.
+
+\section*{Use of generative AI}
+AI tools assisted with literature searches, derivations, formalization,
+software, numerical analysis and manuscript preparation. Additional
+automated reviewers checked the arguments and evidence. These checks
+do not constitute human peer review.
+
+\clearpage
+\appendix
+\section{An integral proof of Lemma~\ref{lem:degree}}\label{sec:degree-integral}
+
+We give the direct argument used in the formal proof. Let
+$F:\R^m\to\R^m$ be smooth. Suppose that for some $R\ge1$ and every $i$,
+\[
+ x_i>R\ \Longrightarrow\ F_i(x)\ge1,\qquad
+ x_i<-R\ \Longrightarrow\ F_i(x)\le-1.
+\]
+We show that $F$ has a zero at which $\det F'\ge0$.
+
+For $0<r\le1$ put $c(t)=\int_0^t w(s)\,ds$, where
+$w(s)=\exp[-1/(r^2-s^2)]$ for $|s|<r$ and $w(s)=0$ elsewhere.
+The exponential and all its derivatives tend to zero at the endpoints
+from inside. Thus $c$ is smooth and constant on each of the two outer
+intervals. Apply $c$ componentwise. We claim
+\[
+ \int_{\R^m}\det F'(x)\prod_i w(F_i(x))\,dx
+ =\int_{\R^m}\prod_i w(x_i)\,dx>0.
+\]
+These are the integrals of the Jacobian determinants of $c(F(x))$
+and $c(x)$. The right integrand is positive near zero.
+
+Replace the components of $c(F(x))$ by those of $c(x)$ one at a time.
+At step $k$ put $H_k=c(F_k)-c(x_k)$ and let $H_i$ for $i\ne k$
+be the unchanged components at that step. By linearity in row $k$
+the difference of the determinants is
+\[
+ \det H'=\sum_{\sigma\in S_m}\operatorname{sgn}(\sigma)
+ \,\partial_{\sigma(k)}
+ \left(H_k\prod_{i\ne k}\partial_{\sigma(i)}H_i\right).
+\]
+The terms differentiating $H_k$ give the determinant. When the outer
+derivative hits the factor for $j\ne k$, the term cancels with that for
+$\sigma\circ(k\,j)$ by equality of mixed partials. Each expression in
+parentheses vanishes outside $[-R,R]^m$. Indeed $H_k=0$ for $|x_k|>R$,
+and row $i\ne k$ has zero derivatives for $|x_i|>R$. Integration in
+$x_{\sigma(k)}$ therefore gives zero boundary terms. This proves the claim.
+
+If every zero had negative determinant, the compact set
+$\{x\in[-R,R]^m:\det F'(x)\ge0\}$ would have image disjoint from zero.
+For sufficiently small $r$ its image would miss $[-r,r]^m$.
+The left integrand would then be nonpositive everywhere, a contradiction.
+
+Take $F=f$ from \eqref{eq:gap} on real vectors. Since $B\ge0$, $d_i>0$
+and $|u_j|\le1$, any $R\ge1$ with
+$Rd_i\ge1+\sum_j|A_{ij}|$ for all $i$ suffices.
+As $f'(0)=M$, the zero just found is nonzero when $\det M<0$.
+Oddness gives its opposite.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{kostrzewa}
+M. Kostrzewa et al., Anomalously high value of Coulomb pseudopotential
+for the H$_5$S$_2$ superconductor, \emph{Sci. Rep.} \textbf{8},
+11957 (2018), Eqs.~(1)--(3). \doi{10.1038/s41598-018-30391-z}.
+\bibitem{liang}
+L. Liang and W. Li, What do Eliashberg spectral moments determine?
+Critical temperatures and low-energy Matsubara gap ratios in
+strong-coupling superconductors, preprint (2026). \arx{2612.36524}.
+\bibitem{spin}
+E. A. Yuzbashyan and B. L. Altshuler, Migdal--Eliashberg theory as a
+classical spin chain, \emph{Phys. Rev. B} \textbf{106}, 014512 (2022).
+\doi{10.1103/PhysRevB.106.014512}.
+\bibitem{kay}
+M. K.-H. Kiessling, B. L. Altshuler and E. A. Yuzbashyan, Bounds on
+$T_c$ in the Eliashberg theory of superconductivity. II. Dispersive
+phonons, \emph{J. Stat. Phys.} \textbf{192}, 94 (2025).
+\doi{10.1007/s10955-025-03468-z}.
+\bibitem{rens}
+D. Rens, Hidden convexity of the Eliashberg condensation energy:
+existence, uniqueness and continuity of the superconducting state,
+preprint (2026). \arx{2611.21773}.
+\bibitem{siraj}
+A. Siraj, The critical temperature of Eliashberg superconductors:
+thermodynamic conjectures, Coulomb repulsion and optimal spectra,
+\href{https://github.com/amirsiraj/melean/tree/main/papers/main}{MELean,
+main paper and supplement} (2026). \doi{10.5281/zenodo.24234156}.
+\bibitem{gsi}
+Generalised Superintelligence,
+\href{https://generalised.si/research/superconducting-tc-ceiling}{A sharp
+ceiling on $T_c$ in linearised Eliashberg theory}, white paper,
+16 November 2026, Theorems 3--4 and Proposition 6.
+\bibitem{willems}
+J. C. Willems and R. W. Brockett, Some new rearrangement inequalities
+having application in stability analysis, \emph{IEEE Trans. Autom.
+Control} \textbf{13}, 539--549 (1968).
+\doi{10.1109/TAC.1968.1098999}.
+\bibitem{degree}
+P. Benevieri, M. Furi, M. P. Pera and M. Spadini, An introduction
+to topological degree in Euclidean spaces, preprint (2023).
+\arx{2304.06463}.
+\bibitem{bercx}
+M. Bercx et al., Charting the landscape of Bardeen--Cooper--Schrieffer
+superconductors in experimentally known compounds,
+\emph{PRX Energy} \textbf{4}, 033012 (2025).
+\doi{10.1103/sb28-fjc9}. \href{https://archive.materialscloud.org/records/0kqen-w8h90}{Materials Cloud data archive}.
+\bibitem{sanna}
+A. Sanna et al., Phononic self-energy effects and superconductivity in
+CaC$_6$, \emph{Phys. Rev. B} \textbf{85}, 184514 (2012).
+\doi{10.1103/PhysRevB.85.184514}.
+\bibitem{rump}
+S. M. Rump, Verification of positive definiteness,
+\emph{BIT Numer. Math.} \textbf{46}, 433--452 (2006).
+\bibitem{radii}
+R. Castelli and J.-P. Lessard, A method to rigorously enclose
+eigendecompositions of interval matrices, preprint (2011).
+\arx{1112.5052}.
+\end{thebibliography}
+\end{document}

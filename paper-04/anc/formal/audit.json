@@ -1,0 +1,1743 @@
+{
+  "declarations": {
+    "Gap.Applied.fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.form_congruence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.local_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.on_ball": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.onto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.signed_panel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.step_lip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Applied.variation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Article.directed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Article.onset_and_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Article.opposite_eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Article.pivot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Article.zero_solves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Bounds.after_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Bounds.exclude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Bounds.ordinary_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Bounds.refined_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Bounds.tighten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Bounds.two_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cofactor.certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cofactor.nonsingular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cofactor.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.box_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.bracket16C2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.bracket16C6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.bracket32C2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.bracket32C6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.bracket4C2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.bracket8C6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.certified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.close_kernel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.crossing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.determinant_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.from_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Cutoff.global_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Degree.det_eq_divergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Degree.integral_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Degree.opposite_sign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Degree.outward_system": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Degree.outward_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Degree.system_jac": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Dominance.energy_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Dominance.energy_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Dominance.exclude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Dominance.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Dominance.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Dominance.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Example.excludes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Example.misses_basic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Example.misses_columns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Example.residual_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.Row16C2.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.Row16C6.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.Row32C2.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.Row32C6.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.Row4C2.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.Row8C6.row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.box_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.early": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.high_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.late": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.low_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.mixEarly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.mixLate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.onset16C2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.onset16C6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.onset32C2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.onset32C6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.onset4C2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.onset8C6": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.shared_cast": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.upper_columns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Grid.zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.amplitude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.base_only": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.branch_estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.cont_secant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.inv_act": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.local_branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.localize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.normalize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.orbit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.real_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.secant_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Local.uniform_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.Root.bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.Root.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.Root.root_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.archive": [],
+    "Gap.Panel.by_case": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.by_cutoff": [],
+    "Gap.Panel.changed": [],
+    "Gap.Panel.checked": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.classified": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.clipped_of_products": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.complete": [],
+    "Gap.Panel.coverage": [],
+    "Gap.Panel.equation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.figure": [],
+    "Gap.Panel.full_ball": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.group0_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group10_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group11_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group12_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group13_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group14_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group1_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group2_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group3_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group4_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group5_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group6_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group7_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group8_checked": [
+      "propext"
+    ],
+    "Gap.Panel.group9_checked": [
+      "propext"
+    ],
+    "Gap.Panel.impact_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.impact_eq_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.margin_stable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.nonzero_of_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.nonzero_of_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.normal_margin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.packed_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.perturbed_normal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.robust_of_products": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.sensitivity": [],
+    "Gap.Panel.signed_rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Panel.zero_of_products": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.amplitude_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.box_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.common_phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.component": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.deficit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.left_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.magnitude_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.rotate_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.sqrt_remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Pivot.tail_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece1.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece1.rowsL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece1.rowsR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece2.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece2.rowsL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece2.rowsR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece3.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece3.rowsL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece3.rowsR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece4.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece4.rowsL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece4.rowsR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece5.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece5.rowsL": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.Piece5.rowsR": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.clipped_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.complex_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.enclosure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.endpoint_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.gram_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.interval_success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.mixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.mixed_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.q_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.q_endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.residual_success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.separation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.signed_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.tangent_endpoints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.tangent_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.three_obstructions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.two_step_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Separation.v_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Solution.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Solution.signed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Solution.signed_from_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Spin.Problem.contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Spin.Problem.recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Spin.entry_dist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Spin.fixed_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Spin.normalize_dist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.SpinBounds.all_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.SpinBounds.checks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.SpinBounds.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Tail.line_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Tail.root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Tail.upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Window.checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Window.closed_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Window.combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Window.endpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Window.exclude": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.Window.vector_checks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.above_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.continuous_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.directed_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.finite_onset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.pair_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.pivot_box": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.pivot_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.positive_part": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.row_remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.semidefinite_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.signed_exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.signed_inequality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.single_coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.strict_residual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.strong_potential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.strong_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.tail_solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Gap.unique_bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.G_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.Holds.mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.J_action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.M_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.base_det": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.base_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.branch_data": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.chord_action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.coefficient_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.continuous_J": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.continuous_K": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.cubic_bounds": [
+      "propext"
+    ],
+    "Onset.Branch.cubic_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.kernel_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.left_faces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.left_null": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.local_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.normalized": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.normalized_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.null_vectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.remainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.right_faces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.row_expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.signs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.slope_bounds": [
+      "propext"
+    ],
+    "Onset.Branch.slope_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.total_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.Branch.weighted_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.checkDet_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.checked_poly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.determinant_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.eight_onset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.eight_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.one_change": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.one_change_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.ordinary_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.transformed_decreasing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.transformed_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.transformed_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Onset.transformed_signs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sources": {
+    "AppliedBall": {
+      "imports": [
+        "PivotSpinBase",
+        "Eight"
+      ],
+      "sha256": "9cb196990d3406958e07a0104ed10f9a35063e8f71d0900b7a5fa6751d4ac6c5"
+    },
+    "AppliedPanel": {
+      "imports": [
+        "AppliedVariation",
+        "PanelCorollary"
+      ],
+      "sha256": "5131d41602167694a0e220b6fb5c5bdfc3d8fca6475862654574c77fab791e4b"
+    },
+    "AppliedSigned": {
+      "imports": [
+        "Dominance",
+        "Strict",
+        "Below"
+      ],
+      "sha256": "4ca21d78fef24a524996a135f3c6390c042a0ba9f9676e07144b81be90452546"
+    },
+    "AppliedVariation": {
+      "imports": [
+        "AppliedBall",
+        "PivotSpinBase"
+      ],
+      "sha256": "5c0a51202239d044b597ff55fd9991b73459921131fcf674e38edf499d95df99"
+    },
+    "Article": {
+      "imports": [
+        "LocalBranch",
+        "Strict"
+      ],
+      "sha256": "8091dd779b10220bf65f0c9aa7a8c8d8ff7c97d3bb3071861bf229733152b93b"
+    },
+    "Below": {
+      "imports": [
+        "Window",
+        "Cofactor",
+        "PivotBox"
+      ],
+      "sha256": "77137cdd866ef4a029075da9d343637f30c619c08ee3b1bbee5510eda2869ac1"
+    },
+    "BranchRemainder": {
+      "imports": [
+        "BranchRemainderCore",
+        "OnsetBounds",
+        "OnsetChord"
+      ],
+      "sha256": "554df699e728aee0dfe80bd68ff0249d1f82a56a179e9f631928f40db6b50773"
+    },
+    "BranchRemainderCore": {
+      "imports": [
+        "Gap",
+        "OnsetMatrix"
+      ],
+      "sha256": "4cab25a2f3205fc6c56cbd5a85ef419e208c753991a6807d85cbb7d39cb496a7"
+    },
+    "Cofactor": {
+      "imports": [
+        "Pivot"
+      ],
+      "sha256": "9690927e73ccb66254ec1b7f13508f296b8ada2c92d82000c4b44d36bf818793"
+    },
+    "CutoffModel": {
+      "imports": [
+        "Onset"
+      ],
+      "sha256": "377207bd5383848b930948c7a9a94d4ce10cfbd8c211f86ff170da54511af378"
+    },
+    "CutoffSchur": {
+      "imports": [
+        "CutoffModel",
+        "Cofactor",
+        "Window"
+      ],
+      "sha256": "032e32c1b7545ee1641601f3887174c00b2588f1001c91900ce6424988f02f2a"
+    },
+    "CutoffTable": {
+      "imports": [
+        "CutoffSchur"
+      ],
+      "sha256": "e84642ac3d2087b074ec1481908fde03ea13a9c2d2854db642eb02e9dca6c0e5"
+    },
+    "Degree": {
+      "imports": [
+        "DegreeIntegral",
+        "Eight"
+      ],
+      "sha256": "31da7207459f2dd2baeff3593c451453ccad7b5ce3c6469f5c05a682b0837ab9"
+    },
+    "DegreeIntegral": {
+      "imports": [],
+      "sha256": "66d66b6d101f12d6c867fb54c0df381dcfd8e26526242ccafc82f51707f64b07"
+    },
+    "Dominance": {
+      "imports": [
+        "Gap"
+      ],
+      "sha256": "28ae1761fb2aba263bf43d192dd9cb30a5d198da1d129de8b039eed7aeb7465a"
+    },
+    "Eight": {
+      "imports": [
+        "Below",
+        "SpinData",
+        "TailRoot",
+        "Onset"
+      ],
+      "sha256": "3bf47222026b542da6a0073c1bd4228c9a346bf78f28ed8f58f93b3fb2f09907"
+    },
+    "Einstein": {
+      "imports": [],
+      "sha256": "aa77b5af19cd87bcd5cadea3e8240ed2bf26475532770d480f1ebbe427d127e3"
+    },
+    "Enclosure": {
+      "imports": [
+        "Gap"
+      ],
+      "sha256": "0800ee85905c22e7724d9a10c8ddbd777a08bb61321a7b9f2d2259e5616092c0"
+    },
+    "FiniteOnset": {
+      "imports": [
+        "Eight",
+        "PivotSpin"
+      ],
+      "sha256": "fcab91525507c2820d839ad7334c794e94ca0c4575e183463649677f7e8f1e8f"
+    },
+    "Gap": {
+      "imports": [],
+      "sha256": "3d4a8ba9c3fa8ff7bf74f116d14569f1efa9340679b2c3dc97f3950439a3a68f"
+    },
+    "GridChecks": {
+      "imports": [
+        "GridData",
+        "FiniteOnset"
+      ],
+      "sha256": "3c234ce15ca5e96d403e9b6661e05f9e17273b17b2306d20e5b3f8e00224e3fd"
+    },
+    "GridData": {
+      "imports": [
+        "CutoffModel",
+        "Window"
+      ],
+      "sha256": "426d52d81199b7a3063cbc09b335b533909a019640a6755393ce18f3a1ac6650"
+    },
+    "GridNumbers": {
+      "imports": [
+        "GridChecks"
+      ],
+      "sha256": "1b8f932ac7382dd3d4b6a432c305986d65f8c27aa0734977e47460cc7333b8ce"
+    },
+    "LocalBranch": {
+      "imports": [
+        "LocalEstimate",
+        "OnsetBranch",
+        "FiniteOnset"
+      ],
+      "sha256": "a310799da5ffffeae947dcb2bd71bdd57e718e11ca2a5c8d027406bf50d1ab8a"
+    },
+    "LocalEstimate": {
+      "imports": [
+        "LocalLimit",
+        "BranchRemainder",
+        "OnsetLocal"
+      ],
+      "sha256": "f40a0981296ecb4980af13dced2fb9af6416622243f3428631ab23c814c68165"
+    },
+    "LocalLimit": {
+      "imports": [
+        "LocalState",
+        "OnsetChord"
+      ],
+      "sha256": "da89fd9404674aaccd6e35b95203b56e3349609e43478376458a095578d4fdc5"
+    },
+    "LocalState": {
+      "imports": [
+        "Below",
+        "PivotBranch"
+      ],
+      "sha256": "c653389e3d3510759a7c776c905c733e1fd6cd21bb8aca05492f7986a525aca0"
+    },
+    "Onset": {
+      "imports": [
+        "OnsetMatrix"
+      ],
+      "sha256": "8deafd5c6e4f63a530167838a4ef1d4d0093d1dec730be54b4ca365ab3db29a9"
+    },
+    "OnsetBounds": {
+      "imports": [
+        "OnsetSolver",
+        "OnsetMatrix"
+      ],
+      "sha256": "d2cfedd77d55bab5861000abb0069339a42536e89f94ec31ecd389de93312d0b"
+    },
+    "OnsetBranch": {
+      "imports": [
+        "OnsetBounds",
+        "PivotBranch"
+      ],
+      "sha256": "53f2cbe7a57d185eb3a616fc3b4ab3c90b9d993859d0ddcbc7f45d91f40b3824"
+    },
+    "OnsetBranchData": {
+      "imports": [
+        "OnsetIntervals",
+        "OnsetData"
+      ],
+      "sha256": "0dc0343f4a5064de80bab305021b47bbe229a2a51216b9daaedf4120f628e126"
+    },
+    "OnsetChord": {
+      "imports": [
+        "Einstein",
+        "Gap"
+      ],
+      "sha256": "5bfe5e21cb082e6af072c71755369b9441ded0d15526562a300a587e273a7443"
+    },
+    "OnsetData": {
+      "imports": [
+        "OnsetInterp"
+      ],
+      "sha256": "cbdcae1678edceec5b82a3d17bea171213d80aa161f2887e8b953e37b0aae266"
+    },
+    "OnsetElim": {
+      "imports": [],
+      "sha256": "dac8b95ad6ae44a03c3cbc1cba82447b88571644991dd8c83bf674c6ca89af57"
+    },
+    "OnsetInterp": {
+      "imports": [
+        "OnsetElim"
+      ],
+      "sha256": "3055e1593ad00be220850d610cbabf8c692a7b64c7d9d90f9998af4594fc041a"
+    },
+    "OnsetIntervals": {
+      "imports": [
+        "OnsetInterp"
+      ],
+      "sha256": "d5b32ba0dc0dc91b71dc40ec0428169689c35a982d1e0b2222fd8c971a8e5bb1"
+    },
+    "OnsetLocal": {
+      "imports": [
+        "OnsetBranch",
+        "OnsetChord"
+      ],
+      "sha256": "6670a5d449bc36b5a6ef387841ecd3bee585d82ff2a331ca3add7c27a51ea9c1"
+    },
+    "OnsetMatrix": {
+      "imports": [
+        "Einstein",
+        "OnsetData",
+        "OnsetSigns"
+      ],
+      "sha256": "e4bee8faa25dfa8e81bdbbf146498bd8ae139136723c89020e69ec1356cfbd90"
+    },
+    "OnsetSigns": {
+      "imports": [],
+      "sha256": "fd746ac08915311ee612707d8b384791b3c91fce84e6fb0ee32eda8a1f2664c0"
+    },
+    "OnsetSolver": {
+      "imports": [
+        "OnsetBranchData"
+      ],
+      "sha256": "7e4d4f52738ca81eaa33d57ef0cd421b6ec03aecc31cb37d46bba4fc68d730f2"
+    },
+    "OnsetTransform": {
+      "imports": [
+        "OnsetMatrix",
+        "OnsetTransformData"
+      ],
+      "sha256": "9ef07adf6f8cb3008843fd6da11ee06dc62cc75ebc2437b16c5fcbe4f2d9811b"
+    },
+    "OnsetTransformData": {
+      "imports": [
+        "OnsetData"
+      ],
+      "sha256": "059f1bfc65549acadc48657fe9d2aec93e40d187fb1e3498d4a39fded0a5d86d"
+    },
+    "PanelCorollary": {
+      "imports": [
+        "AppliedBall",
+        "AppliedSigned",
+        "PanelMeaning",
+        "PanelData"
+      ],
+      "sha256": "e7f1e057818e22761068bc08d280646347e094feda043856ac56ddf4e2b645b6"
+    },
+    "PanelData": {
+      "imports": [
+        "PanelSetA",
+        "PanelSetB",
+        "PanelSetC",
+        "PanelSetD",
+        "PanelSetE",
+        "PanelSetF",
+        "PanelSetG"
+      ],
+      "sha256": "beaf51da90ce8a6d77e3ebfd3e3a6bb19203705f27527c0904d608b092a2b432"
+    },
+    "PanelMeaning": {
+      "imports": [
+        "PanelNumbers",
+        "Gap"
+      ],
+      "sha256": "13c5f9a452f2f06880cfa7a3868e2571b7e29e0bf819b49d472bab63eafbb88f"
+    },
+    "PanelNumbers": {
+      "imports": [],
+      "sha256": "440f9496e7098a692e4e378bc1b4c2231fdb70eb8418e4181fd4647a626b8f28"
+    },
+    "PanelPerturb": {
+      "imports": [
+        "PanelCorollary"
+      ],
+      "sha256": "958b57329ce381cc3455e39936873e911afd3771d03b41958e52575054304229"
+    },
+    "PanelSetA": {
+      "imports": [
+        "PanelNumbers"
+      ],
+      "sha256": "ebb33d2ea58a124599eab123c8e17982dfb497b5aa77babe53161dc6c4d7d908"
+    },
+    "PanelSetB": {
+      "imports": [
+        "PanelNumbers"
+      ],
+      "sha256": "1b88c8888ffa651b55ffca6e36d04ca05d66468ee54f6f29ec7b0fa0e932a161"
+    },
+    "PanelSetC": {
+      "imports": [
+        "PanelNumbers"
+      ],
+      "sha256": "de29c68a90af41999df4575254c44a516013f768b23ba729eaa1bbac5ebdfc58"
+    },
+    "PanelSetD": {
+      "imports": [
+        "PanelNumbers"
+      ],
+      "sha256": "6598aba0b3643503baf5c554136029b5d4e5b3f2d7ffe476254313f58bac2c47"
+    },
+    "PanelSetE": {
+      "imports": [
+        "PanelNumbers"
+      ],
+      "sha256": "a011fcb6fda7f6b824a053fdfca682ab8765a69dafaf13cf245e5057b801283e"
+    },
+    "PanelSetF": {
+      "imports": [
+        "PanelNumbers"
+      ],
+      "sha256": "f309c77b4c2904560bd97074358879474ef5080f4c9141cd4afa34581ca6fe9f"
+    },
+    "PanelSetG": {
+      "imports": [
+        "PanelNumbers"
+      ],
+      "sha256": "b33c32166f8674e1df44760f690e54c6ceb6eacbe0e540eec782b7e735b52fb8"
+    },
+    "PaperFour": {
+      "imports": [
+        "Degree",
+        "TableOne",
+        "PanelPerturb",
+        "AppliedPanel",
+        "Article",
+        "SeparationTheorem",
+        "OnsetTransform",
+        "TwoCoordinate"
+      ],
+      "sha256": "cf1787b1a0ebca64ab133dd2e7369085800b8ebc9ce94970461a7c2240bf55ba"
+    },
+    "Pivot": {
+      "imports": [
+        "Gap"
+      ],
+      "sha256": "f47d761ebce2907e6e48b6cd184213a66737ea1db58d138719ef6a7d74a03b16"
+    },
+    "PivotBox": {
+      "imports": [
+        "Pivot"
+      ],
+      "sha256": "e8d940f498217858b65ebc9e087ee88cd7917d4327baacc89b9d329bfb17c677"
+    },
+    "PivotBranch": {
+      "imports": [
+        "Pivot"
+      ],
+      "sha256": "3300a929a09e075fa5468b478857832e18b7d1c7df8bcfbbde71b3cafef43d52"
+    },
+    "PivotSpin": {
+      "imports": [
+        "PivotSpinBase"
+      ],
+      "sha256": "bdbfd90a11705be9788459215559ea2026e1491ddc012b73cd58e98fb2b6791e"
+    },
+    "PivotSpinBase": {
+      "imports": [
+        "Pivot"
+      ],
+      "sha256": "b1950c9bcb045d2c12796b414574eaa03ee6427f7da9aac646d2fca3251d8912"
+    },
+    "Separation": {
+      "imports": [
+        "Enclosure",
+        "Dominance"
+      ],
+      "sha256": "6d157a4b46e133a26b39aca1fc53e18829654306d966e27a08a48d58e83e1016"
+    },
+    "SeparationBridge": {
+      "imports": [
+        "Gap",
+        "SeparationData"
+      ],
+      "sha256": "0ffbdab9c128703d37e3bf6cd908421250c002fc40c55c732190531b6729669c"
+    },
+    "SeparationCert": {
+      "imports": [
+        "SeparationData"
+      ],
+      "sha256": "d24b481a16ec91ef07c78f4bc24668ba3dbc0ab5a77f00db9e1ec9cd22f27c73"
+    },
+    "SeparationData": {
+      "imports": [
+        "Einstein"
+      ],
+      "sha256": "771cd8c13a74ad5a9b5b42ac5d545dec361744092cd165c1850890a41397fe5e"
+    },
+    "SeparationEnclosure": {
+      "imports": [
+        "SeparationExample",
+        "SeparationForm",
+        "PivotBox"
+      ],
+      "sha256": "cb2c5f3572820c767280731043d7a5736685fb0d539834b0825496dbe13b0cd8"
+    },
+    "SeparationExample": {
+      "imports": [
+        "Separation",
+        "SeparationBridge",
+        "SeparationSupport"
+      ],
+      "sha256": "78a87ceb1e188d2c4f88ea94c489a73d0846e78985ad15b1e877eacbfccd017b"
+    },
+    "SeparationForm": {
+      "imports": [
+        "SeparationCert",
+        "SeparationBridge",
+        "SeparationSupport",
+        "Dominance"
+      ],
+      "sha256": "6a4605d805450cf647e128df7ee99990e285a1bb434b1c80ed7324b7819735d6"
+    },
+    "SeparationSupport": {
+      "imports": [
+        "Gap"
+      ],
+      "sha256": "7c685861caac590414a13f88b5284a2db52572318415ef41d33611e1cf9a6195"
+    },
+    "SeparationTables": {
+      "imports": [
+        "SeparationCert"
+      ],
+      "sha256": "e3332b786cc412fa0bce45082269d0eecc24aa18d9f18388ad115f99b90d0d5c"
+    },
+    "SeparationTheorem": {
+      "imports": [
+        "SeparationEnclosure",
+        "SeparationTables",
+        "Strict"
+      ],
+      "sha256": "be9d5de30b4e153b80ef4e39e7d8c5c80eb4f2f7ef89cfc4334c6a92ebbb4b9b"
+    },
+    "SpinData": {
+      "imports": [
+        "Window"
+      ],
+      "sha256": "89ff04a5770c0b372a45d69d527ef099bb817c56632ad0d281e5adbb1930bfb0"
+    },
+    "Strict": {
+      "imports": [
+        "Gap"
+      ],
+      "sha256": "fbf5dc673c81c9cca3c21d9e892426e101d084bfbc59bcfef7e86e6a10d66ecf"
+    },
+    "TableOne": {
+      "imports": [
+        "CutoffTable",
+        "GridNumbers"
+      ],
+      "sha256": "1edf3e05e10ca40a797bc1ff25b51e33528433582f80456ade8565d4b297ec05"
+    },
+    "TailRoot": {
+      "imports": [
+        "Cofactor"
+      ],
+      "sha256": "6fcf09eba1f4d2312b709ab99d835c7ff143802abac0fe8e3c1d9b89f74c8602"
+    },
+    "TwoCoordinate": {
+      "imports": [
+        "Strict",
+        "PivotBox"
+      ],
+      "sha256": "05a44b5ecd0d220fb9779e94de3b9629dd99fa30bf606407542a6bb7e55ab1b3"
+    },
+    "Window": {
+      "imports": [
+        "WindowData"
+      ],
+      "sha256": "bcbc4cddd86b515e9423280e74f0fe59fa2d929c2c6a9709acd50f238e1edbe0"
+    },
+    "WindowData": {
+      "imports": [
+        "SeparationBridge",
+        "Pivot"
+      ],
+      "sha256": "98dc4f1e832d2f92fbeeda7ef8c8b6f7e6f7d18ffa20d7316295c2915fb21224"
+    }
+  },
+  "toolchain": "Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)"
+}

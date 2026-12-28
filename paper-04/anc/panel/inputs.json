@@ -1,0 +1,386 @@
+{
+  "AlV3": {
+    "formula": "AlV3",
+    "source_db": "mpds",
+    "source_id": "S1833544",
+    "spacegroup": "225",
+    "scon_group": "1",
+    "structure": "a37e56ef-0fc3-4262-821f-4ec79a332b90",
+    "workflow": "98e97668-344a-47f7-9397-ba04d24a6e70",
+    "array": "eb724e9b-7b64-4860-8824-db4e72317976",
+    "calc": "c0b8d5cc-89af-4692-902d-f5ae6221a44b",
+    "muc": "0.13",
+    "degaussq": "0.512661367",
+    "sha256": "5d02b85fff116183c112c22c43fbb458fd167ada2f143ea8a3c3c9ba84e40eab",
+    "offset": "2744631483",
+    "compressed": "36686",
+    "bytes": "126976",
+    "crc32": "3094893982",
+    "method": "8",
+    "lambda_recomputed": 0.508673831173533,
+    "lambda_printed": 0.5086738,
+    "spacing_meV": 0.10279806012024047
+  },
+  "CRu3Ta": {
+    "formula": "CRu3Ta",
+    "source_db": "icsd",
+    "source_id": "77392",
+    "spacegroup": "221",
+    "scon_group": "1",
+    "structure": "3b26183e-493b-4a50-998f-2a6205c2ea5a",
+    "workflow": "071ed149-1545-4308-a996-4c214247da6b",
+    "array": "9a8e68ab-6e08-4926-a5a2-8bc555f4098e",
+    "calc": "266844a9-7867-4f6d-aeb5-08fcfb48d24d",
+    "muc": "0.13",
+    "degaussq": "1.010497568",
+    "sha256": "6f2ac74722bcfabffeae583e422eb54c35561dbe62312407097830aa1f12c7bb",
+    "offset": "6277259936",
+    "compressed": "35433",
+    "bytes": "126976",
+    "crc32": "3266802179",
+    "method": "8",
+    "lambda_recomputed": 1.7566482412713555,
+    "lambda_printed": 1.7566483,
+    "spacing_meV": 0.2020995136272545
+  },
+  "Ga": {
+    "formula": "Ga",
+    "source_db": "icsd",
+    "source_id": "43539",
+    "spacegroup": "63",
+    "scon_group": "1",
+    "structure": "03ff94f3-5caf-497a-a7e5-ff4071e7adaf",
+    "workflow": "0048c3c0-1135-4603-9b3d-28d37a8bce22",
+    "array": "ffe207f6-bde7-4552-b83c-04850f0529f1",
+    "calc": "233d4e4f-8960-44c8-a0a0-5b57e306c813",
+    "muc": "0.13",
+    "degaussq": "0.241486185",
+    "sha256": "a8b7416aff32f15cc89b16cc59dfbaf2aac32d3e20d63b97a6629057886dc282",
+    "offset": "4965109652",
+    "compressed": "42541",
+    "bytes": "126976",
+    "crc32": "3915437446",
+    "method": "8",
+    "lambda_recomputed": 1.3071101970630523,
+    "lambda_printed": 1.3071102,
+    "spacing_meV": 0.0482972370741483
+  },
+  "Nb": {
+    "formula": "Nb",
+    "source_db": "mpds",
+    "source_id": "S1300517",
+    "spacegroup": "229",
+    "scon_group": "1",
+    "structure": "20dcccf3-417b-4f8e-8cd2-e46ee8f1959b",
+    "workflow": "d38cdd2c-4af7-479e-8833-3334f8b6e3b0",
+    "array": "70d15ddc-fca2-479a-a4d0-32115917f148",
+    "calc": "86767bb4-c979-49a5-aa65-ab37d6e84220",
+    "muc": "0.13",
+    "degaussq": "0.286877678",
+    "sha256": "65d6705a1143ed5492d7e38d127aa7c2a3f302231980ddcf24d4ea409f5052cf",
+    "offset": "4199276133",
+    "compressed": "42052",
+    "bytes": "126976",
+    "crc32": "1129037762",
+    "method": "8",
+    "lambda_recomputed": 1.4904228617746702,
+    "lambda_printed": 1.490423,
+    "spacing_meV": 0.05737553567134269
+  },
+  "Nb3Sn": {
+    "formula": "Nb3Sn",
+    "source_db": "mpds",
+    "source_id": "S378780",
+    "spacegroup": "223",
+    "scon_group": "1",
+    "structure": "76478e03-bbc2-4359-89d5-dafe6ef949c8",
+    "workflow": "1833ce4e-3a5d-4a14-a6c3-d860376c3b99",
+    "array": "37c488cf-5dfb-4873-9437-c47b88f70792",
+    "calc": "822835c6-f397-4578-b9e9-2fe0d358b782",
+    "muc": "0.13",
+    "degaussq": "0.270955851",
+    "sha256": "389d4624bd4b2733294904c1cedef7d99ed62ecb45467bb924d4ae9cdbb59aa2",
+    "offset": "3802410831",
+    "compressed": "43896",
+    "bytes": "126976",
+    "crc32": "4261790108",
+    "method": "8",
+    "lambda_recomputed": 2.388188558695407,
+    "lambda_printed": 2.3881885,
+    "spacing_meV": 0.054217604809619235
+  },
+  "NbSe2": {
+    "formula": "NbSe2",
+    "source_db": "mpds",
+    "source_id": "S531232",
+    "spacegroup": "194",
+    "scon_group": "1",
+    "structure": "294094ec-25d4-4ce0-b9e5-04694051893b",
+    "workflow": "d30f91ff-ad21-472e-add1-7f06ee70b9e3",
+    "array": "aaf8c343-3a9b-4086-a52d-493a5f384dc8",
+    "calc": "d8b02f5b-5cac-4e06-a810-e15ad76d9bda",
+    "muc": "0.13",
+    "degaussq": "0.389087",
+    "sha256": "2daa002950b218e843f801ef16cc80c109c840f5e45cc838a8986a5346b1fe49",
+    "offset": "7818167196",
+    "compressed": "41786",
+    "bytes": "126976",
+    "crc32": "505378208",
+    "method": "8",
+    "lambda_recomputed": 2.3122180431712946,
+    "lambda_printed": 2.3122179,
+    "spacing_meV": 0.07781740000000001
+  },
+  "Pb": {
+    "formula": "Pb",
+    "source_db": "mpds",
+    "source_id": "S451186",
+    "spacegroup": "225",
+    "scon_group": "1",
+    "structure": "660a5ede-0d6d-4567-a255-d8a7bbd330a7",
+    "workflow": "119770f5-9f72-4694-8154-13fa97da0141",
+    "array": "4bcf707b-b6f2-4a0b-b149-1d923b922876",
+    "calc": "8e96284d-99ca-4d40-8972-8fc8e134a42b",
+    "muc": "0.13",
+    "degaussq": "0.102374553",
+    "sha256": "19b53183bcc4c617f3ef5ea19a4d52227f6ede036b769037a3ef59aa7d10458a",
+    "offset": "1796588702",
+    "compressed": "41659",
+    "bytes": "126976",
+    "crc32": "1581317798",
+    "method": "8",
+    "lambda_recomputed": 0.860113813755275,
+    "lambda_printed": 0.8601138,
+    "spacing_meV": 0.020508679959919836
+  },
+  "Ru": {
+    "formula": "Ru",
+    "source_db": "mpds",
+    "source_id": "S1817003",
+    "spacegroup": "225",
+    "scon_group": "1",
+    "structure": "ff4cb609-5efc-4b3e-b0d3-c726be26ca5f",
+    "workflow": "9e4aa827-7669-4304-b1ef-8bb43f4179fc",
+    "array": "992e3709-0a49-47d3-9989-dedc37eba356",
+    "calc": "3b5ea2aa-1b50-47a7-b8d1-31499d69e9e9",
+    "muc": "0.13",
+    "degaussq": "0.332490354",
+    "sha256": "17195afd037d40cdddf4fb190b2f6566c65af3a7c6871924754f90e9bbe147a2",
+    "offset": "4211226499",
+    "compressed": "37089",
+    "bytes": "126976",
+    "crc32": "4192065262",
+    "method": "8",
+    "lambda_recomputed": 0.660026676608414,
+    "lambda_printed": 0.6600267,
+    "spacing_meV": 0.06740296713426855
+  },
+  "RuSbZr": {
+    "formula": "RuSbZr",
+    "source_db": "mpds",
+    "source_id": "S1612210",
+    "spacegroup": "216",
+    "scon_group": "1",
+    "structure": "be5b934d-7665-4ab0-9dcf-88b37564d5cb",
+    "workflow": "55a3053c-2a03-4924-9d9f-052be907babd",
+    "array": "69e40ab3-3d73-448a-a5e1-bcbe51ee75f8",
+    "calc": "4c921579-3ef5-484a-ab35-28a022aa67f4",
+    "muc": "0.13",
+    "degaussq": "0.270769477",
+    "sha256": "be1f2f03f267d09efb66b9792016f0b60942fd236cda61015d0a1cd135e56cf2",
+    "offset": "1795992923",
+    "compressed": "41185",
+    "bytes": "126976",
+    "crc32": "1619405619",
+    "method": "8",
+    "lambda_recomputed": 0.9624863638221681,
+    "lambda_printed": 0.9624864,
+    "spacing_meV": 0.05426015310621242
+  },
+  "Sn": {
+    "formula": "Sn",
+    "source_db": "cod",
+    "source_id": "9012005",
+    "spacegroup": "139",
+    "scon_group": "1",
+    "structure": "b41af8c4-57ff-402f-99d5-bd3441e4d643",
+    "workflow": "4442ec7e-e67f-4b5d-a4ef-5550aeea1604",
+    "array": "002525e2-909e-45e2-a45a-bd8f3d01f6d9",
+    "calc": "712f644c-0651-494c-b4e0-66a143b42010",
+    "muc": "0.13",
+    "degaussq": "0.140151973",
+    "sha256": "a4f090dfd6be29783d288cd903c2d78a6feb323a79c072d01e92f2a45a8ee481",
+    "offset": "1806700393",
+    "compressed": "43609",
+    "bytes": "126976",
+    "crc32": "1097499977",
+    "method": "8",
+    "lambda_recomputed": 1.881042214505059,
+    "lambda_printed": 1.8810423,
+    "spacing_meV": 0.028077136873747494
+  },
+  "V": {
+    "formula": "V",
+    "source_db": "icsd",
+    "source_id": "60614",
+    "spacegroup": "139",
+    "scon_group": "1",
+    "structure": "9395edca-e6a5-421d-ba83-8039d6906716",
+    "workflow": "6a377a09-f209-4782-a73b-e83be74f69a2",
+    "array": "e63ea60a-324d-4077-a227-4fe2c9712b29",
+    "calc": "f85c76cd-7562-4e28-bd7f-831206be7e87",
+    "muc": "0.13",
+    "degaussq": "0.352902014",
+    "sha256": "28cb3ed576131e6eb28503c9655a519b63b1ccb041f36e27ccb372370a06d266",
+    "offset": "4528766767",
+    "compressed": "42005",
+    "bytes": "126976",
+    "crc32": "3205635315",
+    "method": "8",
+    "lambda_recomputed": 1.6256811772595987,
+    "lambda_printed": 1.6256813,
+    "spacing_meV": 0.07073532284569138
+  },
+  "CaC6-figure": {
+    "dos_per_eV_spin": [
+      0.412,
+      0.104,
+      0.249
+    ],
+    "lambda_table": [
+      [
+        0.301,
+        0.136,
+        0.257
+      ],
+      [
+        0.546,
+        0.239,
+        0.479
+      ],
+      [
+        0.427,
+        0.198,
+        0.367
+      ]
+    ],
+    "reciprocity_defect": 0.005930515413845509,
+    "transpose_defect": 1.0337418673010623,
+    "lambda_raw": [
+      [
+        0.298673878129898,
+        0.13523784170626763,
+        0.2564797485180709
+      ],
+      [
+        0.5352112115382353,
+        0.24075623265146753,
+        0.4804061321065876
+      ],
+      [
+        0.42708493194267216,
+        0.1983478147201789,
+        0.3677731119346441
+      ]
+    ],
+    "shape_factors": [
+      [
+        1.007788166426427,
+        1.0056356880893424,
+        1.0020284310357253
+      ],
+      [
+        1.020158001606052,
+        0.9927053491736184,
+        0.9970730346417067
+      ],
+      [
+        0.9998011357078653,
+        0.9982464403720829,
+        0.9978978562881412
+      ]
+    ],
+    "fig1_sha256": "ea022ebed8d904a4d18349632f214ff743a2d1da9e9309bbbef1ada0e2328509"
+  },
+  "CaC6-E10": {
+    "dos_per_eV_spin": [
+      0.412,
+      0.104,
+      0.249
+    ],
+    "lambda_table": [
+      [
+        0.301,
+        0.136,
+        0.257
+      ],
+      [
+        0.546,
+        0.239,
+        0.479
+      ],
+      [
+        0.427,
+        0.198,
+        0.367
+      ]
+    ],
+    "reciprocity_defect": 0.005930515413845509,
+    "transpose_defect": 1.0337418673010623,
+    "energy_meV": 10
+  },
+  "CaC6-E50": {
+    "dos_per_eV_spin": [
+      0.412,
+      0.104,
+      0.249
+    ],
+    "lambda_table": [
+      [
+        0.301,
+        0.136,
+        0.257
+      ],
+      [
+        0.546,
+        0.239,
+        0.479
+      ],
+      [
+        0.427,
+        0.198,
+        0.367
+      ]
+    ],
+    "reciprocity_defect": 0.005930515413845509,
+    "transpose_defect": 1.0337418673010623,
+    "energy_meV": 50
+  },
+  "CaC6-E170": {
+    "dos_per_eV_spin": [
+      0.412,
+      0.104,
+      0.249
+    ],
+    "lambda_table": [
+      [
+        0.301,
+        0.136,
+        0.257
+      ],
+      [
+        0.546,
+        0.239,
+        0.479
+      ],
+      [
+        0.427,
+        0.198,
+        0.367
+      ]
+    ],
+    "reciprocity_defect": 0.005930515413845509,
+    "transpose_defect": 1.0337418673010623,
+    "energy_meV": 170
+  }
+}

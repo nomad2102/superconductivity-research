@@ -1,0 +1,9 @@
+{
+  "completed": "2026-12-22T22:08:27.242842+00:00",
+  "hashes": {
+    "forecasts.json": "f6668ffba3689bffa8d3f254f2c71460d5e1d518c82b72e3e185d6fcfeb83e98",
+    "solve.py": "99c93c392e2f185608b66e98ee2ae7e98e20f4375c8132cd941d3662d7d3fb16",
+    "results.csv": "76e6ed77e444ff7dcafd159d2b18e98fcbee456dd10c0c377a73357f2aa69b04",
+    "solutions.npz": "4152ae80891ea996427d5022a3b805a1b010421d05afae5dd4f0af9279a7ebe7"
+  }
+}

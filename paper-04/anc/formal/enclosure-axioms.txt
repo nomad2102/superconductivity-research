@@ -1,0 +1,9 @@
+Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)
+Gap.lean SHA256 3d4a8ba9c3fa8ff7bf74f116d14569f1efa9340679b2c3dc97f3950439a3a68f
+Enclosure.lean SHA256 0800ee85905c22e7724d9a10c8ddbd777a08bb61321a7b9f2d2259e5616092c0
+'Gap.Bounds.tighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Bounds.ordinary_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Bounds.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Bounds.refined_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Bounds.after_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Bounds.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]

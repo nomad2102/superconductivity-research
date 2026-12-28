@@ -5,13 +5,14 @@
 
 Ivan Chukhryaev holds a master's degree in applied physics from Columbia University and a bachelor's degree in physics and mathematics from Vanderbilt University.
 
-Three preprints examine what can be inferred from incomplete spectra, finite electronic grids and finite samples. None of the studies identifies a room-temperature, ambient-pressure superconductor.
+Four preprints examine what we can infer about superconductivity from incomplete spectra, finite grids, sampled correlations and nonlinear gap equations. None of the studies identifies a room-temperature, ambient-pressure superconductor.
 
 | Paper | Manuscript | Source | Reproduction instructions |
 | --- | --- | --- | --- |
 | 1 · A finite certificate for the spectral-area bound in linearized Eliashberg theory | [PDF](paper-01/paper.pdf) | [LaTeX](paper-01/main.tex) | [Lean and Python](paper-01/anc/README.txt) |
 | 2 · Predicting the smearing sensitivity of the MgB₂ E₂g mode from three electronic spectra | [PDF](paper-02/paper.pdf) | [LaTeX](paper-02/main.tex) | [Crystal calculations](paper-02/anc/README.txt) |
 | 3 · Exponential sampling costs for midpoint pair correlations in the attractive Hubbard model | [PDF](paper-03/paper.pdf) | [LaTeX](paper-03/main.tex) | [Transfer matrices and sampling](paper-03/anc/README.txt) |
+| 4 · Certifying the onset of nonzero solutions in finite Eliashberg equations with a one-sided cutoff | [PDF](paper-04/paper.pdf) | [LaTeX](paper-04/main.tex) | [Lean proofs and numerical checks](paper-04/anc/README.md) |
 
 ## What the results mean
 
@@ -21,11 +22,13 @@ Three preprints examine what can be inferred from incomplete spectra, finite ele
 
 **Paper 3** proves that a specified direct estimator of a pair correlation can require exponentially many draws as a finite system cools. It also tests a joint sampler on small systems. The separate comparison of archived time means and responses does not identify how those data were processed.
 
+**Paper 4** shows when a finite set of gap equations has a nonzero solution. In one eight-frequency model, the threshold lies between 1.1562336601 and 1.1562336602. At coupling 1.20, increasing the grid from eight to sixteen frequencies changes the result from a nonzero solution to zero alone. The [paper overview](paper-04/README.md) explains what these finite calculations can establish.
+
 ## Reproducing the results
 
 Each paper directory contains the reading copy, the top-level LaTeX source and an `anc` directory of supporting files. Each manuscript includes a plain-language explanation, references, limitations and an account of AI assistance. External datasets and software are documented in the associated instructions.
 
-From the repository root, run the following checks with Python 3.12. Paper 3 uses NumPy and was tested with version 2.3.5. The first four commands check the rational certificates and screening data. The additional formal proof uses Lean and Mathlib 4.12.0.
+From the repository root, run the following checks with Python 3.12. Papers 3 and 4 use NumPy. Paper 3 was tested with NumPy 2.3.5. The first four commands check the rational certificates and screening data for Paper 1. The formal proofs for Papers 1 and 4 use Lean and Mathlib 4.12.0.
 
 ~~~text
 python -B paper-01/anc/verify.py
@@ -34,9 +37,12 @@ python -B paper-01/anc/match.py
 python -B paper-01/anc/recount.py
 python -B paper-02/anc/analysis.py
 python -B paper-03/anc/verify.py
+python -B paper-04/anc/replay.py
 ~~~
 
-The last command runs the model checks. To include the comparison with the bilayer plotting data, pass the unmodified external ZIP path as described in the [Paper 3 instructions](paper-03/anc/README.txt).
+The Paper 3 command runs the model checks. To include the comparison with the bilayer plotting data, pass the unmodified external ZIP path as described in the [Paper 3 instructions](paper-03/anc/README.txt).
+
+The Paper 4 replay checks all seven onset brackets and 210 material-derived systems. The [Lean guide](paper-04/anc/formal/README.md) gives separate commands to rebuild the proofs and recompute the integer matrix products. Lean proves the solution classifications for the seven truncations. For the 210 systems, the proofs check the certificate inequalities and state the matrix and error bounds needed to infer the outcomes.
 
 To typeset a manuscript, change to its directory and run `tectonic main.tex`. The result is main.pdf. The supplied reading copy is paper.pdf. A first build may need network access for TeX resources.
 
