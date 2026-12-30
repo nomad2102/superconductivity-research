@@ -1,0 +1,1410 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{153C56}
+\definecolor{sea}{HTML}{006962}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,unicode]{hyperref}
+\hypersetup{pdfauthor={Ivan Chukhryaev},pdftitle={Bounding multiband Eliashberg pairing with incomplete interband spectra}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parskip}{.18em}
+\setlength{\parindent}{1.15em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\kb}{k_{\mathrm B}}
+\newcommand{\Mg}{MgB$_2$}
+\newcommand{\Ca}{CaC$_6$}
+\newcommand{\topval}{\lambda_{\max}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\makeatletter
+\let\tableinput\@@input
+\makeatother
+\title{\bfseries Bounding multiband Eliashberg pairing with incomplete interband spectra}
+\author{Ivan Chukhryaev\\[2pt]{\normalsize\itshape Independent Researcher}\\[1pt]{\small\href{https://orcid.org/0000-0002-9645-591X}{ORCID iD\enspace 0000-0002-9645-591X}}}
+\date{\small Revised research draft}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Suppose each band has a known electron--phonon spectrum summed over
+destination bands, but only the integrated coupling between each pair
+is known. We bound the largest linearized Eliashberg pairing eigenvalue
+over all reciprocal assignments at a fixed temperature. In the clean
+even-frequency model with zero Coulomb repulsion, each interband
+channel subtracts a positive quadratic form in a band difference.
+Minimizing its scalar Fourier weight separately at each imaginary time
+gives one comparison matrix for every assignment.
+We characterize equality for two bands on a finite energy grid and
+control the omitted Matsubara frequencies by a second-moment estimate.
+For a compressed \Mg{} example at 300~K, the bound exceeds the maximum
+over 76 vertices by 0.0295\%. A separate sufficient test identifies
+a unique maximizer at 128 frequencies for 31 selected two-band
+cases at three tolerances after reduction to fixed rows and totals.
+It assigns interband mass to the lowest available energies first.
+At 300~K, the gain from reallocation is less than
+0.667\% on each of nine reconstructed panels. Across 270 panel--temperature pairs, an integer
+enclosure calculation excludes 196 cases, versus 164 with either
+baseline. The other 74 admit an assignment above one. For one
+substituted boride, changing only the assignment takes the
+all-frequency score from below 0.995 to above 1.011. These statements concern
+fixed decimal reconstructions. Lean checks parts of the comparison
+argument.
+\end{abstract}
+
+\section*{In plain language}
+Different groups of electrons in a crystal can interact through the
+same atomic vibrations. A calculation may tell us how strongly each
+group interacts at each vibration energy, yet give only a total for
+interactions between groups. How much room does that leave for stronger
+pairing?
+
+We let the missing interactions take the most favorable values we can
+allow mathematically. Even this upper estimate stays well below the
+onset of pairing in our room-temperature examples. For undoped magnesium
+diboride, the two plots in the aluminum and carbon substitution study
+give different pairing scores. That difference exceeds the estimated
+gain from reassigning the interactions in either plot. More precise
+source data would help here. Across nine reconstructed examples at
+300~K, even the best rearrangement improves the score by less
+than seven parts in a thousand.
+
+At lower temperatures the missing information can change an
+answer. For one aluminum substitution at 45~K, two assignments
+with identical totals give scores on opposite sides of the
+pairing threshold, even after including every frequency. This shows
+why a table of totals can be insufficient. These calculations
+do not test whether a crystal carries current without resistance.
+
+\section{The information constraint}\label{sec:question}
+
+We ask a fixed-temperature question. Suppose the normal-state mass
+correction of each band is known through its full row spectrum.
+Retain those rows and the total coupling in each interband channel.
+How large can the top pairing value be if the energy dependence of
+those channels is withheld? This formulation isolates spectral
+redistribution from changes in normal renormalization. For example,
+deleting an interband interaction without returning it to the
+corresponding diagonal channels changes both effects.
+
+The question is motivated by the sensitivity of two-band calculations
+to individual spectral functions \cite{mitrovic} and the tendency of
+soft interband modes to suppress differences between gaps in strong
+coupling \cite{dolgov}. The variational formulation of linear stability
+is well developed for isotropic spectra \cite{kay,rens}. A variational
+comparison involving a band matrix of second moments already appears
+in Moussa and Cohen \cite{moussa}. In the multiband setting we use
+the positive folded kernel and the row comparison in the proof of
+Siraj's Theorem~6 \cite{siraj}. Theorem~11 and Corollary~1 of that
+work motivate a second comparison based on norms of pair operators.
+The argument here retains a lower bound on the band-difference cost
+discarded in the row comparison.
+
+Recent work also asks how high the transition temperature can be
+at fixed band weights and fixed pair second moments
+\cite[Theorems~7--9]{gsi}. Under our constraints, shifting interband
+weight between two energies can change the pair second moments while
+preserving their row sums. Conversely, specifying pair moments leaves
+the detailed row spectra undetermined. Neither the feasible sets nor
+the optimized observables coincide. We use the stated results of the
+public report for context only.
+
+The finite problem can be phrased as requiring a matrix inequality
+for every member of an affine family. It is related to robust matrix
+inequalities \cite{bental}. A parameter here affects several entries
+at once through reciprocity, mass conservation and repeated frequency
+lags. Independent choices of matrix rows, as in product families of
+nonnegative matrices \cite{protasov}, would relax these relations.
+Our contribution is a specific comparison for this coupled family,
+together with a test of its loss against full vertex enumeration in
+small examples. We also give a separate sufficient test for a unique
+two-band optimizer and reduce a model of row uncertainty to another
+fixed-row problem. We make no claim of a universal transition-temperature
+bound.
+
+\section{Model and finite comparison}\label{sec:model}
+
+Take $b\ge2$ bands with positive densities of states (DOS) $d_i$ in
+one common normalization. Let $T>0$ and let the distinct phonon
+energies be $E_\ell>0$, $1\le\ell\le L$. The dimensionless weights
+$a_{\ell ij}$ include quadrature for
+$2\alpha^2F_{ij}(E)\dd E/E$ from band $i$ into band $j$.
+Detailed balance and nonnegativity give symmetric weights
+\begin{equation}
+ f_{\ell ij}=d_i a_{\ell ij}=d_j a_{\ell ji}\ge0 .
+ \label{eq:flow}
+\end{equation}
+The data are the energy-resolved row sums and integrated off-diagonal
+weights
+\begin{equation}
+ r_{\ell i}=\sum_j f_{\ell ij},\qquad X_{ij}=\sum_\ell f_{\ell ij}
+ \quad(i<j).
+ \label{eq:rows}
+\end{equation}
+Assume at least one completion exists. The unknowns are symmetric
+off-diagonal weights $x_{\ell ij}=x_{\ell ji}\ge0$ with sums $X_{ij}$
+and $\sum_{j\ne i}x_{\ell ij}\le r_{\ell i}$. The diagonal entries
+are the residuals. Denote this compact polytope by $\mathcal A$.
+A common rescaling of the $d_i$, $r_{\ell i}$ and $X_{ij}$ leaves the
+$a_{\ell ij}$ unchanged.
+
+\subsection{Folding and symmetrization}
+Use the clean linearized equations, even in fermionic frequency, with
+zero Coulomb pseudopotential. For $n,m\ge0$ put $p_n=2n+1$,
+$\omega_n=\pi\kb T p_n$ and
+\[
+ c_\ell(k)=\frac{E_\ell^2}{E_\ell^2+(2\pi\kb T k)^2},\quad
+ C_{ij}(k)=\sum_\ell a_{\ell ij} c_\ell(k),\quad
+ R_i(k)=\sum_j C_{ij}(k).
+\]
+The positive-frequency gap equation in the conventions of
+\cite{golubov,nicol}, specialized to zero repulsion, is
+\begin{align}
+ (1+H_{in})\Delta_{in}
+ &=\sum_{jm}\frac{C_{ij}(|n-m|)+C_{ij}(n+m+1)}{p_m}\Delta_{jm},
+ \label{eq:gap}\\
+ H_{in}
+ &=\frac{R_i(0)+2\sum_{k=1}^n R_i(k)}{p_n}.\nonumber
+\end{align}
+Indeed the normal sum over $m\ge0$ contains the difference of the
+two folded transfers. Cancelling their common tails leaves the
+numerator of $H_{in}$. Even for a finite pairing section we retain
+this \emph{full} normal sum.
+
+Use coordinates $y_{in}=\sqrt{d_i/p_n}\,\Delta_{in}$ and move the
+normal correction to the right. For the first $N\ge1$ positive
+frequencies define
+\begin{align}
+ (L_\ell)_{nm}&=\frac{c_\ell(|n-m|)+c_\ell(n+m+1)}{\sqrt{p_np_m}},
+ & (M_\ell)_{nn}&=\frac{1+2\sum_{k=1}^n c_\ell(k)}{p_n},
+ \label{eq:LM}
+\end{align}
+where $M_\ell$ is diagonal. Set $F_\ell=L_\ell-M_\ell$ and
+\[
+ A_i=\sum_\ell \frac{r_{\ell i}}{d_i}F_\ell,\qquad
+ K_0=\diag_i A_i,\qquad
+ v_{ij}=\frac{\mathbf e_i}{\sqrt{d_i}}-\frac{\mathbf e_j}{\sqrt{d_j}} .
+\]
+The resulting symmetric operator is
+\begin{equation}
+ K_N(x)=K_0-\sum_{i<j} v_{ij}v_{ij}\T\otimes P_{ij}(x),
+ \qquad P_{ij}(x)=\sum_\ell x_{\ell ij} L_\ell .
+ \label{eq:penalty}
+\end{equation}
+The subtraction removes the reassigned pairing from both diagonal
+blocks and inserts $x_{\ell ij}L_\ell/\sqrt{d_i d_j}$ in each cross
+block. All mass terms stay in $K_0$. In particular, the interband
+zero-transfer contribution is retained.
+
+Write $\kappa_N(x)=\topval K_N(x)$ for the largest \emph{algebraic}
+eigenvalue and $V_N=\max_{x\in\mathcal A}\kappa_N(x)$. The sign of
+$I-K_N$ tests linear stability, with threshold $\kappa_N=1$.
+Values quoted here depend on the subtraction convention in
+\eqref{eq:gap}. Solving instead with a division by $1+H_{in}$ gives
+the same threshold but generally different eigenvalues away from it.
+Indeed, writing $Z=\operatorname{diag}(1+H_{in})$ and $P$ for the
+symmetric pairing part, the congruence
+$I-K_N=Z^{1/2}(I-Z^{-1/2}PZ^{-1/2})Z^{1/2}$ preserves the sign test.
+
+\subsection{An envelope in imaginary time}
+
+Put $z_\ell=E_\ell/(2\kb T)$ and for $0\le s\le1$ define
+\[
+ g_\ell(s)=\frac{z_\ell\cosh(z_\ell s)}{\sinh z_\ell},\qquad
+ \phi_n(s)=\sqrt{\frac{2}{p_n}}\cos\bigl(\pi(n+\tfrac12)(1-s)\bigr).
+\]
+For integer $k$, direct integration gives
+$\int_0^1g_\ell(s)\cos(\pi k(1-s))\dd s=c_\ell(k)$.
+The cosine product formula and orthogonality then yield
+\begin{equation}
+ L_\ell=\int_0^1 g_\ell(s)\phi(s)\phi(s)\T\dd s,\qquad
+ J=\int_0^1\phi(s)\phi(s)\T\dd s=\diag_n(1/p_n).
+ \label{eq:gram}
+\end{equation}
+For each unordered pair introduce the capacities and scalar minimum
+\begin{equation}
+ m_{\ell ij}=\min(r_{\ell i},r_{\ell j}),\qquad
+ h_{ij}(s)=\min_{\substack{0\le t_\ell\le m_{\ell ij}\\
+                            \sum_\ell t_\ell=X_{ij}}}
+                       \sum_\ell t_\ell g_\ell(s).
+ \label{eq:min}
+\end{equation}
+Each pair constraint is necessary. For two bands it describes all
+completions. For three or more bands it permits different pairs to
+spend the same row weight. The minimizer can also change with $s$.
+Both relaxations lower the cost.
+
+\begin{theorem}[Comparison at fixed rows]\label{thm:main}
+Let $P_{ij}^*=\int_0^1 h_{ij}(s)\phi(s)\phi(s)\T\dd s$.
+For any completion in $\mathcal A$,
+\begin{equation}
+ P_{ij}(x)\succeq P_{ij}^*\succeq h_{ij}(0)J\succeq0 .
+ \label{eq:order}
+\end{equation}
+Let $U_N$ and $S_N$ denote the largest eigenvalues of
+\eqref{eq:penalty} after replacing all $P_{ij}(x)$ respectively
+by $P_{ij}^*$ and $h_{ij}(0)J$. Then
+\begin{equation}
+ V_N\le U_N\le S_N\le D_N,\qquad D_N=\topval K_0 .
+ \label{eq:chain}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Each minimum exists by compactness, and it is continuous since the
+change of every admissible cost between $s$ and $s'$ is at most
+$X_{ij}\max_\ell|g_\ell(s)-g_\ell(s')|$. To compute it, fill in
+order of increasing $g_\ell(s)$ until reaching $X_{ij}$. For any
+feasible alternative $t$ and this choice $t^*$, subtract the last
+filled price $\tau$ from every price. Then
+$\sum_\ell(t_\ell-t_\ell^*)(g_\ell-\tau)\ge0$ term by term.
+The subtracted constant cancels by equality of masses. Zero total
+is immediate. Since each price is nondecreasing, $h_{ij}(s)\ge
+h_{ij}(0)\ge0$. Apply \eqref{eq:gram} to the pointwise inequalities
+and integrate against the square $|u\T\phi(s)|^2$ for each $u$.
+This proves \eqref{eq:order}. Taking the sum with positive
+semidefinite band factors, subtracting it from $K_0$ and maximizing
+Rayleigh quotients gives \eqref{eq:chain}.
+\end{proof}
+
+\subsection{When is there a strict loss?}
+
+For a forced two-band assignment, the minimum in \eqref{eq:min}
+uses that assignment at every $s$, hence $V_N=U_N$. The following
+gives the other equality case on a finite grid.
+
+\begin{corollary}\label{cor:strict}
+Let $b=2$ and suppose at least two distinct energies have
+$m_{\ell12}>0$ and $0<X_{12}<\sum_\ell m_{\ell12}$.
+Then $V_N=U_N$ if and only if $A_1$ and $A_2$ have a common
+top eigenvector with the same top eigenvalue. In that case
+$V_N=U_N=S_N=D_N$.
+\end{corollary}
+\begin{proof}
+At $s=0$ the prices $z/\sinh z$ decrease strictly with $z$.
+At $s=1$ the prices $z\coth z$ increase strictly. These signs
+follow from $\tanh z<z<\sinh z\cosh z$ for $z>0$.
+The two filling orders are reversed. A common minimizer would
+have a positive entry and spare capacity at a different entry,
+so one of the two orders permits an improving transfer. Such a
+pair of entries exists by the interior total and the two positive
+capacities. Thus for any fixed allocation its price exceeds the
+envelope on a nonempty open interval. For $u\ne0$ the finite
+trigonometric sum $u\T\phi$ cannot vanish on that interval, by
+analyticity and orthogonality. Hence $P_{12}(x)-P_{12}^*$ is
+positive definite.
+
+Take a maximizing completion and a top unit vector $y$ with
+nonnegative entries, possible since all off-diagonal entries of
+$K_N(x)$ are nonnegative. Equality forces zero penalty slack on
+$y$, so $y_1/\sqrt{d_1}=y_2/\sqrt{d_2}=u\ne0$.
+The entire penalty now vanishes on $y$. Thus $A_i u=V_N u$
+for both $i$. Both row masses are positive, so for $N>1$ each
+$A_i$ has strictly positive off-diagonal entries. After a scalar
+shift the Perron theorem identifies any nonzero nonnegative
+eigenvector with its top mode. The scalar case is immediate.
+Conversely a common top vector $u$ at the same eigenvalue gives
+$y_i=\sqrt{d_i}u$ attaining $D_N$ for every completion.
+\end{proof}
+
+In particular the relaxation is generally strict even when every
+pair constraint is imposed exactly and there is no numerical
+integration error. The argument uses the finite-section property of
+the trigonometric sums.
+
+\section{Computing and approximating the comparison}\label{sec:method}
+
+\subsection{Two ways to integrate the minimum}
+
+For few lines one can locate all changes of order. For $z_j>z_i$
+the ratio $g_j(s)/g_i(s)$ increases strictly for $s>0$ because
+$z\tanh(zs)$ increases with $z$. Its endpoints straddle one by the
+inequalities in the proof of Corollary~\ref{cor:strict}. Each pair
+therefore exchanges order just once. Between crossings the same
+allocation minimizes the cost. With $t=\pi k$ the primitive needed
+for each lag is
+\[
+ \int_0^s g_\ell(u)\cos(\pi k(1-u))\dd u
+ =\frac{(-1)^k z_\ell}{\sinh z_\ell}
+ \frac{z_\ell\sinh(z_\ell s)\cos(ts)+t\cosh(z_\ell s)\sin(ts)}
+ {z_\ell^2+t^2}.
+\]
+The pilot bisects each crossing for 55 steps, sorts the resulting
+intervals and uses this formula up to lag $2N-1$.
+
+For larger $L$ use $m$ equal time intervals. On interval $q$ replace
+$h_{ij}$ by its left value $h_{ij}(q/m)$. The price is nondecreasing,
+so this gives a lower penalty and an upper score $U_{N,m}\ge U_N$.
+The integral of $\cos(\pi k(1-s))$ on interval $q$ equals
+\[
+ \frac1m\cos\!\left(\pi k\left[1-\frac{q+1/2}{m}\right]\right)
+ \operatorname{sinc}\!\left(\frac{k}{2m}\right),\qquad
+ \operatorname{sinc}(x)=\frac{\sin(\pi x)}{\pi x},
+ \quad \operatorname{sinc}(0)=1.
+\]
+Integrating the cosine products exactly for the step approximation
+avoids any sign assumption on their entries. Integer subdivision
+can only decrease $U_{N,m}$ in exact arithmetic. In fact, writing
+$G_{ij}=\sum_\ell m_{\ell ij}z_\ell^2$, one has
+\begin{equation}
+ 0\le U_{N,m}-U_N
+ \le\frac{1}{m}\sum_{i<j}\norm{v_{ij}}^2 G_{ij}.
+ \label{eq:step}
+\end{equation}
+Indeed $0\le g_\ell'(s)\le z_\ell^2$, so each admissible cost and
+its minimum are $G_{ij}$-Lipschitz. Each penalty error lies between
+zero and $G_{ij}J/m$ in quadratic form. Use $\norm{J}=1$.
+This bound controls the time approximation alone. It need not be
+as small as the observed change between grids.
+
+At each time the ordering of the prices is common to all pairs.
+For one pair the direct step algorithm uses
+$O(m L\log L+mN+N^2)$ operations before diagonalization, counting
+comparison sorts, lag integrals and assembly. The crossing method
+has at most $1+\binom{L}{2}$ intervals. Neither requires vertex
+enumeration. We have no controlled timing comparison.
+
+\subsection{Keeping the original row spectra}\label{sec:bin}
+
+Approximating \emph{all} channels by lines at bin centers changes
+$K_0$ as well as the penalty. To bound the original model, keep
+$K_0$ at its original resolution. Partition the energy range into
+bins of width at most $w$ with positive midpoints $e_B$. Replace
+the capacities in \eqref{eq:min} by
+$\min(\sum_{\ell\in B}r_{\ell i},\sum_{\ell\in B}r_{\ell j})$
+and use the prices at $e_B$. Denote the resulting minimum by
+$h^{\mathrm{bin}}_{ij}(s)$.
+
+\begin{lemma}[Within-bin variation]\label{lem:bins}
+For the original rows, a valid lower symbol for each penalty is
+$\exp[-w/(4\kb T)]h^{\mathrm{bin}}_{ij}(s)$.
+\end{lemma}
+\begin{proof}
+Writing $g(z,s)=z\cosh(zs)/\sinh z$ gives
+\[
+ \partial_z\log g(z,s)=1/z-\coth z+s\tanh(zs).
+\]
+Here $0<\coth z-1/z<1$ by $\tanh z<z$ and
+$\exp(2z)-1>2z$. Also $0\le s\tanh(zs)\le1$.
+The derivative has magnitude at most one. The actual and midpoint
+$z$ differ by at most $w/(4\kb T)$. Exponentiating the mean-value
+estimate and using the feasible bin sums in \eqref{eq:min} gives
+the claim.
+\end{proof}
+
+\paragraph{Extension to energy measures.}
+For completeness let $r_i$ be finite positive Borel measures on
+$(0,\infty)$ with finite second moments, and assume a feasible
+family of symmetric nonnegative channel measures with these rows.
+With $\mu=\sum_i r_i$ define the common part
+\[
+ \dd\eta_{ij}=\min\!\left(\frac{\dd r_i}{\dd\mu},
+                           \frac{\dd r_j}{\dd\mu}\right)\dd\mu .
+\]
+A pair measure dominated by both rows has the form
+$t\dd\eta_{ij}$ with $0\le t\le1$. Minimize $\int tg\dd\eta_{ij}$
+at fixed $\int t\dd\eta_{ij}=X_{ij}$, where $g$ is evaluated at
+$z=E/(2\kb T)$. For interior totals take a quantile $\tau$ with
+$\eta_{ij}(g<\tau)\le X_{ij}\le\eta_{ij}(g\le\tau)$.
+Fill the strict sublevel set and a constant fraction of the level set
+if needed. Subtracting $\tau$ gives the same optimality proof as
+before. At either endpoint take $t=0$ or $1$.
+Since $g\le z\coth z\le1+z$ and $|\partial_s g|\le z^2$,
+integration is justified and the minimum is Lipschitz with constant
+$\int z^2\dd\eta_{ij}$. Thus the finite-frequency comparison holds
+with integrals in place of sums and a supremum over completions.
+Lemma~\ref{lem:bins} also applies when a bounded support is covered
+by finitely many bins. No experimental continuum is recovered by
+taking these limits on digitized data.
+
+\section{Control of all Matsubara frequencies}\label{sec:tail}
+
+We now work on the real sequence space $\ell^2$ over band and
+nonnegative frequency indices. The following estimate uses the
+physical row sums, even when an enlarged set of completions is used
+to bound the first $N$ indices. Define
+\[
+ C=\max_i\sum_\ell \frac{r_{\ell i}}{d_i}
+          \left(\frac{E_\ell}{2\pi\kb T}\right)^2,\qquad
+ S(k)=\frac1{k^2}+\frac1k\quad(k\ge1).
+\]
+For measures use the corresponding integrals. For any completion
+$0\le R_i(k)\le C/k^2$ for $k\ge1$.
+Let $V_\infty$ be the supremum of the full quadratic score over
+completions and unit vectors.
+
+\begin{theorem}[Tail comparison]\label{thm:all}
+For $N\ge1$ let $H$ be any uniform upper bound for the first $N$
+frequencies per band. Set
+\begin{align*}
+ a&=C\max_{0\le n<N}\frac{S(N-n)+S(N+n+1)}{2n+1},&
+ b'&=\frac{2C}{2N+1},& d&=\frac{2C}{N(2N+1)} .
+\end{align*}
+For any feasible $x_0$ and any $M\ge1$,
+\begin{equation}
+ \kappa_M(x_0)\le V_\infty\le
+ \mathcal T_N(H):=\frac{H+d+\sqrt{(H-d)^2+4ab'}}{2}.
+ \label{eq:tail}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use positive weights $w_{in}=\sqrt{d_i p_n}$. Multiplying entries
+of the pairing matrix by $w_{jm}/w_{in}$ and summing over $j$ gives
+$[R_i(|n-m|)+R_i(n+m+1)]/p_n$. Summing over $m\ge0$ counts zero
+once and every strictly positive lag twice. These weighted row sums
+are uniformly bounded by $\max_i R_i(0)+2C\sum_{k\ge1}k^{-2}$.
+For a symmetric nonnegative matrix the corresponding form bound on
+finitely supported vectors follows by applying
+\[
+ 2|u_\alpha u_\beta|\le u_\alpha^2 w_\beta/w_\alpha
+                          +u_\beta^2 w_\alpha/w_\beta
+\]
+to each pair. Equivalently, weighted Cauchy--Schwarz bounds the
+bilinear form by this constant times the product of the norms.
+The diagonal mass is bounded by the same constant. The full
+symmetric form therefore extends continuously to $\ell^2$ and
+defines a bounded self-adjoint operator. The weights themselves
+need not be in $\ell^2$.
+
+After the normal subtraction the full signed row sum becomes
+$2\sum_{k>n}R_i(k)/p_n$. Off-diagonal entries are nonnegative.
+Restricting to $n,m\ge N$ can only lower these row sums, each
+at most $2C/(n p_n)\le d$. The pair inequality above, applied off
+the diagonal with the signed diagonal left intact, bounds the top
+of the tail by $d$.
+
+From $n<N$ to $m\ge N$ the two lag sequences start at $N-n$ and
+$N+n+1$. Since $\sum_{k\ge j}k^{-2}\le S(j)$, the weighted row
+bound in this direction is $a$. In reverse, $n\ge N$ and $m<N$
+give the disjoint windows $[n-N+1,n]$ and $[n+1,n+N]$, so $S(1)=2$
+gives $b'$. For the nonnegative rectangular block $B$, split
+each factor $B_{\alpha\beta}$ as the product of the square roots
+of $B_{\alpha\beta}w_\beta/w_\alpha$ and
+$B_{\alpha\beta}w_\alpha/w_\beta$. Cauchy--Schwarz yields
+$|u\T Bv|\le\sqrt{ab'}\norm{u}\norm{v}$. Thus the form is bounded
+above by a two-dimensional form on the head and tail norms with
+diagonal $H,d$ and cross entry $\sqrt{ab'}$. Its larger eigenvalue
+is \eqref{eq:tail}. Zero extension of a finite trial vector proves
+the lower bound.
+\end{proof}
+
+We retain the same $C$ for all fixed-row comparisons at a given
+temperature. A finite section alone supplies a lower witness when
+applied to a feasible assignment. Its largest eigenvalue cannot
+serve as an upper bound on the infinite system without an additional
+argument.
+
+\begin{corollary}[A smaller mixed-block allowance]\label{cor:mixed}
+Write $R_*=\max_i R_i(0)$ and $f(k)=\min(R_*,C/k^2)$ for $k>0$.
+Set
+\begin{align}
+ L_N={}&\sum_{n=0}^{N-1}\sum_{m=N}^{2N-1}
+       \frac{[f(m-n)+f(m+n+1)]^2}{p_n p_m}\nonumber\\
+ &+\frac{4C^2}{4N+1}\sum_{n=0}^{N-1}\frac{1}{p_n}
+   \left[\frac{1}{(2N-n)^4}+\frac{1}{3(2N-n)^3}\right].
+ \label{eq:mixed}
+\end{align}
+In \eqref{eq:tail} one may replace $ab'$ by $\min(ab',L_N)$.
+Write $\mathcal T^*_N(H)$ for this version.
+\end{corollary}
+
+\begin{proof}
+Fix $n<N\le m$. In this band block use weights $\sqrt{d_i}$
+on both sides. The weighted row sums are
+$[R_i(m-n)+R_i(m+n+1)]/\sqrt{p_np_m}$.
+By reciprocity the weighted column sums obey the same upper bound
+$h_{nm}=[f(m-n)+f(m+n+1)]/\sqrt{p_np_m}$.
+The rectangular estimate in Theorem~\ref{thm:all} bounds the
+operator norm of the block by $h_{nm}$. Consequently
+\[
+ |u\T Bv|\le\sum_{n<N\le m} h_{nm}\norm{u_n}\norm{v_m}
+       \le\left(\sum_{n<N\le m}h_{nm}^2\right)^{1/2}\norm{u}\norm{v}.
+\]
+For $m\ge2N$ bound the numerator of $h_{nm}$ by $2C/(m-n)^2$
+and use $p_m\ge4N+1$. The integral test gives
+$\sum_{k\ge r}k^{-4}\le r^{-4}+1/(3r^3)$, proving
+\eqref{eq:mixed}. This argument sums squared norms of frequency
+blocks and needs no factor counting bands.
+\end{proof}
+
+\section{Numerical comparisons}\label{sec:results}
+
+We use $\kb=0.08617333262145$~meV/K. All computations in this
+section use binary64 arithmetic, ordinary eigensolvers and
+rounding to nearest for display. They illustrate the estimates
+and do not certify enclosures. The initial local protocol used a
+10\% reduction from $D_N$ and at most 5\% excess over $V_N$ as
+practical targets at 300~K. These are diagnostic choices. The
+uncompressed-row, tail and additional-material studies followed
+the initial comparison.
+
+\subsection{An enumerated two-band benchmark}\label{sec:pilot}
+
+We digitized two renderings of the same underlying \Mg{} calculation,
+Golubov et al.\ \cite[Fig.~1]{golubov} (G) and Mitrovi\'c
+\cite[Figs.~1 and 3]{mitrovic} (M). For $\sigma,\pi$ in that order
+we used the integrated couplings of Nicol and Carbotte
+\cite[Sec.~IV]{nicol},
+\[
+ \lambda=\begin{pmatrix}1.017&0.213\\0.155&0.448\end{pmatrix},
+ \qquad d_\sigma/d_\pi=\gamma=155/213.
+\]
+The ratio enforces reciprocity for the displayed couplings.
+We clipped negative ordinates to zero, used trapezoidal integration
+of $2\alpha^2F/E$ with zero contribution at the origin and normalized
+each trace to its target. We averaged the two unit-mass cross-channel
+shapes before restoring the respective totals. Raw $\sigma\sigma$
+integrals of approximately 1.176 and 1.184 exceed 1.017 by about
+16\%. Normalization leaves the cause of this discrepancy unresolved.
+
+Initially we combined all weights into bins $[jw,(j+1)w)$,
+placing each bin at its midpoint. With $d_\sigma=1$, write
+$a_\ell,d'_\ell$ for the two \emph{unweighted} row sums and $x_\ell$
+for the $\sigma\pi$ coupling. At each line the channel matrix is
+\[
+ \begin{pmatrix}a_\ell-x_\ell&x_\ell\\
+ \gamma x_\ell&d'_\ell-\gamma x_\ell\end{pmatrix},
+ \quad 0\le x_\ell\le\min(a_\ell,d'_\ell/\gamma),\qquad
+ \sum_\ell x_\ell=0.213 .
+\]
+The largest eigenvalue is a supremum of affine functions of $x$,
+hence convex. Some vertex attains the maximum because every point
+is a convex combination of vertices. At a vertex at most one
+coordinate can lie strictly between bounds, since two such entries
+allow a small transfer in both directions. Conversely the bounds on
+the other coordinates and the sum fix the remaining entry. This
+gives a direct enumeration.
+
+For a further baseline inspired by \cite[Corollary~1]{siraj}, set
+$F(t)=\sum_\ell t_\ell F_\ell$ and use the spectral norm. Define
+\[
+ B_N=\max_{x\in\mathcal A}\topval
+ \begin{pmatrix}
+ \norm{F(a-x)}&\sqrt{\gamma}\norm{F(x)}\\
+ \sqrt{\gamma}\norm{F(x)}&\norm{F(d'-\gamma x)}
+ \end{pmatrix}.
+\]
+Replacing $L_\ell$ by $F_\ell$ in the penalty drops a positive
+semidefinite cost involving $M_\ell$. Bounding the remaining blocks
+by their norms on the two component lengths yields $V_N\le B_N$.
+The comparison matrix has nonnegative entries, so nonnegative unit
+vectors suffice. Its top is therefore a supremum of nonnegative
+combinations of convex norms, and the same vertex search applies.
+
+\begin{table}[htbp]
+\centering
+\caption{Midpoint spectra at 300~K. $W$ is the reconstructed
+assignment on the compressed grid, $v$ is the number of vertices
+and excess is $100(U_N/V_N-1)$. Width $w$ is in meV.
+Subscripts $N$ are suppressed.}
+\label{tab:pilot}
+\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & $w$ & $N$ & $v$ & $W$ & $V$ & $U$ & $S$ & $B$ & $D$ & Excess (\%)\\
+\midrule
+\tableinput pilot-rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the primary G case with $w=15$~meV and $N=16$, $U_N$ improves
+on $D_N$ by 25.57\% and exceeds $V_N$ by 0.0295\%
+(Table~\ref{tab:pilot}). One maximizing assignment fills the first
+four bins to capacity, leaves 0.011413 in the fifth and uses none
+of the last two. Both targets hold. Yet the score for the known
+assignment on the original energy nodes is 0.184448, already above
+the midpoint upper estimate 0.175851. The change of input exceeds
+the error of optimization by more than two orders of magnitude.
+The known score shifts by 0.009875 while $U_N-V_N$ is only 0.000052.
+
+\subsection{What changes on the original energy grid?}
+
+The follow-up applies Lemma~\ref{lem:bins} with the original row
+operators. Table~\ref{tab:group} shows the resulting upper estimates.
+Here the known assignment is a feasible lower witness. We did not
+enumerate all allocations on the original grid.
+
+\begin{table}[htbp]
+\centering
+\caption{Original rows at 300~K and $N=16$. The last four columns
+give upper estimates using only the stated bin widths for the
+interband penalty.}
+\label{tab:group}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& Witness & $D_{16}$ & 15 meV & 10 meV & 5 meV & 1 meV\\
+\midrule
+\tableinput group-rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a separate diagnostic, we computed the capacity of the \emph{exact}
+saved support. Merge identical positive energy coordinates, with no
+interpolation or tolerance. Let $s_\ell$ and $p'_\ell$ be the two
+intraband weights on that union, and $x^0_\ell$ the known $\sigma\pi$
+weight. The capacity is
+\[
+ \sum_\ell\min(s_\ell+x^0_\ell,p'_\ell/\gamma+x^0_\ell)
+ =0.213+\sum_\ell\min(s_\ell,p'_\ell/\gamma).
+\]
+Only common intraband nodes contribute to the second term.
+Table~\ref{tab:support} shows that this term differs by nearly a
+factor of seven between drawings. The exact matches reflect how
+individual curves were sampled. Treating these matches as physical
+information would give artificial constraints on redistribution.
+This diagnostic does not change any input to the numerical studies.
+
+\begin{table}[htbp]
+\centering
+\caption{Support diagnostic on the two digitizations. The last
+two columns are in $\sigma\pi$ coupling units. The common-node count
+requires positive weights in both intraband channels.}
+\label{tab:support}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Union nodes & Common nodes & Extra capacity & Total capacity\\
+\midrule
+\tableinput support-rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+With 1~meV bins, Theorem~\ref{thm:all} gives the results in
+Table~\ref{tab:tail}. At $N=64$ the G tail adds about 0.000134,
+leaving 0.831\% between the two numerical estimates relative to
+the feasible lower value. This percentage includes the possible
+suboptimality of the witness and the relaxation of the penalty.
+
+\begin{table}[htbp]
+\centering
+\caption{All-frequency comparison at 300~K with 1~meV bins. $W_{2N}$
+is the reconstructed assignment on twice the section, $H$ is the
+corrected head bound, and $Q=\mathcal T_N(H)$. The last column
+is $100(Q/W_{2N}-1)$.}
+\label{tab:tail}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & $N$ & $W_{2N}$ & $H$ & $Q-H$ & $Q$ & Gap (\%)\\
+\midrule
+\tableinput tail-rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Substituted borides and a three-band comparison}
+\label{sec:panel}
+
+For a separate test we used two virtual-crystal series from
+De la Pe\~na-Seaman et al.\ \cite[Figs.~1--3]{dela}.
+In each series we retained the first four spectra in panel (b).
+We omitted the last row because peaks approach or pass the plot
+boundary. The two undoped panels are technical repeats and the
+substitutions share a calculation method. We sampled the solid
+$\sigma\sigma$, $\pi\sigma$ and $\pi\pi$ traces on 240 common
+midpoints from 0 to 120~meV in 0.5~meV intervals, using the
+$\pi\sigma$ shape in both directions. We normalized each channel
+to the printed undoped couplings or approximate readings from
+Fig.~3 for the substitutions. The partial DOS values are likewise
+printed or estimated. As a scale diagnostic, multiplying the 24
+raw trace integrals by the respective total DOS gives residuals
+of $-3.62\%$ to $+1.97\%$ relative to the targets. This empirical
+check does not establish the normalization convention.
+
+For \Ca{} we used the three-sector division of Sanna et al.\
+\cite[Fig.~1 and upper part of Table~I]{sanna}. We kept all
+nine channels on 200 common points, capped two clipped peaks at
+the plot boundary and normalized each spectrum to its tabulated
+coupling. The caption to Table~I of \cite{sanna} places the
+first index along columns. We treat the \emph{displayed rows}
+as incoming in our convention. This choice approximately
+respects DOS reciprocity before projection, for example
+$0.412(0.136)\simeq0.104(0.546)$, and associates each incoming
+sector with one panel of Fig.~1. Our results are conditional on
+that choice.
+For both materials we averaged the opposite $d_i a_{\ell ij}$
+at each energy to impose reciprocity, preserving the diagonal.
+The resulting rows and integrated cross weights define the
+optimization problem. The projected assignment supplies a witness.
+
+\begin{table}[htbp]
+\centering
+\caption{Reconstructed line spectra at 300~K with $N=64$, $m=2048$.
+Al and C numbers denote $100x$ in Mg$_{1-x}$Al$_x$B$_2$ and
+Mg(B$_{1-x}$C$_x$)$_2$, respectively.
+$H=U_{64,2048}$, reduction is $100(1-H/D_{64})$, $W_{128}$ is
+feasible and $Q=\mathcal T_{64}(H)$. Gap is $100(Q/W_{128}-1)$.}
+\label{tab:panel}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Panel & $D_{64}$ & $H$ & Reduction (\%) & $W_{128}$ & $Q$ & Gap (\%)\\
+\midrule
+\tableinput panel-rows.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+The six substitutions gain 28.25--32.00\% in the finite comparison
+(Table~\ref{tab:panel}). \Ca{} gains 4.12\%, missing the 10\%
+target despite a small witness gap. Relative to the feasible
+scores, all nine all-frequency estimates are within 0.8\%.
+The two undoped witnesses differ by 1.69\% relative to the
+Al-series value, exceeding either allocation gap. The largest
+decrease in $Q$ from 512 to 2048 time intervals is below
+$4.6\times10^{-6}$. Using one direction or the other for all
+cross weights in place of their average gives a total spread in
+$Q$ of at most 0.45\% relative to the central result.
+None of these comparisons changes a screening decision at 300~K.
+
+\subsection{Sensitivity to errors in the row strengths}\label{sec:stress}
+
+After observing the undoped discrepancy we considered an illustrative
+relaxation. At fixed DOS and support allow every row entry to change
+independently by a relative fraction $\delta<1$, $0\le\delta$,
+and require at least $(1-\delta)X_{ij}$ in each pair. Zero entries
+stay zero. Use capacities $(1+\delta)m_{\ell ij}$, total
+$(1-\delta)X_{ij}$ and moment bound $(1+\delta)C$. Minimizing at
+the smaller total is legitimate because all prices are positive.
+
+It remains to bound the varying $K_0$. Each $F_\ell$ has nonnegative
+off-diagonal entries. Its diagonal numerator is
+$c_\ell(2n+1)-2\sum_{k=1}^n c_\ell(k)$, positive at zero and
+nonpositive thereafter. Hence multiplying positive entries of
+$K_0$ by $1+\delta$ and negative ones by $1-\delta$ bounds every
+admissible base \emph{entrywise}. The physical operator has
+nonnegative off-diagonal entries, so replacing a test vector by
+its componentwise absolute value can only raise its score. On
+that vector the entrywise comparison applies, and the penalty
+comparison holds for every vector. Maximizing the resulting
+Rayleigh quotient supplies the desired head bound. This argument
+does not require a positive semidefinite increase in $K_0$.
+
+At 300~K the largest all-frequency estimates across the nine
+panels rise to 0.141351 at 5\% and 0.150873 at 10\%, both for
+the 5\% C substitution. These variations have no assigned
+confidence level. They do not cover missing peaks, changed
+energies, DOS errors or changes of pairing mechanism.
+
+\subsection{Does the comparison change a decision?}\label{sec:scan}
+
+A subsequent local protocol fixed a retrospective scan of the nine
+panels at 10, 15, \ldots, 150 and 300~K. We held all energies,
+couplings and DOS fixed. At $N=64$, $m=1024$ we applied the
+same tail map $\mathcal T_N$ separately to $D_N$, $S_N$ and
+$U_{N,m}$, denoting the results by $\widehat D,\widehat S,\widehat U$.
+An upper estimate below one gives evidence for excluding an
+instability at that temperature under the stated assumptions.
+An upper estimate at or above one leaves that question open.
+
+Of 270 panel--temperature pairs, 162 were below one for either
+baseline and 192 for the time-dependent comparison. In all 30
+additional cases $\widehat U<1\le\widehat S\le\widehat D$.
+In 28 of these even $S_N$ and $D_N$ were at least one before
+adding the tail allowance. The planned retest at $N=128$, $m=2048$
+covered these 30 cases. The same 28 retained a change
+of decision. In the other two cases both baselines fell below one
+on refinement, for 20\% Al at 65~K and 30\% Al at 45~K. Across
+the 30 selected cases, the relaxed upper estimate from
+Section~\ref{sec:stress} remained below one for 22 cases at
+5\% and 10 cases at 10\%.
+
+A post hoc repetition of the entire scan at $N=128$, $m=2048$
+found 164 exclusions for each baseline and 194 for the envelope
+(Table~\ref{tab:scan}).
+Two new cases appeared, 30\% Al at 30~K and 10\% C at 50~K,
+replacing the two lost on refinement. In all 30
+additional cases $S_{128}\ge1$ even before the tail allowance.
+The feasible 128-frequency value reached or exceeded one in 73
+other cases, leaving three for which the feasible value was below
+one and the envelope inconclusive. The sensitivity counts above
+refer only to the original selection.
+
+\begin{table}[htbp]
+\centering
+\caption{Full repeat on 30 temperatures per panel, $N=128$ and
+$m=2048$. The first two counts give upper estimates below one for
+either baseline and for the envelope. The next counts give a
+feasible value at least one and an inconclusive comparison
+($\kappa_{128}(x_0)<1\le\widehat U$). The last column lists the
+temperatures with $\widehat U<1\le\widehat S\le\widehat D$.
+Panel labels follow Table~\ref{tab:panel}.}
+\label{tab:scan}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Panel & Baseline & Envelope & Feasible $\ge1$ & Open & Additional $T$ (K)\\
+\midrule
+\tableinput decision-rows.tex
+\midrule
+Total & 164 & 194 & 73 & 3 & 30 cases\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, in \Ca{} at 40~K the refined values were
+$\widehat D=1.05596$, $\widehat S=1.04379$ and
+$\widehat U=0.90975$, with a feasible 128-frequency value of
+0.89242. The relaxed comparison rose to 0.96545 at 5\% and
+1.02168 at 10\%. Thus the weak reduction seen for this material
+at 300~K does not predict the decision at 40~K. These grid points
+are correlated and include the undoped repeat. The scan involves
+no interpolation or assumption of monotonicity in temperature.
+
+\section{Resolving the three remaining cases}\label{sec:integer}
+
+We repeated the threshold tests with a separate implementation.
+It starts from the decimal input files for the nine panels, interprets
+their entries and the displayed $\kb$ as rational numbers and rebuilds
+the reciprocal models. The claims in this section concern those
+discrete models exactly. They carry no precision guarantee for the
+curves behind the figures. We retain $N=128$ and $m=2048$.
+
+\subsection{Threshold decisions on the sampled grid}
+
+An upper bound below one rules out a score of one for every
+completion. A finite feasible score above one proves existence of a
+completion above one by zero extension. The latter statement is about
+a possible assignment of the missing spectra. It does not identify
+the assignment in a particular crystal. On other data the two
+tests may both fail, for instance at equality.
+
+For the original tail estimate, the enclosure calculation reproduces
+the four counts in Table~\ref{tab:scan}. It uses the comparison chain
+to skip unnecessary tests. Once the largest upper bound is below one,
+all smaller ones are too. A feasible score above one precludes exclusion
+by any valid upper bound. In the intermediate cases the two baseline
+tests can be settled on their finite sections whenever $S_{128}>1$.
+
+\begin{table}[htbp]
+\centering
+\caption{The three open decisions in Table~\ref{tab:scan}.
+The last column gives a one-sided bound on $V_\infty$,
+rounded outwards. The assignment in the last row can differ from
+the one used to reconstruct the row sums.}
+\label{tab:new}
+\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Panel & $T$ (K) & Test & Bound\\
+\midrule
+C12.5 & 40 & $\mathcal T^*_{128}(U_{128,2048})$ & $\le 0.999029$\\
+\Ca{} & 35 & $\mathcal T^*_{128}(U_{128,2048})$ & $\le 0.981200$\\
+Al20 & 45 & Feasible reassignment & $\ge 1.011617$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For C12.5 and \Ca{} the squared mixed-block allowances in
+\eqref{eq:mixed} are at most $0.00009367$ and $0.00024183$,
+respectively. This resolves both cases with unchanged finite
+sections. For Al20 the reconstructed assignment gives
+$\kappa_{128}<0.994276$. To construct a different admissible
+assignment, scale the DOS weights to $(123,186)$.
+The required reciprocal mass is $X_{12}=47547/2000$.
+Fill each interband line up to $\min(r_{\ell 1},r_{\ell 2})$ in
+order of increasing energy until the total reaches $X_{12}$.
+At 58.75~meV the remaining mass is about 0.15069 and the
+capacity is about 0.59321. Use the exact remainder on that line
+and zero on higher lines. The nonnegative diagonal remainders
+preserve both rows. This constructs a witness without assuming
+that the ordering maximizes the eigenvalue.
+
+\paragraph{The reversal survives the frequency limit.}
+For the reconstructed assignment alone, apply the proof of
+Theorem~\ref{thm:all} to the singleton containing that assignment.
+Use $W=0.994276$ for its head bound. Equation~\eqref{eq:mixed}
+gives $L_{128}\le 0.00008408$. With $R_*=0.79428048\ldots$,
+$E_{\max}=119.75$~meV and $\pi>3$, using
+$C\le R_*[E_{\max}/(6\kb T)]^2$ gives $d<0.00128$.
+For $q=0.994361$ both $q-W$ and $q-d$ are positive and
+$(q-W)(q-d)>0.00008408$. The full score for this fixed assignment
+is therefore below $q$, while the other assignment has full score
+above $1.011617$. A common multiplication of every coupling weight,
+including the corresponding rows and pair totals, multiplies each
+physical operator by the same factor at fixed temperature, energies
+and DOS. The separation persists throughout $[0.989,1.005]$ under
+this scaling. This last range concerns a common scale only.
+
+Thus 196 of the 270 cases admit exclusion, including 32 beyond
+the 164 baseline decisions. The other 74 admit a feasible score
+above one. The three further tests were selected after seeing the
+scan. These counts are exhaustive for this panel and grid of
+temperatures only. For C12.5 the staircase bound in Table~\ref{tab:new} leaves
+a margin below 0.001. We return to this case with a sharper test.
+
+\subsection{How the enclosures work}
+
+The second implementation uses rational arithmetic and directed
+integer rounding on a grid of spacing $2^{-88}$. Alternating series
+bound $\pi$ by Machin's identity and $\exp(-z_\ell/m)$ by terms
+through degrees 16 and 17. Here $0\le z_\ell/m\le1/8$.
+Interval powers give the prices at the staircase endpoints.
+A lower minimum uses lower prices, enlarged capacities and a
+reduced demand. To recover feasibility, trim overfilled lines and
+fill the outstanding demand. The required refill is at most the
+demand error plus the sum of capacity errors. Multiplying this
+quantity by the largest lower price, then adding a uniform price
+error times the original demand and the rounding allowance, gives
+an upper error for the minimum. Ties in the price order need no
+separate test. We integrate the resulting staircase by its jumps
+using sine enclosures from half angles and addition formulas.
+A uniform height error bounds the error of each cosine integral
+on the unit interval. This encloses the left staircase itself.
+Its one-sided comparison with the continuous minimum follows
+from monotonicity.
+
+For clarity, let $K$ denote one real symmetric finite comparison
+matrix, $G=\diag(d_i p_n)$ and $A=G^{1/2}KG^{1/2}$. We enclose
+$A$ directly, avoiding square roots of DOS ratios. A numerical
+eigensolver proposes a vector $x$ of positive integers. For the
+enclosed entries define $M_{ii}$ as the upper end of the diagonal
+interval and $M_{ij}$ for $i\ne j$ as the largest possible absolute
+value. Then
+\[
+ \frac{x\T A x}{x\T G x}\ \le\ \topval(K)\
+ \le\ \max_i\frac{(Mx)_i}{(Gx)_i}.
+\]
+The upper bound follows by applying the weighted pair inequality
+to the absolute values of the trial components. All tests on the
+proposed vector use integer or rational arithmetic.
+
+If the absolute values lose too much precision, let
+$v=G^{1/2}x/\sqrt{x\T Gx}$. Apply the same upper test with a new
+vector to $A-(Gx)(Gx)\T/(x\T Gx)$. Its bound $b$ controls $K$
+on $v^\perp$. Let $a$ bound $v\T Kv$ above and $\rho$ bound
+$\norm{Kv-sv}$ above for any chosen scalar $s$. The off-diagonal
+block in this splitting has norm at most $\rho$. For $b<a$ the
+larger eigenvalue of the two-dimensional comparison is at most
+$a+\rho^2/(a-b)$. Thus signed entries do not require a hypothesis
+on the signs of the true eigenvector. Finally the two-dimensional
+tail calculation uses outward integer square roots.
+
+\section{When the lowest energies are optimal}\label{sec:exact}
+
+The construction at 45~K suggests a sharper question. Does filling
+the lowest available energies first actually maximize the pairing
+score? Entrywise order of the penalty matrices does not by itself
+settle this question. The difference of the two band components
+may have either sign. We give a sufficient test and use it to
+resolve the selected two-band cases with and without row uncertainty.
+
+In this section work in coordinates $z=G^{-1/2}y$, where
+$G_{in,in}=d_i p_n$. Write $A=G^{1/2}K_NG^{1/2}=P-M$.
+Here $P$ is the pairing term, with $(i,j)$ block
+$\sum_\ell d_i a_{\ell ij} C_\ell$, where
+\[
+ (C_\ell)_{nm}=c_\ell(|n-m|)+c_\ell(n+m+1),\qquad
+ M_{in,in}=\sum_\ell r_{\ell i}\left(1+2\sum_{k=1}^n c_\ell(k)\right).
+\]
+All eigenvalues of matrices in these coordinates are taken
+relative to $G$ unless otherwise specified.
+
+\subsection{Reduction of the uncertainty set}
+
+For scalar kernels the existence of an ordered top vector is an
+established step in the comparison theory
+\cite[Proposition~8]{kay}, \cite[Lemma~12]{rens}. We use a
+bandwise version and apply it to the coupled constraints on
+row spectra and interband totals.
+
+\begin{lemma}\label{lem:cone}
+For a nonzero physical model a maximizing $z$ can be chosen
+nonnegative and nonincreasing in frequency within every band.
+For the uncertainty set of Section~\ref{sec:stress}, put
+$s=1+\delta$ and $\eta=(1-\delta)/s$. Its largest attainable
+finite score is $s$ times the largest score with the original
+rows and exact totals $\eta X_{ij}$.
+\end{lemma}
+
+\begin{proof}
+The top value $\lambda$ is positive. Set $z_{i0}=1$ for all
+bands and other entries to zero. The zero-lag terms cancel and
+the lag-one contribution is positive. Thus $D=\lambda G+M$
+is positive diagonal and increasing in frequency within each
+band. Since $D-P$ is positive semidefinite and singular, the
+symmetric nonnegative matrix $B=D^{-1/2}PD^{-1/2}$ has top
+eigenvalue one. The inequality $|v\T Bv|\le |v|\T B|v|$ puts
+the spectrum in $[-1,1]$ and yields a nonnegative top vector.
+
+A decreasing nonnegative sequence is a nonnegative combination
+of prefixes. For a prefix ending at $h$ the image under a folded
+lag matrix has $n$th component
+$\sum_{k=n-h}^{n+h+1}c_\ell(|k|)$. Its decrement is
+$c_\ell(|n-h|)-c_\ell(n+h+2)\ge0$. Thus $D^{-1}P$ preserves the
+cone of bandwise decreasing nonnegative sequences. Iterate
+$(I+D^{-1}P)/2$ from the all-ones vector. By similarity to
+$(I+B)/2$, the limit is $D^{-1/2}$ times the projection of
+$D^{1/2}\mathbf 1$ onto the eigenspace of $B$ at one. This is
+nonzero by the nonnegative top vector. The limit lies in the
+closed cone and solves $Pz=Dz$.
+
+At such a vector, adding an intraband line of unit reciprocal
+mass in a band with sequence $v$ changes the numerator by
+\[
+ \sum_{n,m<N} c_\ell(n+m+1)v_n v_m+
+ 2\sum_{0\le m<n<N} c_\ell(n-m)v_n(v_m-v_n)\ \ge\ 0 .
+\]
+Raise each row to its allowed maximum by diagonal additions.
+Then trim any pair excess, returning both freed weights to their
+respective diagonals. This can only raise the form by the Gram
+property of $C_\ell$. The resulting rows are $s r$ and the
+totals $(1-\delta)X$. Divide by $s$ to obtain the reduced
+problem. Conversely any reduced assignment multiplied by $s$
+is allowed. This proves the equality.
+\end{proof}
+
+The reduction also holds for the supremum of the all-frequency scores.
+Take the supremum over finite sections and assignments in either
+order, using density of the finite test vectors. This permits the
+tail bound to be applied before multiplication by $s$.
+
+\subsection{A sufficient test for a unique finite maximizer}
+
+For two bands let $t$ be the reciprocal interband allocation at
+a prescribed total. Let $t^-$ fill the lowest energies first,
+respecting capacities $m_{\ell12}$, and $t^+$ the highest first.
+Write $P_t=\sum_\ell t_\ell C_\ell$, $P_\pm=P_{t^\pm}$,
+$R=P_+-P_-$, and $Jz=z_1-z_2$. The physical matrices are
+$A_t=A_0-J\T P_tJ$, where $A_0$ is the row base in these
+coordinates. Every entry of $C_\ell$ increases strictly with
+energy because $n+m+1>0$. The exchange argument therefore gives
+$0\le P_t-P_-\le R$ entrywise.
+
+For $u>0$ define $D_R(u)=\diag((Ru)_n/u_n)$ and
+$H(u)=A_++J\T D_R(u)J$. Here $A_\pm=A_{t^\pm}$.
+
+\begin{theorem}\label{thm:unique}
+Let $z_*$ be a top generalized eigenvector of $A_-$ with
+$u_*=Jz_*>0$. If the second generalized eigenvalue of $H(u_*)$
+is strictly less than the top value $\lambda_-$ of $A_-$, then
+$t^-$ uniquely maximizes the finite score at these rows and total.
+\end{theorem}
+\begin{proof}
+For a symmetric entrywise nonnegative matrix $L$,
+\[
+ v\T[D_L(u)-L]v=
+ \tfrac12\sum_{n,m}L_{nm}u_nu_m(v_n/u_n-v_m/u_m)^2\ge0 .
+\]
+With $\Delta=P_t-P_-$, the difference
+$P_t-P_++D_R(u)$ equals $D_{R-\Delta}(u)-(R-\Delta)+D_\Delta(u)$,
+which is positive semidefinite. Thus $A_t\preceq H(u)$ for every
+allocation. The slack at $t^-$ annihilates $z_*$ for $u=u_*$.
+Hence $\lambda_-$ is an eigenvalue of $H(u_*)$. The strict
+second-mode test makes it the simple top eigenvalue. Equality
+for another allocation would require a maximizing vector on the
+same line. Since the energies are distinct, $t\ne t^-$ implies
+strictly positive entries of $\Delta$. The loss on $z_*$ is
+$u_*\T\Delta u_*>0$, a contradiction.
+\end{proof}
+
+\paragraph{Enclosing the unknown direction.}
+Let $x$ be the integer trial vector for $A_-$,
+$a=x\T Gx$, $v=G^{1/2}x/\sqrt a$ and $w=Jx$.
+Choose $e=\lceil\max_i x_i/10^{10}\rceil$ and check $w>2e$
+componentwise. Form $\overline H$ from $A_+$ with the diagonal
+correction rounded upwards from
+$\sum_j R_{ij}(w_j+2e)/(w_i-2e)$ using upper entries of $R$.
+Without knowing $z_*$ we already have
+$\overline H\succeq H(w)\succeq A_-$.
+
+Set $K_-=G^{-1/2}A_-G^{-1/2}$. Bound the largest ordinary
+eigenvalue of $G^{-1/2}\overline H G^{-1/2}-vv\T$ above by
+$\chi$ with the row test of Section~\ref{sec:integer}. On
+$v^\perp$ the subtraction vanishes, so both second eigenvalues
+are at most $\chi$ by the min--max principle. Choose
+$\rho\le v\T K_-v$ on the rounding grid and bound
+$\norm{(K_--\rho I)v}\le r$. We check
+\[
+ \chi<\rho,\qquad
+ 2ar^2\le(\min_i G_{ii})e^2(\rho-\chi)^2 .
+\]
+Indeed for the unit top eigenvector $v_*$ of $K_-$ signed toward
+$v$, spectral expansion gives
+$\norm{v-v_*}^2\le 2r^2/(\rho-\chi)^2$. Thus
+$z_*=\sqrt a\,G^{-1/2}v_*$ is within $e$ of $x$ in every
+coordinate. Now $u_*$ lies in the required interval, so
+$H(u_*)\preceq\overline H$ and its second eigenvalue is below
+$\lambda_-$. This proves the test without presuming the
+accuracy of the computed eigenvector.
+
+\subsection{Which decisions survive uncertain inputs?}
+
+We selected the 32 additional exclusions and Al20 at 45~K after
+the original scan. For each of the 31 two-band cases and each of
+$\delta=0,0.05,0.10$, the test of Theorem~\ref{thm:unique}
+succeeds for the reduced problem with $N=128$. The 93 checks concern correlated
+inputs. They give uniqueness on the finite section with fixed
+reduced rows and totals. They do not give uniqueness in the
+infinite system. The two \Ca{} cases use upper comparisons and
+feasible witnesses only. For the three-band witness multiply
+the projected interband weights by $1-\delta$, raise the rows by
+the factor $1+\delta$ and fill each remaining diagonal entry
+to restore its new row total.
+
+At Al20 and 45~K the finite maximum lies in
+$[1.0116175962,1.0116175965]$ with the central inputs.
+The opposite energy order gives less than 0.976210.
+Including the tail, $1.0116175962\le V_\infty\le1.0117007305$.
+At C12.5 and 40~K the new all-frequency upper bound is
+0.986878, improving on Table~\ref{tab:new}.
+
+\begin{table}[htbp]
+\centering
+\caption{After selecting the 32 additional central exclusions,
+allow the uncertainty of Section~\ref{sec:stress}. The last
+column counts models with a feasible assignment above one
+somewhere in the allowed set.}
+\label{tab:uncertain}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Relative allowance & Excluded throughout & Feasible above one\\
+\midrule
+0\% & 32 & 0\\
+5\% & 23 & 9\\
+10\% & 15 & 17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One example distinguishes the two methods. At C10 and 60~K
+with 10\% uncertainty, even after Lemma~\ref{lem:cone} the
+staircase comparison on the finite section exceeds 1.00115.
+The exact finite optimum is below 0.992779. Adding the tail
+gives an upper bound of 0.992840. The uncertainty levels are
+sensitivity tests without a probability interpretation.
+
+\subsection{How much can reassignment buy at 300 K?}\label{sec:rt}
+
+A separate calculation returns to the nine central panels in
+Table~\ref{tab:panel}, with $N=128$ and $m=2048$.
+The unit projector subtraction gave an inconclusive comparison
+with the absolute off-diagonal upper bound at this temperature.
+In the complementary-space tests we therefore used $vv\T/8$
+instead of $vv\T$. Both vanish on $v^\perp$. The choice was
+made after numerical inspection. The proof still checks the
+strict inequalities by integer arithmetic.
+
+Theorem~\ref{thm:unique} passes for the eight two-band panels
+at these nominal inputs. These are eight further finite-section
+tests. For \Ca{} we retain the time comparison. In each case
+let $U$ be the resulting upper bound including the tail, and
+let $L_0$ be a finite lower bound for the original projected
+assignment. If $V(x_0)$ denotes its all-frequency score, then
+\[
+ 0\le 100\left(\frac{V_\infty}{V(x_0)}-1\right)
+ \le 100\left(\frac{U}{L_0}-1\right) < 0.667 .
+\]
+The last inequality holds for these nine panels only.
+The largest upper bound occurs at 5\% C substitution.
+There $0.1320476111\le V_\infty\le0.1320516282$, and the
+original assignment gives at least 0.1311775552.
+
+At fixed line energies and DOS, multiplying all weights, rows
+and totals by $g>0$ maps the feasible set bijectively onto
+that of the scaled problem and multiplies the operator by $g$.
+The infimum of multipliers allowing a score above one is
+therefore $1/V_\infty$. Its smallest value among the nine panels
+lies between 7.57279 and 7.57303, at 5\% C substitution.
+Scaling the strengths alone does not describe a pressure path
+or a way of synthesizing a new compound. In particular, large
+coupling changes could also alter the phonons or destabilize
+a structure.
+
+\section{Scope of verification and reproducibility}\label{sec:lean}
+
+The archived Lean 4.12.0 audit lists 68 declarations in
+\code{PaperFive.lean}. Their reported axiom dependencies are
+confined to \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. Mathlib is pinned to v4.12.0 in the project.
+The correspondence between the formal statements and the
+mathematics above is as follows.
+
+\begin{itemize}
+\item \code{fourier}, \code{gram}, \code{orthogonal} and
+\code{penalty\_lines} establish the coefficient, Gram and quadratic
+identities for finite frequency sets. The formal convention places
+the factor two outside the squared wave.
+\item \code{minimum\_exists} assumes feasibility.
+\code{greedy} verifies the optimality of a feasible assignment
+satisfying the threshold conditions. \code{envelope\_continuous}
+proves continuity of the minimum.
+\code{block\_identity} expands a reciprocal two-band entry, and
+\code{interband} compares the corresponding quadratic forms.
+\code{spectral\_chain} proves \eqref{eq:chain} for two bands given
+the four least-upper-bound properties over the respective test sets.
+The Rayleigh interpretation uses the unit sphere.
+\item \code{within\_bin} and \code{resolved\_bins} prove the
+multiplicative estimate for finite families of positive lines with
+nonnegative weights, a distance bound and feasible bin masses.
+\item \code{Tail.row\_decay} obtains lag decay for finite lines.
+The symmetry, weighted row, summation and block estimates feed
+\code{Tail.physical\_section}, which permits any finite band count
+and tail length. It assumes positive band weights, nonnegative
+reciprocal transfers, the row decay, the front-row bound and a
+head estimate. \code{Tail.physical\_dense} transfers this conclusion
+to supplied continuous forms that agree with the finite tests on a
+dense set. The bounded-operator construction on $\ell^2$ in
+Theorem~\ref{thm:all} is a separate mathematical argument.
+\end{itemize}
+
+A separate \code{Revision.lean} audit adds six statements.
+\code{block\_bound} proves the scalar determinant implication,
+\code{fixed\_assignment} checks the rounded constants for Al20
+and \code{scaling} proves the scalar scale inequalities.
+\code{pair\_bound}, \code{weighted\_comparison} and
+\code{comparison\_tight} check the weighted penalty inequality
+and contact in coordinates $v_i=u_i z_i$, with twice the
+quadratic form on both sides. The box argument, eigenvalue
+ordering, decreasing-vector proof, and numerical certificates
+in Section~\ref{sec:exact} are mathematical or computational
+checks outside Lean.
+
+The multiband head relaxation, Corollaries~\ref{cor:strict}
+and~\ref{cor:mixed}, the
+energy-measure extension, \eqref{eq:step}, the norm benchmark and
+the row sensitivity argument are outside this audit. It also does
+not certify digitization, sorting, crossing searches, vertex
+enumeration, eigensolvers or any numerical entry in this paper.
+
+\paragraph{Data and code.}
+The working study includes the digitized traces, normalized model
+construction, input strengths, source notes and numerical outputs.
+The scripts \code{pilot.py}, \code{followup.py} and \code{tail.py}
+cover Tables~\ref{tab:pilot}, \ref{tab:group} and \ref{tab:tail}.
+The table generator also computes Table~\ref{tab:support}.
+The validation scripts \code{compare.py} and \code{stress.py}
+cover Table~\ref{tab:panel} and the amplitude tests.
+The scripts \code{decisions.py} and \code{full\_scan.py} implement
+the temperature scan and its full repetition (Table~\ref{tab:scan}).
+Offline replay uses Python and NumPy with absolute tolerance
+$10^{-10}$ for comparison to saved floating-point values.
+Tests include direct channel assembly, Gram integration, feasible
+vertices, forced assignments, alternative three-band allocations
+and finite block checks. The formal development has a separate
+verification procedure. The separate enclosure calculation in
+Section~\ref{sec:integer} uses \code{independent/certify.py}.
+Its recorded endpoints are rounded outwards. The script
+\code{separation.py} checks the displayed thresholds by rational
+comparisons. The optimality and uncertainty checks use
+\code{optimal.py} and \code{cone\_check.py}. The 300~K calculation
+uses \code{scale.py}. The local review archive includes
+the captured input traces, exploratory replay for Tables~1--6,
+the separate enclosures and both formal sources. The source
+archive contains only the seven LaTeX files.
+
+\section{Discussion}
+
+The lowest-energy fill passed every selected two-band test.
+This is a conditional result. A change of sign in the band
+difference or a competing second mode can defeat the certificate.
+The time-dependent bound remains useful for more bands and
+needs no sign hypothesis on that difference. The 40~K \Ca{} example also shows why
+the size of a reduction at a single temperature is a poor guide to
+its value as a decision test. Its useful range depends on proximity
+to the threshold and on uncertainty in the source calculation.
+The tight gaps on the nine reconstructions do not give an
+approximation guarantee for other spectra. In particular, a large
+number of competing interband channels may make the independent
+pair minima much less informative.
+
+An independent test would start from unrounded channel spectra
+and partial DOS on a common energy grid. Withhold the pair shapes,
+compute the comparisons and then reveal the shapes for a feasible
+witness. Section~\ref{sec:integer} addresses numerical errors on
+fixed discrete inputs. For a material-level exclusion we would
+also need defensible bounds on the inputs. The present linearized
+model has no pressure
+variable, no Coulomb repulsion and no test of structural stability,
+phase coherence or thermodynamic order. It gives no evidence of
+bulk superconductivity at 300~K and atmospheric pressure.
+
+\paragraph{Use of generative AI.}
+AI tools assisted with the literature search, mathematical
+arguments, programming, formal proofs, numerical checks, drafting
+and internal review. Independent implementations in this paper
+mean separate calculations on shared input data. The internal
+reviews do not constitute external peer review.
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{.27em}
+\setlength{\parsep}{0pt}
+\bibitem{mitrovic}
+B. Mitrovi\'c.
+\href{https://doi.org/10.1140/epjb/e2004-00139-4}{Functional derivatives of $T_c$ for a two-band superconductor. Application to \Mg{}}.
+Eur. Phys. J. B (2004).
+\href{https://arxiv.org/abs/cond-mat/0402473}{arXiv:cond-mat/0402473}.
+
+\bibitem{dolgov}
+O.~V. Dolgov and A.~A. Golubov.
+\href{https://doi.org/10.1103/PhysRevB.77.214526}{Strong electron-phonon interaction in multiband superconductors}.
+Phys. Rev. B \textbf{77}, 214526 (2008).
+
+\bibitem{kay}
+M.~K.-H. Kiessling, B.~L. Altshuler and E.~A. Yuzbashyan.
+\href{https://doi.org/10.1007/s10955-025-03468-z}{Bounds on $T_c$ in the Eliashberg theory of superconductivity. II. Dispersive phonons}.
+J. Stat. Phys. (2025).
+
+\bibitem{rens}
+D. Rens.
+\href{https://arxiv.org/abs/2611.20496v1}{Sharp bounds on the Eliashberg critical temperature. A comparison principle, convexity in the spectrum, and the Kiessling--Altshuler--Yuzbashyan conjectures}.
+Preprint, arXiv:2611.20496v1 (2026).
+
+\bibitem{moussa}
+J.~E. Moussa and M.~L. Cohen.
+\href{https://doi.org/10.1103/PhysRevB.74.094520}{Two bounds on the maximum phonon-mediated superconducting transition temperature}.
+Phys. Rev. B \textbf{74}, 094520 (2006).
+
+\bibitem{siraj}
+A. Siraj.
+\href{https://doi.org/10.5281/zenodo.24234156}{The critical temperature of Eliashberg superconductors. Thermodynamic conjectures, Coulomb repulsion and optimal spectra}.
+MELean release 1.0.2 (2026), main paper and supplement.
+
+\bibitem{gsi}
+Generalised Superintelligence.
+\href{https://generalised.si/research/superconducting-tc-ceiling}{A sharp ceiling on $T_c$ in linearised Eliashberg theory}.
+Public research report, 16 November 2026.
+
+\bibitem{bental}
+A. Ben-Tal and A. Nemirovski.
+\href{https://www2.isye.gatech.edu/~nemirovs/SIOPT_MC_2002.pdf}{On tractable approximations of uncertain linear matrix inequalities affected by interval uncertainty}.
+SIAM J. Optim. \textbf{12}, 811--833 (2002).
+
+\bibitem{protasov}
+V.~Y. Protasov and A. Cvetkovi\'c.
+\href{https://arxiv.org/abs/1807.05099}{The greedy strategy in optimizing the Perron eigenvalue}.
+Preprint, arXiv:1807.05099 (2018).
+
+\bibitem{golubov}
+A.~A. Golubov et al.
+\href{https://doi.org/10.1088/0953-8984/14/6/320}{Specific heat of \Mg{} in a one- and a two-band model from first-principles calculations}.
+J. Phys. Condens. Matter (2002).
+\href{https://arxiv.org/abs/cond-mat/0111262}{arXiv:cond-mat/0111262}.
+
+\bibitem{nicol}
+E.~J. Nicol and J.~P. Carbotte.
+\href{https://doi.org/10.1103/PhysRevB.71.054501}{Properties of the superconducting state in a two-band model}.
+Phys. Rev. B \textbf{71}, 054501 (2005).
+
+\bibitem{dela}
+O. De la Pe\~na-Seaman, R. de Coss, R. Heid and K.-P. Bohnen.
+\href{https://doi.org/10.1103/PhysRevB.82.224508}{Electron-phonon coupling and two-band superconductivity of Al- and C-doped \Mg{}}.
+Phys. Rev. B \textbf{82}, 224508 (2010).
+\href{https://arxiv.org/abs/1012.3330v1}{arXiv:1012.3330v1}.
+
+\bibitem{sanna}
+A. Sanna et al.
+\href{https://doi.org/10.1103/PhysRevB.85.184514}{Phononic self-energy effects and superconductivity in \Ca{}}.
+Phys. Rev. B \textbf{85}, 184514 (2012).
+\href{https://arxiv.org/abs/1108.2800}{arXiv:1108.2800}.
+\end{thebibliography}
+\end{document}

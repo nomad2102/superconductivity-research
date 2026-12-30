@@ -1,0 +1,36 @@
+{
+  "declarations": {
+    "PaperFiveRevision.block_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFiveRevision.comparison_tight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFiveRevision.fixed_assignment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFiveRevision.pair_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFiveRevision.scaling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFiveRevision.weighted_comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256_lf": "4385cbf3912aea8145d9fca31dbc27b418cb6bbcd23a7e29b3cc0a50e70612cf",
+  "toolchain": "Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)"
+}

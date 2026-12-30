@@ -1,0 +1,346 @@
+{
+  "declarations": {
+    "PaperFive.Tail.after_lag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.back_lags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.back_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.cancel_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.discriminant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.energy_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.finite_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.from_lag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.front_lags": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.front_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.interaction_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.interaction_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.interaction_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.kernel_off": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.kernel_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.kernel_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.line_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.next_lag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.physical_back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.physical_dense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.physical_front": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.physical_section": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.physical_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.rectangular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.row_decay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.schur": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.section_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.tail_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.weight_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.weighted_entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.weighted_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.weighted_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.Tail.window_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.block_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.cosh_inc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.cost_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.envelope_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.envelope_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.envelope_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.fourier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.greedy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.interband": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.lag_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.lag_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.minimum_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.mode_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.mode_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.oddFreq_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.orthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.penalty_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.penalty_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.penalty_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.penalty_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.penalty_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.pick_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.prefactor_antitone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.prefactor_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.primitive_deriv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.resolved_bins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.sinh_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.spectral_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.symbol_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.symbol_floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.symbol_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.wave_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PaperFive.within_bin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256_lf": "0aac4104f2cd7ef4372d06079209c4b86757c4eb258d35e7867d1c2b13db4186",
+  "toolchain": "Lean (version 4.12.0, x86_64-w64-windows-gnu, commit dc2533473114, Release)"
+}
